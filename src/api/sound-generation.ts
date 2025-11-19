@@ -24,16 +24,16 @@ export async function generateSound(
   }
 
   try {
-    const formData = new FormData();
-    formData.append("text", options.text);
+    // Build the request body as JSON
+    const requestBody = {
+      text: options.text,
+      duration_seconds: options.duration_seconds || null,
+      prompt_influence: options.prompt_influence ?? 0.3,
+      model_id: "eleven_flash_sfx_v1",
+      loop: false,
+    };
 
-    if (options.duration_seconds) {
-      formData.append("duration_seconds", options.duration_seconds.toString());
-    }
-
-    if (options.prompt_influence !== undefined) {
-      formData.append("prompt_influence", options.prompt_influence.toString());
-    }
+    console.log("Generating sound with:", requestBody);
 
     const response = await fetch(
       "https://api.elevenlabs.io/v1/sound-generation",
@@ -41,8 +41,9 @@ export async function generateSound(
         method: "POST",
         headers: {
           "xi-api-key": apiKey,
+          "Content-Type": "application/json",
         },
-        body: formData,
+        body: JSON.stringify(requestBody),
       },
     );
 
