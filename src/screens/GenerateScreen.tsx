@@ -96,11 +96,18 @@ export default function GenerateScreen() {
         >
           {/* Header */}
           <View className="items-center mb-12 bg-[#FFF9E6] py-8 rounded-3xl mx-4">
-            <Image
-              source={require("../../assets/image-1763520675.png")}
-              style={{ width: 280, height: 200 }}
-              resizeMode="contain"
-            />
+            <View style={{ overflow: "hidden", width: 280, height: 200 }}>
+              <Image
+                source={require("../../assets/image-1763520675.png")}
+                style={{
+                  width: 360,
+                  height: 320,
+                  marginLeft: -40,
+                  marginTop: -60
+                }}
+                resizeMode="contain"
+              />
+            </View>
             <Text className="text-base text-gray-600 text-center mt-4 px-4">
               Fully customizable farts powered by Fartificial intelligence
             </Text>
