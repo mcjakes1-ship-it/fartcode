@@ -1,0 +1,378 @@
+import React, { useState } from "react";
+import {
+  View,
+  Text,
+  Pressable,
+  ScrollView,
+  Modal,
+  TextInput,
+  Alert,
+} from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Ionicons } from "@expo/vector-icons";
+import useFartStore, { FartSound } from "../state/fartStore";
+import { playSound } from "../utils/audioUtils";
+import * as Sharing from "expo-sharing";
+
+export default function CollectionScreen() {
+  const insets = useSafeAreaInsets();
+  const [editingFart, setEditingFart] = useState<FartSound | null>(null);
+
+  const farts = useFartStore((s) => s.farts);
+
+  const handlePlayFart = async (fart: FartSound) => {
+    try {
+      await playSound(fart.audioUri, fart.effects);
+    } catch (error) {
+      console.error("Error playing fart:", error);
+    }
+  };
+
+  const handleEditFart = (fart: FartSound) => {
+    setEditingFart(fart);
+  };
+
+  const handleShareFart = async (fart: FartSound) => {
+    try {
+      const isAvailable = await Sharing.isAvailableAsync();
+      if (isAvailable) {
+        await Sharing.shareAsync(fart.audioUri, {
+          dialogTitle: `Share ${fart.name}`,
+          mimeType: "audio/mpeg",
+        });
+      }
+    } catch (error) {
+      console.error("Error sharing fart:", error);
+    }
+  };
+
+  return (
+    <>
+      <View className="flex-1 bg-white" style={{ paddingTop: insets.top }}>
+        {/* Header */}
+        <View className="px-6 py-4 border-b border-gray-100">
+          <Text className="text-2xl font-bold text-gray-900">
+            My Collection
+          </Text>
+          <Text className="text-sm text-gray-500 mt-1">
+            {farts.length} fart{farts.length !== 1 ? "s" : ""} saved
+          </Text>
+        </View>
+
+        {/* Collection Grid */}
+        <ScrollView
+          className="flex-1"
+          contentContainerStyle={{
+            paddingHorizontal: 24,
+            paddingTop: 24,
+            paddingBottom: insets.bottom + 24,
+          }}
+        >
+          {farts.length === 0 ? (
+            <View className="flex-1 items-center justify-center py-20">
+              <Text className="text-6xl mb-4">💨</Text>
+              <Text className="text-xl font-semibold text-gray-900 mb-2">
+                No farts yet
+              </Text>
+              <Text className="text-base text-gray-500 text-center">
+                Generate your first fart sound to start your collection
+              </Text>
+            </View>
+          ) : (
+            <View className="flex-row flex-wrap">
+              {farts.map((fart) => (
+                <View key={fart.id} className="w-1/3 p-2">
+                  {/* Fart Button */}
+                  <Pressable
+                    onPress={() => handlePlayFart(fart)}
+                    onLongPress={() => handleEditFart(fart)}
+                    className="aspect-square rounded-2xl items-center justify-center shadow-sm"
+                    style={{ backgroundColor: fart.color }}
+                  >
+                    <Text className="text-5xl">💨</Text>
+                  </Pressable>
+
+                  {/* Fart Name */}
+                  <Text
+                    className="text-xs font-medium text-gray-900 mt-2 text-center"
+                    numberOfLines={2}
+                  >
+                    {fart.name}
+                  </Text>
+
+                  {/* Action Buttons */}
+                  <View className="flex-row justify-center mt-1 gap-2">
+                    <Pressable
+                      onPress={() => handleEditFart(fart)}
+                      className="p-1"
+                    >
+                      <Ionicons name="create-outline" size={16} color="#666" />
+                    </Pressable>
+                    <Pressable
+                      onPress={() => handleShareFart(fart)}
+                      className="p-1"
+                    >
+                      <Ionicons
+                        name="share-social-outline"
+                        size={16}
+                        color="#666"
+                      />
+                    </Pressable>
+                  </View>
+                </View>
+              ))}
+            </View>
+          )}
+        </ScrollView>
+      </View>
+
+      {/* Edit Modal */}
+      {editingFart && (
+        <EditFartModal
+          fart={editingFart}
+          onClose={() => setEditingFart(null)}
+        />
+      )}
+    </>
+  );
+}
+
+interface EditFartModalProps {
+  fart: FartSound;
+  onClose: () => void;
+}
+
+function EditFartModal({ fart, onClose }: EditFartModalProps) {
+  const [name, setName] = useState(fart.name);
+  const [color, setColor] = useState(fart.color);
+  const [pitch, setPitch] = useState(fart.effects.pitch);
+  const [reverb, setReverb] = useState(fart.effects.reverb);
+  const [delay, setDelay] = useState(fart.effects.delay);
+
+  const updateFart = useFartStore((s) => s.updateFart);
+  const removeFart = useFartStore((s) => s.removeFart);
+
+  const colors = [
+    "#EF4444",
+    "#F59E0B",
+    "#10B981",
+    "#3B82F6",
+    "#8B5CF6",
+    "#EC4899",
+    "#06B6D4",
+    "#F97316",
+  ];
+
+  const handleSave = () => {
+    updateFart(fart.id, {
+      name,
+      color,
+      effects: { pitch, reverb, delay },
+    });
+    onClose();
+  };
+
+  const handleDelete = () => {
+    Alert.alert(
+      "Delete Fart",
+      "Are you sure you want to delete this fart sound?",
+      [
+        { text: "Cancel", style: "cancel" },
+        {
+          text: "Delete",
+          style: "destructive",
+          onPress: () => {
+            removeFart(fart.id);
+            onClose();
+          },
+        },
+      ],
+    );
+  };
+
+  const handlePreview = async () => {
+    try {
+      await playSound(fart.audioUri, { pitch, reverb, delay });
+    } catch (error) {
+      console.error("Error previewing fart:", error);
+    }
+  };
+
+  return (
+    <Modal
+      visible={true}
+      animationType="slide"
+      presentationStyle="pageSheet"
+      onRequestClose={onClose}
+    >
+      <View className="flex-1 bg-white">
+        {/* Header */}
+        <View className="flex-row items-center justify-between px-6 py-4 border-b border-gray-100">
+          <Pressable onPress={onClose}>
+            <Text className="text-base text-blue-500 font-medium">Cancel</Text>
+          </Pressable>
+          <Text className="text-lg font-semibold text-gray-900">Edit Fart</Text>
+          <Pressable onPress={handleSave}>
+            <Text className="text-base text-blue-500 font-semibold">Save</Text>
+          </Pressable>
+        </View>
+
+        <ScrollView className="flex-1 px-6 py-6">
+          {/* Preview */}
+          <View className="items-center mb-8">
+            <View
+              className="w-32 h-32 rounded-3xl items-center justify-center mb-4"
+              style={{ backgroundColor: color }}
+            >
+              <Text className="text-7xl">💨</Text>
+            </View>
+            <Pressable
+              onPress={handlePreview}
+              className="bg-blue-500 rounded-xl px-6 py-3"
+            >
+              <Text className="text-white font-semibold">Preview Sound</Text>
+            </Pressable>
+          </View>
+
+          {/* Name */}
+          <View className="mb-6">
+            <Text className="text-sm font-medium text-gray-700 mb-2">Name</Text>
+            <TextInput
+              value={name}
+              onChangeText={setName}
+              placeholder="Fart name"
+              className="bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-base text-gray-900"
+            />
+          </View>
+
+          {/* Color */}
+          <View className="mb-6">
+            <Text className="text-sm font-medium text-gray-700 mb-3">
+              Color
+            </Text>
+            <View className="flex-row flex-wrap gap-3">
+              {colors.map((c) => (
+                <Pressable
+                  key={c}
+                  onPress={() => setColor(c)}
+                  className="w-12 h-12 rounded-full items-center justify-center"
+                  style={{ backgroundColor: c }}
+                >
+                  {color === c && (
+                    <Ionicons name="checkmark" size={24} color="#FFF" />
+                  )}
+                </Pressable>
+              ))}
+            </View>
+          </View>
+
+          {/* Effects */}
+          <View className="mb-6">
+            <Text className="text-sm font-medium text-gray-700 mb-4">
+              Sound Effects
+            </Text>
+
+            {/* Pitch */}
+            <View className="mb-4">
+              <View className="flex-row justify-between mb-2">
+                <Text className="text-sm text-gray-600">Pitch</Text>
+                <Text className="text-sm font-medium text-gray-900">
+                  {pitch > 0 ? "+" : ""}
+                  {pitch}
+                </Text>
+              </View>
+              <View className="flex-row items-center gap-3">
+                <Pressable
+                  onPress={() => setPitch(Math.max(-12, pitch - 1))}
+                  className="w-10 h-10 bg-gray-100 rounded-lg items-center justify-center"
+                >
+                  <Ionicons name="remove" size={20} color="#374151" />
+                </Pressable>
+                <View className="flex-1 h-2 bg-gray-200 rounded-full">
+                  <View
+                    className="h-full bg-blue-500 rounded-full"
+                    style={{ width: `${((pitch + 12) / 24) * 100}%` }}
+                  />
+                </View>
+                <Pressable
+                  onPress={() => setPitch(Math.min(12, pitch + 1))}
+                  className="w-10 h-10 bg-gray-100 rounded-lg items-center justify-center"
+                >
+                  <Ionicons name="add" size={20} color="#374151" />
+                </Pressable>
+              </View>
+            </View>
+
+            {/* Reverb */}
+            <View className="mb-4">
+              <View className="flex-row justify-between mb-2">
+                <Text className="text-sm text-gray-600">Reverb</Text>
+                <Text className="text-sm font-medium text-gray-900">
+                  {Math.round(reverb * 100)}%
+                </Text>
+              </View>
+              <View className="flex-row items-center gap-3">
+                <Pressable
+                  onPress={() => setReverb(Math.max(0, reverb - 0.1))}
+                  className="w-10 h-10 bg-gray-100 rounded-lg items-center justify-center"
+                >
+                  <Ionicons name="remove" size={20} color="#374151" />
+                </Pressable>
+                <View className="flex-1 h-2 bg-gray-200 rounded-full">
+                  <View
+                    className="h-full bg-blue-500 rounded-full"
+                    style={{ width: `${reverb * 100}%` }}
+                  />
+                </View>
+                <Pressable
+                  onPress={() => setReverb(Math.min(1, reverb + 0.1))}
+                  className="w-10 h-10 bg-gray-100 rounded-lg items-center justify-center"
+                >
+                  <Ionicons name="add" size={20} color="#374151" />
+                </Pressable>
+              </View>
+            </View>
+
+            {/* Delay */}
+            <View className="mb-4">
+              <View className="flex-row justify-between mb-2">
+                <Text className="text-sm text-gray-600">Delay</Text>
+                <Text className="text-sm font-medium text-gray-900">
+                  {Math.round(delay * 100)}%
+                </Text>
+              </View>
+              <View className="flex-row items-center gap-3">
+                <Pressable
+                  onPress={() => setDelay(Math.max(0, delay - 0.1))}
+                  className="w-10 h-10 bg-gray-100 rounded-lg items-center justify-center"
+                >
+                  <Ionicons name="remove" size={20} color="#374151" />
+                </Pressable>
+                <View className="flex-1 h-2 bg-gray-200 rounded-full">
+                  <View
+                    className="h-full bg-blue-500 rounded-full"
+                    style={{ width: `${delay * 100}%` }}
+                  />
+                </View>
+                <Pressable
+                  onPress={() => setDelay(Math.min(1, delay + 0.1))}
+                  className="w-10 h-10 bg-gray-100 rounded-lg items-center justify-center"
+                >
+                  <Ionicons name="add" size={20} color="#374151" />
+                </Pressable>
+              </View>
+            </View>
+          </View>
+
+          {/* Delete Button */}
+          <Pressable
+            onPress={handleDelete}
+            className="bg-red-500 rounded-xl py-3 items-center mt-4"
+          >
+            <Text className="text-white font-semibold">Delete Fart</Text>
+          </Pressable>
+        </ScrollView>
+      </View>
+    </Modal>
+  );
+}

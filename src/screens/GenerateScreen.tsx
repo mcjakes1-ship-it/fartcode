@@ -1,0 +1,188 @@
+import React, { useState } from "react";
+import {
+  View,
+  Text,
+  TextInput,
+  Pressable,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  ActivityIndicator,
+  Keyboard,
+} from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Ionicons } from "@expo/vector-icons";
+import useFartStore from "../state/fartStore";
+import { generateSound } from "../api/sound-generation";
+import { playSound } from "../utils/audioUtils";
+
+export default function GenerateScreen() {
+  const insets = useSafeAreaInsets();
+  const [description, setDescription] = useState("");
+  const [error, setError] = useState("");
+
+  const isGenerating = useFartStore((s) => s.isGenerating);
+  const setIsGenerating = useFartStore((s) => s.setIsGenerating);
+  const addFart = useFartStore((s) => s.addFart);
+
+  const handleGenerate = async () => {
+    if (!description.trim()) {
+      setError("Please describe your fart sound");
+      return;
+    }
+
+    Keyboard.dismiss();
+    setError("");
+    setIsGenerating(true);
+
+    try {
+      // Generate the sound using ElevenLabs
+      const audioUri = await generateSound({
+        text: description,
+        prompt_influence: 0.5,
+      });
+
+      // Create fart object
+      const newFart = {
+        id: Date.now().toString(),
+        name: description.slice(0, 20),
+        description: description,
+        audioUri,
+        color: getRandomColor(),
+        createdAt: Date.now(),
+        effects: {
+          reverb: 0,
+          pitch: 0,
+          delay: 0,
+        },
+      };
+
+      // Save to store
+      addFart(newFart);
+
+      // Play the generated sound
+      await playSound(audioUri);
+
+      // Clear input
+      setDescription("");
+    } catch (err: any) {
+      if (err.message?.includes("API key not found")) {
+        setError(
+          "Please add your ElevenLabs API key in the ENV tab to generate sounds.",
+        );
+      } else {
+        setError("Failed to generate sound. Please try again.");
+      }
+      console.error(err);
+    } finally {
+      setIsGenerating(false);
+    }
+  };
+
+  return (
+    <KeyboardAvoidingView
+      behavior={Platform.OS === "ios" ? "padding" : "height"}
+      className="flex-1"
+    >
+      <ScrollView
+        className="flex-1 bg-white"
+        contentContainerStyle={{ flexGrow: 1 }}
+        keyboardShouldPersistTaps="handled"
+      >
+        <View
+          className="flex-1 px-6 justify-center"
+          style={{ paddingTop: insets.top + 20, paddingBottom: insets.bottom }}
+        >
+          {/* Header */}
+          <View className="items-center mb-12">
+            <Text className="text-6xl mb-4">💨</Text>
+            <Text className="text-3xl font-bold text-gray-900 mb-2">
+              Fart AI
+            </Text>
+            <Text className="text-base text-gray-500 text-center">
+              Describe your perfect fart sound and AI will create it
+            </Text>
+          </View>
+
+          {/* Input Section */}
+          <View className="mb-8">
+            <Text className="text-sm font-medium text-gray-700 mb-3">
+              Describe your fart
+            </Text>
+            <TextInput
+              value={description}
+              onChangeText={(text) => {
+                setDescription(text);
+                setError("");
+              }}
+              placeholder="e.g., A long bubbly fart with a squeaky ending"
+              placeholderTextColor="#9CA3AF"
+              multiline
+              numberOfLines={4}
+              className="bg-gray-50 border border-gray-200 rounded-2xl p-4 text-base text-gray-900 min-h-32"
+              textAlignVertical="top"
+              editable={!isGenerating}
+            />
+          </View>
+
+          {/* Error Message */}
+          {error ? (
+            <View className="mb-6 bg-red-50 border border-red-200 rounded-xl p-4 flex-row items-start">
+              <Ionicons name="alert-circle" size={20} color="#EF4444" />
+              <Text className="text-sm text-red-600 ml-2 flex-1">{error}</Text>
+            </View>
+          ) : null}
+
+          {/* Generate Button */}
+          <Pressable
+            onPress={handleGenerate}
+            disabled={isGenerating || !description.trim()}
+            className={`rounded-2xl py-4 items-center justify-center ${
+              isGenerating || !description.trim()
+                ? "bg-gray-300"
+                : "bg-blue-500"
+            }`}
+          >
+            {isGenerating ? (
+              <View className="flex-row items-center">
+                <ActivityIndicator color="#FFF" />
+                <Text className="text-white text-base font-semibold ml-2">
+                  Generating...
+                </Text>
+              </View>
+            ) : (
+              <View className="flex-row items-center">
+                <Ionicons name="sparkles" size={20} color="#FFF" />
+                <Text className="text-white text-base font-semibold ml-2">
+                  Generate Fart Sound
+                </Text>
+              </View>
+            )}
+          </Pressable>
+
+          {/* Info */}
+          <View className="mt-8 bg-blue-50 rounded-xl p-4">
+            <Text className="text-sm text-blue-900 text-center">
+              Be creative! Describe the tone, length, pitch, and character of
+              your fart sound.
+            </Text>
+          </View>
+        </View>
+      </ScrollView>
+    </KeyboardAvoidingView>
+  );
+}
+
+function getRandomColor(): string {
+  const colors = [
+    "#EF4444",
+    "#F59E0B",
+    "#10B981",
+    "#3B82F6",
+    "#8B5CF6",
+    "#EC4899",
+    "#06B6D4",
+    "#F97316",
+  ];
+  return colors[Math.floor(Math.random() * colors.length)];
+}
