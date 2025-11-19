@@ -19,20 +19,21 @@ export async function playSound(uri: string, effects?: AudioEffects) {
       staysActiveInBackground: false,
     });
 
-    // Load and play the sound
+    // Load the sound WITHOUT playing it first
     const { sound } = await Audio.Sound.createAsync(
       { uri },
-      { shouldPlay: true },
+      { shouldPlay: false },
       onPlaybackStatusUpdate,
     );
 
     currentSound = sound;
 
-    // Apply effects if provided
+    // Apply effects if provided BEFORE playing
     if (effects) {
       await applyEffects(sound, effects);
     }
 
+    // Now play the sound with effects applied
     await sound.playAsync();
   } catch (error) {
     console.error("Error playing sound:", error);
