@@ -9,6 +9,7 @@ import {
   ScrollView,
   ActivityIndicator,
   Keyboard,
+  Image,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
@@ -95,12 +96,13 @@ export default function GenerateScreen() {
         >
           {/* Header */}
           <View className="items-center mb-12">
-            <Text className="text-6xl mb-4">💨</Text>
-            <Text className="text-3xl font-bold text-gray-900 mb-2">
-              Fart AI
-            </Text>
-            <Text className="text-base text-gray-500 text-center">
-              Describe your perfect fart sound and AI will create it
+            <Image
+              source={require("../../assets/image-1763520675.png")}
+              style={{ width: 280, height: 200 }}
+              resizeMode="contain"
+            />
+            <Text className="text-base text-gray-600 text-center mt-4 px-4">
+              Fully customizable farts powered by Fartificial intelligence
             </Text>
           </View>
 
