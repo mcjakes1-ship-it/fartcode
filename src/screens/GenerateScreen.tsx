@@ -95,7 +95,7 @@ export default function GenerateScreen() {
           style={{ paddingTop: insets.top + 20, paddingBottom: insets.bottom }}
         >
           {/* Header */}
-          <View className="items-center mb-12">
+          <View className="items-center mb-12 bg-[#FFF9E6] py-8 rounded-3xl mx-4">
             <Image
               source={require("../../assets/image-1763520675.png")}
               style={{ width: 280, height: 200 }}
