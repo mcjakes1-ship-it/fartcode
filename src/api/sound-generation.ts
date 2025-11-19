@@ -29,7 +29,7 @@ export async function generateSound(
       text: options.text,
       duration_seconds: options.duration_seconds || null,
       prompt_influence: options.prompt_influence ?? 0.3,
-      model_id: "eleven_flash_sfx_v1",
+      model_id: "eleven_text_to_sound_v2",
       loop: false,
     };
 
