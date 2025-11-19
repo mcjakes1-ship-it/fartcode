@@ -48,13 +48,13 @@ export default function CollectionScreen() {
 
   return (
     <>
-      <View className="flex-1 bg-white" style={{ paddingTop: insets.top }}>
+      <View className="flex-1 bg-[#FFF9E6]" style={{ paddingTop: insets.top }}>
         {/* Header */}
-        <View className="px-6 py-4 border-b border-gray-100">
+        <View className="px-6 py-4 border-b border-gray-200">
           <Text className="text-2xl font-bold text-gray-900">
             My Collection
           </Text>
-          <Text className="text-sm text-gray-500 mt-1">
+          <Text className="text-sm text-gray-600 mt-1">
             {farts.length} fart{farts.length !== 1 ? "s" : ""} saved
           </Text>
         </View>

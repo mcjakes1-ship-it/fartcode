@@ -86,7 +86,7 @@ export default function GenerateScreen() {
       className="flex-1"
     >
       <ScrollView
-        className="flex-1 bg-white"
+        className="flex-1 bg-[#FFF9E6]"
         contentContainerStyle={{ flexGrow: 1 }}
         keyboardShouldPersistTaps="handled"
       >
@@ -95,19 +95,12 @@ export default function GenerateScreen() {
           style={{ paddingTop: insets.top + 20, paddingBottom: insets.bottom }}
         >
           {/* Header */}
-          <View className="items-center mb-12 bg-[#FFF9E6] py-8 rounded-3xl mx-4">
-            <View style={{ overflow: "hidden", width: 280, height: 200 }}>
-              <Image
-                source={require("../../assets/image-1763520675.png")}
-                style={{
-                  width: 360,
-                  height: 320,
-                  marginLeft: -40,
-                  marginTop: -60
-                }}
-                resizeMode="contain"
-              />
-            </View>
+          <View className="items-center mb-12">
+            <Image
+              source={require("../../assets/image-1763523805.png")}
+              style={{ width: 280, height: 200 }}
+              resizeMode="contain"
+            />
             <Text className="text-base text-gray-600 text-center mt-4 px-4">
               Fully customizable farts powered by Fartificial intelligence
             </Text>
