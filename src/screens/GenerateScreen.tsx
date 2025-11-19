@@ -95,20 +95,20 @@ export default function GenerateScreen() {
           style={{ paddingTop: insets.top + 20, paddingBottom: insets.bottom }}
         >
           {/* Header */}
-          <View className="items-center mb-12">
+          <View className="items-center mb-8">
             <Image
               source={require("../../assets/image-1763523805.png")}
-              style={{ width: 280, height: 200 }}
+              style={{ width: 340, height: 280 }}
               resizeMode="contain"
             />
-            <Text className="text-base text-gray-600 text-center mt-4 px-4">
+            <Text className="text-lg text-gray-700 text-center mt-2 px-4 font-bold">
               Fully customizable farts powered by Fartificial intelligence
             </Text>
           </View>
 
           {/* Input Section */}
-          <View className="mb-8">
-            <Text className="text-sm font-medium text-gray-700 mb-3">
+          <View className="mb-6">
+            <Text className="text-base font-bold text-gray-800 mb-3">
               Describe your fart
             </Text>
             <TextInput
@@ -121,7 +121,7 @@ export default function GenerateScreen() {
               placeholderTextColor="#9CA3AF"
               multiline
               numberOfLines={4}
-              className="bg-gray-50 border border-gray-200 rounded-2xl p-4 text-base text-gray-900 min-h-32"
+              className="bg-white border-2 border-gray-300 rounded-2xl p-4 text-base text-gray-900 min-h-32"
               textAlignVertical="top"
               editable={!isGenerating}
             />
@@ -142,20 +142,20 @@ export default function GenerateScreen() {
             className={`rounded-2xl py-4 items-center justify-center ${
               isGenerating || !description.trim()
                 ? "bg-gray-300"
-                : "bg-blue-500"
+                : "bg-[#C4A574]"
             }`}
           >
             {isGenerating ? (
               <View className="flex-row items-center">
                 <ActivityIndicator color="#FFF" />
-                <Text className="text-white text-base font-semibold ml-2">
+                <Text className="text-white text-lg font-bold ml-2">
                   Generating...
                 </Text>
               </View>
             ) : (
               <View className="flex-row items-center">
-                <Ionicons name="sparkles" size={20} color="#FFF" />
-                <Text className="text-white text-base font-semibold ml-2">
+                <Ionicons name="sparkles" size={22} color="#FFF" />
+                <Text className="text-white text-lg font-bold ml-2">
                   Generate Fart Sound
                 </Text>
               </View>
@@ -163,8 +163,8 @@ export default function GenerateScreen() {
           </Pressable>
 
           {/* Info */}
-          <View className="mt-8 bg-blue-50 rounded-xl p-4">
-            <Text className="text-sm text-blue-900 text-center">
+          <View className="mt-6 bg-white/50 rounded-xl p-4">
+            <Text className="text-sm text-gray-700 text-center font-semibold">
               Be creative! Describe the tone, length, pitch, and character of
               your fart sound.
             </Text>
