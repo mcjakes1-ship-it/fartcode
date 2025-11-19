@@ -51,29 +51,17 @@ export async function generateSound(
       throw new Error(`Sound generation failed: ${errorText}`);
     }
 
-    // Get the audio blob
-    const blob = await response.blob();
-
-    // Convert blob to base64
-    const reader = new FileReader();
-    const base64Promise = new Promise<string>((resolve, reject) => {
-      reader.onloadend = () => {
-        const base64data = reader.result as string;
-        resolve(base64data);
-      };
-      reader.onerror = reject;
-    });
-    reader.readAsDataURL(blob);
-    const base64data = await base64Promise;
+    // Get the audio data as base64
+    const arrayBuffer = await response.arrayBuffer();
+    const base64 = btoa(
+      String.fromCharCode(...new Uint8Array(arrayBuffer)),
+    );
 
     // Save to file system
     const fileName = `fart_${Date.now()}.mp3`;
     const fileUri = `${FileSystem.documentDirectory}${fileName}`;
 
-    // Extract base64 content (remove data:audio/mpeg;base64, prefix)
-    const base64Content = base64data.split(",")[1];
-
-    await FileSystem.writeAsStringAsync(fileUri, base64Content, {
+    await FileSystem.writeAsStringAsync(fileUri, base64, {
       encoding: FileSystem.EncodingType.Base64,
     });
 
