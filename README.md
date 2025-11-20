@@ -9,6 +9,7 @@ A modern, AI-powered mobile app that generates custom fart sounds from text desc
 - AI-powered sound generation using ElevenLabs API
 - Instant playback of generated sounds
 - **Smart Sound Matching**: 200+ descriptive adjectives for precise sound selection
+- **Dynamic Examples**: 20 randomized placeholder suggestions that change each session
 
 ### 💾 Collection Management
 - Save unlimited fart sounds to your personal collection

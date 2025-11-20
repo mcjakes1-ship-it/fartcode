@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import {
   View,
   Text,
@@ -23,6 +23,30 @@ import {
 } from "../utils/fartSoundLibrary";
 import { Audio } from "expo-av";
 
+// Example descriptions for placeholder rotation
+const EXAMPLE_DESCRIPTIONS = [
+  "A long bubbly fart with a squeaky ending",
+  "Short explosive fart with deep bass rumble",
+  "Wet sloppy fart that echoes in a bathroom",
+  "Quick staccato machine-gun fart",
+  "Prolonged whooshing airy fart",
+  "Thunderous volcanic eruption fart",
+  "Gentle whisper-soft ninja fart",
+  "Juicy reverberating fart with delay",
+  "High-pitched soprano squeaker",
+  "Low baritone fog horn blast",
+  "Rapid-fire stuttering popcorn fart",
+  "Epic marathon fart that never ends",
+  "Crisp dry crackling fart",
+  "Moist squelchy bubbly gurgle",
+  "Trumpet-like musical toot",
+  "Ethereal ghostly wispy puff",
+  "Mighty powerful room-clearer",
+  "Subtle delicate barely-audible whisper",
+  "Syncopated rhythmic drumming pattern",
+  "Cosmic otherworldly dimensional rift"
+];
+
 export default function GenerateScreen() {
   const insets = useSafeAreaInsets();
   const [description, setDescription] = useState("");
@@ -38,6 +62,11 @@ export default function GenerateScreen() {
   const characterCount = description.length;
   const isNearLimit = characterCount > MAX_DESCRIPTION_LENGTH * 0.8;
   const isOverLimit = characterCount > MAX_DESCRIPTION_LENGTH;
+
+  // Randomize placeholder on mount (useMemo ensures it stays consistent during the session)
+  const placeholderText = useMemo(() => {
+    return EXAMPLE_DESCRIPTIONS[Math.floor(Math.random() * EXAMPLE_DESCRIPTIONS.length)];
+  }, []);
 
   const handleGenerate = async () => {
     if (!description.trim()) {
@@ -197,7 +226,7 @@ export default function GenerateScreen() {
                 setDescription(text);
                 setError("");
               }}
-              placeholder="e.g., A long bubbly fart with a squeaky ending"
+              placeholder={placeholderText}
               placeholderTextColor="#9CA3AF"
               multiline
               numberOfLines={4}
