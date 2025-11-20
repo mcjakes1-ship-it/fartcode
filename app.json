@@ -5,6 +5,7 @@
     "scheme": "vibecode",
     "version": "1.0.0",
     "orientation": "portrait",
+    "icon": "./assets/image-1763597452.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "ios": {
