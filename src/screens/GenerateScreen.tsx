@@ -101,7 +101,10 @@ export default function GenerateScreen() {
               style={{ width: 400, height: 360 }}
               resizeMode="contain"
             />
-            <Text className="text-lg text-gray-700 text-center mt-2 px-4 font-bold">
+            <Text
+              className="text-lg text-center mt-2 px-4 font-bold"
+              style={{ color: "#A3C784", fontFamily: "Baloo2_700Bold" }}
+            >
               Fully customizable farts powered by Fartificial intelligence
             </Text>
           </View>
