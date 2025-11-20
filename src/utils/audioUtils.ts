@@ -9,17 +9,14 @@ export async function playSound(uri: string, effects?: AudioEffects) {
     // Stop any currently playing sounds
     await stopSound();
 
-    // Configure audio mode to allow multiple sounds
+    // Configure audio mode - simpler config for iOS compatibility
     await Audio.setAudioModeAsync({
-      allowsRecordingIOS: false,
       playsInSilentModeIOS: true,
       staysActiveInBackground: false,
-      shouldDuckAndroid: false,
-      playThroughEarpieceAndroid: false,
     });
 
     // Apply effects if provided
-    if (effects) {
+    if (effects && (effects.pitch !== 0 || effects.reverb > 0 || effects.delay > 0)) {
       await applyEffects(uri, effects);
     } else {
       // Just play the sound normally
@@ -51,14 +48,14 @@ async function applyEffects(uri: string, effects: AudioEffects) {
     const rate = Math.pow(2, effects.pitch / 12);
 
     // Calculate volume based on reverb
-    const volume = Math.max(0.4, 1 - effects.reverb * 0.2);
+    const baseVolume = Math.max(0.5, 1 - effects.reverb * 0.15);
 
     // Play the main sound
     const { sound: mainSound } = await Audio.Sound.createAsync(
       { uri },
       {
-        shouldPlay: true,
-        volume: volume,
+        shouldPlay: false, // Don't play immediately
+        volume: baseVolume,
         rate: rate,
       },
     );
@@ -74,25 +71,31 @@ async function applyEffects(uri: string, effects: AudioEffects) {
       }
     });
 
-    // Simulate reverb with echo playback
-    if (effects.reverb > 0.1) {
-      const echoCount = Math.floor(effects.reverb * 5) + 1; // 1-5 echoes
-      const echoDelay = 120; // milliseconds between echoes
+    // Play the main sound
+    await mainSound.playAsync();
+
+    // Apply reverb effect with echo sounds - but only if reverb is significant
+    if (effects.reverb > 0.2) {
+      const echoCount = Math.floor(effects.reverb * 3) + 1; // 1-3 echoes
+      const echoDelay = 150; // milliseconds between echoes
 
       for (let i = 1; i <= echoCount; i++) {
         setTimeout(async () => {
           try {
-            const echoVolume = volume * Math.pow(0.65, i); // Decay each echo
+            const echoVolume = baseVolume * Math.pow(0.7, i); // Gentler decay
             const { sound: echoSound } = await Audio.Sound.createAsync(
               { uri },
               {
-                shouldPlay: true,
+                shouldPlay: false,
                 volume: echoVolume,
                 rate: rate,
               },
             );
 
             echoSounds.push(echoSound);
+
+            // Play after loading
+            await echoSound.playAsync();
 
             // Clean up echo sound after playing
             echoSound.setOnPlaybackStatusUpdate((status) => {
@@ -105,29 +108,33 @@ async function applyEffects(uri: string, effects: AudioEffects) {
               }
             });
           } catch (error) {
-            console.error("Error playing echo:", error);
+            // Silently handle echo errors to not disrupt main playback
+            console.log("Echo skipped");
           }
         }, echoDelay * i);
       }
     }
 
-    // Simulate delay with delayed repetition
-    if (effects.delay > 0.1) {
-      const delayTime = 250 + (effects.delay * 600); // 250-850ms delay
-      const delayVolume = volume * (0.6 + effects.delay * 0.3); // 60-90% volume
+    // Apply delay effect - but only if delay is significant
+    if (effects.delay > 0.2) {
+      const delayTime = 300 + (effects.delay * 500); // 300-800ms delay
+      const delayVolume = baseVolume * (0.7 + effects.delay * 0.2); // 70-90% volume
 
       setTimeout(async () => {
         try {
           const { sound: delaySound } = await Audio.Sound.createAsync(
             { uri },
             {
-              shouldPlay: true,
+              shouldPlay: false,
               volume: delayVolume,
               rate: rate,
             },
           );
 
           echoSounds.push(delaySound);
+
+          // Play after loading
+          await delaySound.playAsync();
 
           // Clean up delay sound after playing
           delaySound.setOnPlaybackStatusUpdate((status) => {
@@ -140,12 +147,23 @@ async function applyEffects(uri: string, effects: AudioEffects) {
             }
           });
         } catch (error) {
-          console.error("Error playing delay:", error);
+          // Silently handle delay errors to not disrupt main playback
+          console.log("Delay skipped");
         }
       }, delayTime);
     }
   } catch (error) {
     console.error("Error applying effects:", error);
+    // Even if effects fail, try to play the sound without effects
+    try {
+      const { sound } = await Audio.Sound.createAsync(
+        { uri },
+        { shouldPlay: true },
+      );
+      currentSound = sound;
+    } catch (fallbackError) {
+      console.error("Fallback playback also failed:", fallbackError);
+    }
   }
 }
 
