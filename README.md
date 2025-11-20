@@ -14,6 +14,7 @@ A modern, AI-powered mobile app that generates custom fart sounds from text desc
 - Save unlimited fart sounds to your personal collection
 - Grid view with colorful, customizable buttons (💨)
 - Each fart can have a custom name and color
+- **Gradient Color Picker**: 48 color options (12 hues × 4 opacity levels)
 
 ### 🎚️ Audio Effects
 - **Pitch Control**: Adjust pitch from -12 to +12 semitones
@@ -102,4 +103,4 @@ Clean, modern interface following Apple's Human Interface Guidelines:
 
 ## Last Updated
 
-Enhanced smart sound selection system with 200+ descriptive adjectives across 12 categories (duration, pitch, wetness, texture, volume, rhythm, intensity, character, airiness, impact, metaphorical, colloquial). Built for Vibecode on 2025-11-20
+Enhanced smart sound selection system with 200+ descriptive adjectives across 12 categories. Upgraded color picker to gradient-based system with 48 color options (12 hues at 4 opacity levels). Built for Vibecode on 2025-11-20

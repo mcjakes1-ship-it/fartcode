@@ -10,6 +10,7 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
+import { LinearGradient } from "expo-linear-gradient";
 import useFartStore, { FartSound } from "../state/fartStore";
 import { playSound } from "../utils/audioUtils";
 import * as Sharing from "expo-sharing";
@@ -152,16 +153,23 @@ function EditFartModal({ fart, onClose }: EditFartModalProps) {
   const updateFart = useFartStore((s) => s.updateFart);
   const removeFart = useFartStore((s) => s.removeFart);
 
-  const colors = [
-    "#EF4444",
-    "#F59E0B",
-    "#10B981",
-    "#3B82F6",
-    "#8B5CF6",
-    "#EC4899",
-    "#06B6D4",
-    "#F97316",
+  // Generate gradient colors with varying opacity
+  const baseColors = [
+    "#EF4444", // red
+    "#F97316", // orange
+    "#F59E0B", // amber
+    "#EAB308", // yellow
+    "#84CC16", // lime
+    "#10B981", // emerald
+    "#06B6D4", // cyan
+    "#3B82F6", // blue
+    "#6366F1", // indigo
+    "#8B5CF6", // violet
+    "#A855F7", // purple
+    "#EC4899", // pink
   ];
+
+  const opacityLevels = [1, 0.8, 0.6, 0.4];
 
   const handleSave = () => {
     updateFart(fart.id, {
@@ -196,6 +204,13 @@ function EditFartModal({ fart, onClose }: EditFartModalProps) {
     } catch (error) {
       console.error("Error previewing fart:", error);
     }
+  };
+
+  const hexToRgba = (hex: string, alpha: number) => {
+    const r = parseInt(hex.slice(1, 3), 16);
+    const g = parseInt(hex.slice(3, 5), 16);
+    const b = parseInt(hex.slice(5, 7), 16);
+    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
   };
 
   return (
@@ -250,19 +265,36 @@ function EditFartModal({ fart, onClose }: EditFartModalProps) {
             <Text className="text-sm font-medium text-gray-700 mb-3">
               Color
             </Text>
-            <View className="flex-row flex-wrap gap-3">
-              {colors.map((c) => (
-                <Pressable
-                  key={c}
-                  onPress={() => setColor(c)}
-                  className="w-12 h-12 rounded-full items-center justify-center"
-                  style={{ backgroundColor: c }}
-                >
-                  {color === c && (
-                    <Ionicons name="checkmark" size={24} color="#FFF" />
-                  )}
-                </Pressable>
+
+            {/* Color Gradient Grid */}
+            <View className="bg-gray-50 rounded-2xl p-4 border border-gray-200">
+              {opacityLevels.map((opacity, rowIndex) => (
+                <View key={rowIndex} className="flex-row mb-2">
+                  {baseColors.map((baseColor, colIndex) => {
+                    const colorWithOpacity = hexToRgba(baseColor, opacity);
+                    const isSelected = color === colorWithOpacity ||
+                                     (opacity === 1 && color === baseColor);
+
+                    return (
+                      <Pressable
+                        key={`${baseColor}-${opacity}`}
+                        onPress={() => setColor(colorWithOpacity)}
+                        className="flex-1 aspect-square mx-0.5 rounded-lg items-center justify-center"
+                        style={{ backgroundColor: colorWithOpacity }}
+                      >
+                        {isSelected && (
+                          <View className="w-5 h-5 rounded-full bg-white/30 items-center justify-center">
+                            <View className="w-3 h-3 rounded-full bg-white" />
+                          </View>
+                        )}
+                      </Pressable>
+                    );
+                  })}
+                </View>
               ))}
+              <Text className="text-xs text-gray-500 text-center mt-2">
+                Tap any color to select
+              </Text>
             </View>
           </View>
 
