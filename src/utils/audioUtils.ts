@@ -3,10 +3,22 @@ import type { AudioEffects } from "../state/fartStore";
 
 let currentSound: Audio.Sound | null = null;
 let echoSounds: Audio.Sound[] = [];
+let echoTimeouts: NodeJS.Timeout[] = [];
+let lastPlayTime = 0;
+const DEBOUNCE_MS = 100; // Prevent rapid-fire plays
+const MAX_CONCURRENT_SOUNDS = 8; // Limit total simultaneous sounds
 
 export async function playSound(uri: string, effects?: AudioEffects) {
   try {
-    // Stop any currently playing sounds
+    // Debounce: Prevent rapid consecutive plays
+    const now = Date.now();
+    if (now - lastPlayTime < DEBOUNCE_MS) {
+      console.log("Play request debounced");
+      return;
+    }
+    lastPlayTime = now;
+
+    // Stop any currently playing sounds to prevent memory buildup
     await stopSound();
 
     // Configure audio mode - simpler config for iOS compatibility
@@ -74,21 +86,34 @@ async function applyEffects(uri: string, effects: AudioEffects) {
     // Play the main sound
     await mainSound.playAsync();
 
-    // REVERB: Creates room ambience with many quick, subtle reflections
-    // Simulates sound bouncing off walls - more reverb = larger room
-    if (effects.reverb > 0.1) {
-      // More reflections for higher reverb (small room = 3-5, large hall = 8-12)
-      const reflectionCount = Math.floor(3 + effects.reverb * 9);
+    // Calculate total echo sounds to prevent exceeding max
+    const reverbCount = effects.reverb > 0.1 ? Math.min(6, Math.floor(3 + effects.reverb * 5)) : 0;
+    const delayCount = effects.delay > 0.1 ? Math.min(2, Math.ceil(effects.delay * 2)) : 0;
+    const totalEchoSounds = reverbCount + delayCount;
+
+    // Safety check: limit total concurrent sounds
+    if (totalEchoSounds > MAX_CONCURRENT_SOUNDS - 1) {
+      console.warn("Too many echo sounds requested, limiting to prevent memory issues");
+    }
+
+    // REVERB: Creates room ambience with quick, subtle reflections
+    // Reduced count to prevent memory issues
+    if (effects.reverb > 0.1 && echoSounds.length < MAX_CONCURRENT_SOUNDS - 1) {
+      const reflectionCount = Math.min(reverbCount, MAX_CONCURRENT_SOUNDS - 1 - echoSounds.length);
       const baseDelay = 30; // Very quick reflections for room ambience
 
       for (let i = 1; i <= reflectionCount; i++) {
         // Varying delays create natural room sound (not evenly spaced)
         const reverbDelay = baseDelay * i * (0.8 + Math.random() * 0.4);
 
-        setTimeout(async () => {
+        const timeout = setTimeout(async () => {
           try {
+            // Check if we've exceeded max sounds
+            if (echoSounds.length >= MAX_CONCURRENT_SOUNDS - 1) {
+              return;
+            }
+
             // Reflections decay quickly and are quieter
-            // More reverb = louder reflections (bigger room sustains sound longer)
             const reverbVolume = baseVolume * effects.reverb * Math.pow(0.75, i) * 0.4;
 
             const { sound: reverbSound } = await Audio.Sound.createAsync(
@@ -116,20 +141,26 @@ async function applyEffects(uri: string, effects: AudioEffects) {
             console.log("Reverb reflection skipped");
           }
         }, reverbDelay);
+
+        echoTimeouts.push(timeout);
       }
     }
 
     // DELAY: Creates distinct, spaced-out repeats (echo effect)
-    // Maximum 3 repeats with decaying volume
-    if (effects.delay > 0.1) {
-      const repeatCount = Math.min(3, Math.ceil(effects.delay * 3)); // 1-3 repeats
+    // Reduced to maximum 2 repeats
+    if (effects.delay > 0.1 && echoSounds.length < MAX_CONCURRENT_SOUNDS - 1) {
+      const repeatCount = Math.min(delayCount, MAX_CONCURRENT_SOUNDS - 1 - echoSounds.length - reverbCount);
       const delayTime = 250 + (effects.delay * 400); // 250-650ms between repeats
 
       for (let i = 1; i <= repeatCount; i++) {
-        setTimeout(async () => {
+        const timeout = setTimeout(async () => {
           try {
+            // Check if we've exceeded max sounds
+            if (echoSounds.length >= MAX_CONCURRENT_SOUNDS - 1) {
+              return;
+            }
+
             // Each repeat is quieter than the last
-            // First repeat: 70%, Second: 49%, Third: 34%
             const delayVolume = baseVolume * Math.pow(0.7, i);
 
             const { sound: delaySound } = await Audio.Sound.createAsync(
@@ -156,7 +187,9 @@ async function applyEffects(uri: string, effects: AudioEffects) {
           } catch (error) {
             console.log("Delay repeat skipped");
           }
-        }, delayTime * i); // Evenly spaced repeats
+        }, delayTime * i);
+
+        echoTimeouts.push(timeout);
       }
     }
   } catch (error) {
@@ -175,6 +208,12 @@ async function applyEffects(uri: string, effects: AudioEffects) {
 }
 
 export async function stopSound() {
+  // Clear all pending timeouts to prevent memory leaks
+  for (const timeout of echoTimeouts) {
+    clearTimeout(timeout);
+  }
+  echoTimeouts = [];
+
   // Stop main sound
   if (currentSound) {
     try {

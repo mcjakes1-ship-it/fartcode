@@ -11,6 +11,7 @@ import {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
+import { FlashList } from "@shopify/flash-list";
 import useFartStore, { FartSound } from "../state/fartStore";
 import { playSound } from "../utils/audioUtils";
 import * as Sharing from "expo-sharing";
@@ -61,70 +62,70 @@ export default function CollectionScreen() {
         </View>
 
         {/* Collection Grid */}
-        <ScrollView
-          className="flex-1"
-          contentContainerStyle={{
-            paddingHorizontal: 24,
-            paddingTop: 24,
-            paddingBottom: insets.bottom + 24,
-          }}
-        >
-          {farts.length === 0 ? (
-            <View className="flex-1 items-center justify-center py-20">
-              <Text className="text-6xl mb-4">💨</Text>
-              <Text className="text-xl font-semibold text-gray-900 mb-2">
-                No farts yet
-              </Text>
-              <Text className="text-base text-gray-500 text-center">
-                Generate your first fart sound to start your collection
-              </Text>
-            </View>
-          ) : (
-            <View className="flex-row flex-wrap">
-              {farts.map((fart) => (
-                <View key={fart.id} className="w-1/3 p-2">
-                  {/* Fart Button */}
+        {farts.length === 0 ? (
+          <View className="flex-1 items-center justify-center py-20">
+            <Text className="text-6xl mb-4">💨</Text>
+            <Text className="text-xl font-semibold text-gray-900 mb-2">
+              No farts yet
+            </Text>
+            <Text className="text-base text-gray-500 text-center">
+              Generate your first fart sound to start your collection
+            </Text>
+          </View>
+        ) : (
+          <FlashList
+            data={farts}
+            renderItem={({ item: fart }) => (
+              <View className="w-1/3 p-2">
+                {/* Fart Button */}
+                <Pressable
+                  onPress={() => handlePlayFart(fart)}
+                  onLongPress={() => handleEditFart(fart)}
+                  className="aspect-square rounded-2xl items-center justify-center shadow-sm"
+                  style={{ backgroundColor: fart.color }}
+                >
+                  <Text className="text-5xl">💨</Text>
+                </Pressable>
+
+                {/* Fart Name */}
+                <Text
+                  className="text-xs font-medium text-gray-900 mt-2 text-center"
+                  numberOfLines={2}
+                >
+                  {fart.name}
+                </Text>
+
+                {/* Action Buttons */}
+                <View className="flex-row justify-center mt-1 gap-2">
                   <Pressable
-                    onPress={() => handlePlayFart(fart)}
-                    onLongPress={() => handleEditFart(fart)}
-                    className="aspect-square rounded-2xl items-center justify-center shadow-sm"
-                    style={{ backgroundColor: fart.color }}
+                    onPress={() => handleEditFart(fart)}
+                    className="p-1"
                   >
-                    <Text className="text-5xl">💨</Text>
+                    <Ionicons name="create-outline" size={16} color="#666" />
                   </Pressable>
-
-                  {/* Fart Name */}
-                  <Text
-                    className="text-xs font-medium text-gray-900 mt-2 text-center"
-                    numberOfLines={2}
+                  <Pressable
+                    onPress={() => handleShareFart(fart)}
+                    className="p-1"
                   >
-                    {fart.name}
-                  </Text>
-
-                  {/* Action Buttons */}
-                  <View className="flex-row justify-center mt-1 gap-2">
-                    <Pressable
-                      onPress={() => handleEditFart(fart)}
-                      className="p-1"
-                    >
-                      <Ionicons name="create-outline" size={16} color="#666" />
-                    </Pressable>
-                    <Pressable
-                      onPress={() => handleShareFart(fart)}
-                      className="p-1"
-                    >
-                      <Ionicons
-                        name="share-social-outline"
-                        size={16}
-                        color="#666"
-                      />
-                    </Pressable>
-                  </View>
+                    <Ionicons
+                      name="share-social-outline"
+                      size={16}
+                      color="#666"
+                    />
+                  </Pressable>
                 </View>
-              ))}
-            </View>
-          )}
-        </ScrollView>
+              </View>
+            )}
+            keyExtractor={(item) => item.id}
+            numColumns={3}
+            estimatedItemSize={140}
+            contentContainerStyle={{
+              paddingHorizontal: 24,
+              paddingTop: 24,
+              paddingBottom: insets.bottom + 24,
+            }}
+          />
+        )}
       </View>
 
       {/* Edit Modal */}
@@ -213,6 +214,24 @@ function EditFartModal({ fart, onClose }: EditFartModalProps) {
     return `rgba(${r}, ${g}, ${b}, ${alpha})`;
   };
 
+  const normalizeColor = (color: string): string => {
+    // If already rgba format, return as is
+    if (color.startsWith("rgba")) {
+      return color;
+    }
+    // If hex format, convert to rgba with full opacity
+    if (color.startsWith("#")) {
+      return hexToRgba(color, 1);
+    }
+    return color;
+  };
+
+  const colorsMatch = (color1: string, color2: string): boolean => {
+    const normalized1 = normalizeColor(color1);
+    const normalized2 = normalizeColor(color2);
+    return normalized1 === normalized2;
+  };
+
   return (
     <Modal
       visible={true}
@@ -272,8 +291,7 @@ function EditFartModal({ fart, onClose }: EditFartModalProps) {
                 <View key={rowIndex} className="flex-row mb-2">
                   {baseColors.map((baseColor, colIndex) => {
                     const colorWithOpacity = hexToRgba(baseColor, opacity);
-                    const isSelected = color === colorWithOpacity ||
-                                     (opacity === 1 && color === baseColor);
+                    const isSelected = colorsMatch(color, colorWithOpacity);
 
                     return (
                       <Pressable

@@ -31,10 +31,22 @@ export default function GenerateScreen() {
   const isGenerating = useFartStore((s) => s.isGenerating);
   const setIsGenerating = useFartStore((s) => s.setIsGenerating);
   const addFart = useFartStore((s) => s.addFart);
+  const storageWarning = useFartStore((s) => s.storageWarning);
+  const clearStorageWarning = useFartStore((s) => s.clearStorageWarning);
+
+  const MAX_DESCRIPTION_LENGTH = 500;
+  const characterCount = description.length;
+  const isNearLimit = characterCount > MAX_DESCRIPTION_LENGTH * 0.8;
+  const isOverLimit = characterCount > MAX_DESCRIPTION_LENGTH;
 
   const handleGenerate = async () => {
     if (!description.trim()) {
       setError("Please describe your fart sound");
+      return;
+    }
+
+    if (description.length > MAX_DESCRIPTION_LENGTH) {
+      setError(`Description is too long (${description.length} characters). Please keep it under ${MAX_DESCRIPTION_LENGTH} characters.`);
       return;
     }
 
@@ -155,15 +167,28 @@ export default function GenerateScreen() {
 
           {/* Input Section */}
           <View className="mb-6">
-            <View
-              className="rounded-xl px-3 py-2 mb-3 self-start"
-              style={{ borderWidth: 2, borderColor: "#6B8E4E" }}
-            >
-              <Text
-                className="text-base font-bold"
-                style={{ color: "#A3C784", fontFamily: "Baloo2_700Bold" }}
+            <View className="flex-row justify-between items-center mb-3">
+              <View
+                className="rounded-xl px-3 py-2"
+                style={{ borderWidth: 2, borderColor: "#6B8E4E" }}
               >
-                Describe your fart
+                <Text
+                  className="text-base font-bold"
+                  style={{ color: "#A3C784", fontFamily: "Baloo2_700Bold" }}
+                >
+                  Describe your fart
+                </Text>
+              </View>
+              <Text
+                className={`text-sm font-medium ${
+                  isOverLimit
+                    ? "text-red-600"
+                    : isNearLimit
+                    ? "text-orange-600"
+                    : "text-gray-500"
+                }`}
+              >
+                {characterCount}/{MAX_DESCRIPTION_LENGTH}
               </Text>
             </View>
             <TextInput
@@ -176,11 +201,27 @@ export default function GenerateScreen() {
               placeholderTextColor="#9CA3AF"
               multiline
               numberOfLines={4}
-              className="bg-white border-2 border-gray-300 rounded-2xl p-4 text-base text-gray-900 min-h-32"
+              className={`bg-white border-2 rounded-2xl p-4 text-base text-gray-900 min-h-32 ${
+                isOverLimit ? "border-red-400" : "border-gray-300"
+              }`}
               textAlignVertical="top"
               editable={!isGenerating}
+              maxLength={MAX_DESCRIPTION_LENGTH + 50}
             />
           </View>
+
+          {/* Storage Warning */}
+          {storageWarning ? (
+            <View className="mb-4 bg-orange-50 border border-orange-200 rounded-xl p-4 flex-row items-start">
+              <Ionicons name="warning" size={20} color="#F97316" />
+              <View className="flex-1 ml-2">
+                <Text className="text-sm text-orange-700">{storageWarning}</Text>
+                <Pressable onPress={clearStorageWarning} className="mt-2">
+                  <Text className="text-xs text-orange-600 font-semibold">Dismiss</Text>
+                </Pressable>
+              </View>
+            </View>
+          ) : null}
 
           {/* Error Message */}
           {error ? (

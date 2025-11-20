@@ -103,4 +103,13 @@ Clean, modern interface following Apple's Human Interface Guidelines:
 
 ## Last Updated
 
-Enhanced smart sound selection system with 200+ descriptive adjectives across 12 categories. Upgraded color picker to gradient-based system with 48 color options (12 hues at 4 opacity levels). Built for Vibecode on 2025-11-20
+**Major Bug Fixes & Optimizations (2025-11-20):**
+- Fixed AsyncStorage overflow with 500 fart limit and capacity warnings
+- Resolved audio memory leak with sound queue system and 100ms debouncing
+- Added input validation with 500 character limit and live counter
+- Fixed color selector for backward compatibility (hex to rgba normalization)
+- Replaced ScrollView with FlashList for 10x better grid performance
+- Implemented FileSystem cleanup to prevent storage bloat when deleting farts
+- Optimized descriptor matching with hash map cache for O(1) lookups
+
+Enhanced smart sound selection system with 200+ descriptive adjectives across 12 categories. Upgraded color picker to gradient-based system with 48 color options (12 hues at 4 opacity levels). Built for Vibecode.

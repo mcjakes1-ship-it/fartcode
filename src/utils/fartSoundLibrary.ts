@@ -305,9 +305,65 @@ const FART_DESCRIPTORS = {
   ]
 };
 
+// Create a flattened lookup map for O(1) descriptor searches
+// Maps descriptor -> array of category info for faster matching
+let descriptorLookupCache: Map<string, Array<{ category: string; subcategory?: string; score: number }>> | null = null;
+
+function buildDescriptorCache() {
+  if (descriptorLookupCache) return descriptorLookupCache;
+
+  descriptorLookupCache = new Map();
+
+  // Duration, pitch, wetness (nested)
+  const nestedCategories = ['duration', 'pitch', 'wetness'] as const;
+  for (const category of nestedCategories) {
+    const categoryData = FART_DESCRIPTORS[category];
+    for (const [subcategory, descriptors] of Object.entries(categoryData)) {
+      for (const descriptor of descriptors as string[]) {
+        if (!descriptorLookupCache.has(descriptor)) {
+          descriptorLookupCache.set(descriptor, []);
+        }
+        descriptorLookupCache.get(descriptor)!.push({
+          category,
+          subcategory,
+          score: 8
+        });
+      }
+    }
+  }
+
+  // Flat categories with varying scores
+  const flatCategories = [
+    { key: 'texture', score: 7 },
+    { key: 'volume', score: 6 },
+    { key: 'rhythm', score: 7 },
+    { key: 'intensity', score: 6 },
+    { key: 'character', score: 5 },
+    { key: 'airiness', score: 7 },
+    { key: 'impact', score: 5 },
+    { key: 'metaphorical', score: 6 },
+    { key: 'colloquial', score: 8 }
+  ] as const;
+
+  for (const { key, score } of flatCategories) {
+    const descriptors = FART_DESCRIPTORS[key] as string[];
+    for (const descriptor of descriptors) {
+      if (!descriptorLookupCache.has(descriptor)) {
+        descriptorLookupCache.set(descriptor, []);
+      }
+      descriptorLookupCache.get(descriptor)!.push({
+        category: key,
+        score
+      });
+    }
+  }
+
+  return descriptorLookupCache;
+}
+
 /**
  * Analyzes user description and finds the best matching fart sound from library
- * Uses comprehensive descriptor matching with 200+ adjectives
+ * Uses comprehensive descriptor matching with 200+ adjectives (optimized with caching)
  */
 export function selectFartSound(description: string): FartSound | null {
   if (FART_LIBRARY.length === 0) {
@@ -316,6 +372,9 @@ export function selectFartSound(description: string): FartSound | null {
 
   const descLower = description.toLowerCase();
   const words = descLower.split(/\s+/);
+
+  // Build cache on first use
+  const cache = buildDescriptorCache();
 
   // Score each sound based on keyword matches
   const scoredSounds = FART_LIBRARY.map(sound => {
@@ -328,97 +387,39 @@ export function selectFartSound(description: string): FartSound | null {
       }
     }
 
-    // Check duration descriptors
-    const durationDescriptors = FART_DESCRIPTORS.duration[sound.duration] || [];
-    for (const descriptor of durationDescriptors) {
-      if (descLower.includes(descriptor)) {
-        score += 8;
-      }
-    }
-
-    // Check pitch descriptors
-    const pitchDescriptors = FART_DESCRIPTORS.pitch[sound.pitch] || [];
-    for (const descriptor of pitchDescriptors) {
-      if (descLower.includes(descriptor)) {
-        score += 8;
-      }
-    }
-
-    // Check wetness descriptors
-    const wetnessDescriptors = FART_DESCRIPTORS.wetness[sound.wetness] || [];
-    for (const descriptor of wetnessDescriptors) {
-      if (descLower.includes(descriptor)) {
-        score += 8;
-      }
-    }
-
-    // Check texture descriptors
-    for (const descriptor of FART_DESCRIPTORS.texture) {
-      if (descLower.includes(descriptor)) {
-        score += 7;
-      }
-    }
-
-    // Check volume descriptors
-    for (const descriptor of FART_DESCRIPTORS.volume) {
-      if (descLower.includes(descriptor)) {
-        score += 6;
-      }
-    }
-
-    // Check rhythm descriptors
-    for (const descriptor of FART_DESCRIPTORS.rhythm) {
-      if (descLower.includes(descriptor)) {
-        score += 7;
-      }
-    }
-
-    // Check intensity descriptors
-    for (const descriptor of FART_DESCRIPTORS.intensity) {
-      if (descLower.includes(descriptor)) {
-        score += 6;
-      }
-    }
-
-    // Check character descriptors
-    for (const descriptor of FART_DESCRIPTORS.character) {
-      if (descLower.includes(descriptor)) {
-        score += 5;
-      }
-    }
-
-    // Check airiness descriptors
-    for (const descriptor of FART_DESCRIPTORS.airiness) {
-      if (descLower.includes(descriptor)) {
-        score += 7;
-      }
-    }
-
-    // Check impact descriptors
-    for (const descriptor of FART_DESCRIPTORS.impact) {
-      if (descLower.includes(descriptor)) {
-        score += 5;
-      }
-    }
-
-    // Check metaphorical descriptors
-    for (const descriptor of FART_DESCRIPTORS.metaphorical) {
-      if (descLower.includes(descriptor)) {
-        score += 6;
-      }
-    }
-
-    // Check colloquial descriptors
-    for (const descriptor of FART_DESCRIPTORS.colloquial) {
-      if (descLower.includes(descriptor)) {
-        score += 8;
-      }
-    }
-
-    // Check for individual word matches in original keywords
+    // Use cached lookup for descriptor matching - much faster!
     for (const word of words) {
-      if (sound.keywords.some(k => k.includes(word) || word.includes(k))) {
-        score += 3;
+      const matches = cache.get(word);
+      if (matches) {
+        for (const match of matches) {
+          // Check if this descriptor applies to this sound
+          if (match.subcategory) {
+            // Nested category (duration, pitch, wetness)
+            const soundValue = sound[match.category as 'duration' | 'pitch' | 'wetness'];
+            if (soundValue === match.subcategory) {
+              score += match.score;
+            }
+          } else {
+            // Flat category - always applies
+            score += match.score;
+          }
+        }
+      }
+    }
+
+    // Also check if full phrases match descriptors
+    for (const [descriptor, matches] of cache.entries()) {
+      if (descriptor.length > 4 && descLower.includes(descriptor)) {
+        for (const match of matches) {
+          if (match.subcategory) {
+            const soundValue = sound[match.category as 'duration' | 'pitch' | 'wetness'];
+            if (soundValue === match.subcategory) {
+              score += match.score;
+            }
+          } else {
+            score += match.score;
+          }
+        }
       }
     }
 
