@@ -101,22 +101,32 @@ export default function GenerateScreen() {
               style={{ width: 400, height: 360 }}
               resizeMode="contain"
             />
-            <Text
-              className="text-lg text-center mt-2 px-4 font-bold"
-              style={{ color: "#A3C784", fontFamily: "Baloo2_700Bold" }}
+            <View
+              className="rounded-xl px-4 py-3 mt-2"
+              style={{ borderWidth: 2, borderColor: "#6B8E4E" }}
             >
-              Fully customizable farts powered by Fartificial intelligence
-            </Text>
+              <Text
+                className="text-lg text-center font-bold"
+                style={{ color: "#A3C784", fontFamily: "Baloo2_700Bold" }}
+              >
+                Fully customizable farts powered by Fartificial intelligence
+              </Text>
+            </View>
           </View>
 
           {/* Input Section */}
           <View className="mb-6">
-            <Text
-              className="text-base font-bold mb-3"
-              style={{ color: "#A3C784", fontFamily: "Baloo2_700Bold" }}
+            <View
+              className="rounded-xl px-3 py-2 mb-3 self-start"
+              style={{ borderWidth: 2, borderColor: "#6B8E4E" }}
             >
-              Describe your fart
-            </Text>
+              <Text
+                className="text-base font-bold"
+                style={{ color: "#A3C784", fontFamily: "Baloo2_700Bold" }}
+              >
+                Describe your fart
+              </Text>
+            </View>
             <TextInput
               value={description}
               onChangeText={(text) => {
@@ -169,7 +179,10 @@ export default function GenerateScreen() {
           </Pressable>
 
           {/* Info */}
-          <View className="mt-6 bg-white/50 rounded-xl p-4">
+          <View
+            className="mt-6 rounded-xl p-4"
+            style={{ backgroundColor: "rgba(255, 255, 255, 0.5)", borderWidth: 2, borderColor: "#6B8E4E" }}
+          >
             <Text
               className="text-sm text-center font-semibold"
               style={{ color: "#A3C784", fontFamily: "Baloo2_700Bold" }}
