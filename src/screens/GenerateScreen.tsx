@@ -37,10 +37,13 @@ export default function GenerateScreen() {
     setIsGenerating(true);
 
     try {
+      // Enhance the prompt to ensure fart-like sounds
+      const enhancedPrompt = `Realistic flatulence sound, ${description.toLowerCase()}, human bodily function, gas passing, comedic fart noise`;
+
       // Generate the sound using ElevenLabs
       const audioUri = await generateSound({
-        text: description,
-        prompt_influence: 0.5,
+        text: enhancedPrompt,
+        prompt_influence: 0.7, // Increased for stronger adherence to prompt
       });
 
       // Create fart object
