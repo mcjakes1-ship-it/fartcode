@@ -47,14 +47,14 @@ async function applyEffects(uri: string, effects: AudioEffects) {
     // Expanded range: -24 to 24 semitones (2 octaves in each direction)
     const rate = Math.pow(2, effects.pitch / 12);
 
-    // Calculate volume based on reverb
-    const baseVolume = Math.max(0.5, 1 - effects.reverb * 0.15);
+    // Calculate volume - reverb creates ambient reflections, not direct volume reduction
+    const baseVolume = 1.0;
 
     // Play the main sound
     const { sound: mainSound } = await Audio.Sound.createAsync(
       { uri },
       {
-        shouldPlay: false, // Don't play immediately
+        shouldPlay: false,
         volume: baseVolume,
         rate: rate,
       },
@@ -74,83 +74,90 @@ async function applyEffects(uri: string, effects: AudioEffects) {
     // Play the main sound
     await mainSound.playAsync();
 
-    // Apply reverb effect with echo sounds - but only if reverb is significant
-    if (effects.reverb > 0.2) {
-      const echoCount = Math.floor(effects.reverb * 3) + 1; // 1-3 echoes
-      const echoDelay = 150; // milliseconds between echoes
+    // REVERB: Creates room ambience with many quick, subtle reflections
+    // Simulates sound bouncing off walls - more reverb = larger room
+    if (effects.reverb > 0.1) {
+      // More reflections for higher reverb (small room = 3-5, large hall = 8-12)
+      const reflectionCount = Math.floor(3 + effects.reverb * 9);
+      const baseDelay = 30; // Very quick reflections for room ambience
 
-      for (let i = 1; i <= echoCount; i++) {
+      for (let i = 1; i <= reflectionCount; i++) {
+        // Varying delays create natural room sound (not evenly spaced)
+        const reverbDelay = baseDelay * i * (0.8 + Math.random() * 0.4);
+
         setTimeout(async () => {
           try {
-            const echoVolume = baseVolume * Math.pow(0.7, i); // Gentler decay
-            const { sound: echoSound } = await Audio.Sound.createAsync(
+            // Reflections decay quickly and are quieter
+            // More reverb = louder reflections (bigger room sustains sound longer)
+            const reverbVolume = baseVolume * effects.reverb * Math.pow(0.75, i) * 0.4;
+
+            const { sound: reverbSound } = await Audio.Sound.createAsync(
               { uri },
               {
                 shouldPlay: false,
-                volume: echoVolume,
+                volume: Math.max(0.05, reverbVolume),
                 rate: rate,
               },
             );
 
-            echoSounds.push(echoSound);
+            echoSounds.push(reverbSound);
+            await reverbSound.playAsync();
 
-            // Play after loading
-            await echoSound.playAsync();
-
-            // Clean up echo sound after playing
-            echoSound.setOnPlaybackStatusUpdate((status) => {
+            reverbSound.setOnPlaybackStatusUpdate((status) => {
               if (status.isLoaded && status.didJustFinish) {
-                echoSound.unloadAsync();
-                const index = echoSounds.indexOf(echoSound);
+                reverbSound.unloadAsync();
+                const index = echoSounds.indexOf(reverbSound);
                 if (index > -1) {
                   echoSounds.splice(index, 1);
                 }
               }
             });
           } catch (error) {
-            // Silently handle echo errors to not disrupt main playback
-            console.log("Echo skipped");
+            console.log("Reverb reflection skipped");
           }
-        }, echoDelay * i);
+        }, reverbDelay);
       }
     }
 
-    // Apply delay effect - but only if delay is significant
-    if (effects.delay > 0.2) {
-      const delayTime = 300 + (effects.delay * 500); // 300-800ms delay
-      const delayVolume = baseVolume * (0.7 + effects.delay * 0.2); // 70-90% volume
+    // DELAY: Creates distinct, spaced-out repeats (echo effect)
+    // Maximum 3 repeats with decaying volume
+    if (effects.delay > 0.1) {
+      const repeatCount = Math.min(3, Math.ceil(effects.delay * 3)); // 1-3 repeats
+      const delayTime = 250 + (effects.delay * 400); // 250-650ms between repeats
 
-      setTimeout(async () => {
-        try {
-          const { sound: delaySound } = await Audio.Sound.createAsync(
-            { uri },
-            {
-              shouldPlay: false,
-              volume: delayVolume,
-              rate: rate,
-            },
-          );
+      for (let i = 1; i <= repeatCount; i++) {
+        setTimeout(async () => {
+          try {
+            // Each repeat is quieter than the last
+            // First repeat: 70%, Second: 49%, Third: 34%
+            const delayVolume = baseVolume * Math.pow(0.7, i);
 
-          echoSounds.push(delaySound);
+            const { sound: delaySound } = await Audio.Sound.createAsync(
+              { uri },
+              {
+                shouldPlay: false,
+                volume: delayVolume,
+                rate: rate,
+              },
+            );
 
-          // Play after loading
-          await delaySound.playAsync();
+            echoSounds.push(delaySound);
+            await delaySound.playAsync();
 
-          // Clean up delay sound after playing
-          delaySound.setOnPlaybackStatusUpdate((status) => {
-            if (status.isLoaded && status.didJustFinish) {
-              delaySound.unloadAsync();
-              const index = echoSounds.indexOf(delaySound);
-              if (index > -1) {
-                echoSounds.splice(index, 1);
+            delaySound.setOnPlaybackStatusUpdate((status) => {
+              if (status.isLoaded && status.didJustFinish) {
+                delaySound.unloadAsync();
+                const index = echoSounds.indexOf(delaySound);
+                if (index > -1) {
+                  echoSounds.splice(index, 1);
+                }
               }
-            }
-          });
-        } catch (error) {
-          // Silently handle delay errors to not disrupt main playback
-          console.log("Delay skipped");
-        }
-      }, delayTime);
+            });
+          } catch (error) {
+            console.log("Delay repeat skipped");
+          }
+        }, delayTime * i); // Evenly spaced repeats
+      }
     }
   } catch (error) {
     console.error("Error applying effects:", error);
