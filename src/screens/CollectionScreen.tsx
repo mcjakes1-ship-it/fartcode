@@ -283,7 +283,7 @@ function EditFartModal({ fart, onClose }: EditFartModalProps) {
               </View>
               <View className="flex-row items-center gap-3">
                 <Pressable
-                  onPress={() => setPitch(Math.max(-12, pitch - 1))}
+                  onPress={() => setPitch(Math.max(-24, pitch - 1))}
                   className="w-10 h-10 bg-gray-100 rounded-lg items-center justify-center"
                 >
                   <Ionicons name="remove" size={20} color="#374151" />
@@ -291,11 +291,11 @@ function EditFartModal({ fart, onClose }: EditFartModalProps) {
                 <View className="flex-1 h-2 bg-gray-200 rounded-full">
                   <View
                     className="h-full bg-blue-500 rounded-full"
-                    style={{ width: `${((pitch + 12) / 24) * 100}%` }}
+                    style={{ width: `${((pitch + 24) / 48) * 100}%` }}
                   />
                 </View>
                 <Pressable
-                  onPress={() => setPitch(Math.min(12, pitch + 1))}
+                  onPress={() => setPitch(Math.min(24, pitch + 1))}
                   className="w-10 h-10 bg-gray-100 rounded-lg items-center justify-center"
                 >
                   <Ionicons name="add" size={20} color="#374151" />
