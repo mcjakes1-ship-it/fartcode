@@ -84,7 +84,7 @@ export default function CollectionScreen() {
                   className="aspect-square rounded-lg items-center justify-center shadow-sm"
                   style={{ backgroundColor: fart.color }}
                 >
-                  <Text className="text-5xl">💨</Text>
+                  <Text className="text-4xl">💨</Text>
                 </Pressable>
 
                 {/* Fart Name */}
@@ -101,7 +101,7 @@ export default function CollectionScreen() {
                     onPress={() => handleEditFart(fart)}
                     className="p-1"
                   >
-                    <Ionicons name="create-outline" size={16} color="#666" />
+                    <Ionicons name="create-outline" size={20} color="#666" />
                   </Pressable>
                   <Pressable
                     onPress={() => handleShareFart(fart)}
@@ -109,7 +109,7 @@ export default function CollectionScreen() {
                   >
                     <Ionicons
                       name="share-social-outline"
-                      size={16}
+                      size={20}
                       color="#666"
                     />
                   </Pressable>
