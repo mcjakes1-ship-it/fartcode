@@ -96,11 +96,13 @@ export default function GenerateScreen() {
         >
           {/* Header */}
           <View className="items-center mb-8">
-            <Image
-              source={require("../../assets/image-1763523805.png")}
-              style={{ width: 400, height: 360, backgroundColor: "transparent" }}
-              resizeMode="contain"
-            />
+            <View style={{ width: 380, height: 340, overflow: "hidden", alignItems: "center", justifyContent: "center" }}>
+              <Image
+                source={require("../../assets/image-1763523805.png")}
+                style={{ width: 420, height: 380 }}
+                resizeMode="contain"
+              />
+            </View>
             <View
               className="rounded-xl px-4 py-3 mt-2"
               style={{ borderWidth: 2, borderColor: "#6B8E4E" }}
