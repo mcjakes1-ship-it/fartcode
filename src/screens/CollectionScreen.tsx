@@ -81,15 +81,15 @@ export default function CollectionScreen() {
                 <Pressable
                   onPress={() => handlePlayFart(fart)}
                   onLongPress={() => handleEditFart(fart)}
-                  className="aspect-square rounded-2xl items-center justify-center"
+                  className="aspect-square rounded-lg items-center justify-center"
                   style={{ backgroundColor: fart.color }}
                 >
-                  <Text style={{ fontSize: 60 }}>💨</Text>
+                  <Text style={{ fontSize: 56 }}>💨</Text>
                 </Pressable>
 
                 {/* Fart Name */}
                 <Text
-                  className="text-xs font-semibold text-gray-900 mt-2 text-center"
+                  className="text-xs font-medium text-gray-900 mt-2 text-center"
                   numberOfLines={2}
                 >
                   {fart.name}
@@ -101,7 +101,7 @@ export default function CollectionScreen() {
                     onPress={() => handleEditFart(fart)}
                     className="p-1"
                   >
-                    <Ionicons name="create-outline" size={18} color="#666" />
+                    <Ionicons name="create-outline" size={16} color="#666" />
                   </Pressable>
                   <Pressable
                     onPress={() => handleShareFart(fart)}
@@ -109,7 +109,7 @@ export default function CollectionScreen() {
                   >
                     <Ionicons
                       name="share-social-outline"
-                      size={18}
+                      size={16}
                       color="#666"
                     />
                   </Pressable>
