@@ -11,7 +11,7 @@ export default function RootNavigator() {
     <Tab.Navigator
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: "#3B82F6",
+        tabBarActiveTintColor: "#C4A574",
         tabBarInactiveTintColor: "#9CA3AF",
         tabBarStyle: {
           borderTopWidth: 1,
