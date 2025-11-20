@@ -98,7 +98,7 @@ export default function GenerateScreen() {
           <View className="items-center mb-8">
             <Image
               source={require("../../assets/image-1763523805.png")}
-              style={{ width: 400, height: 360 }}
+              style={{ width: 400, height: 360, backgroundColor: "transparent" }}
               resizeMode="contain"
             />
             <View
