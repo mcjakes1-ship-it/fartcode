@@ -170,7 +170,10 @@ export default function GenerateScreen() {
 
           {/* Info */}
           <View className="mt-6 bg-white/50 rounded-xl p-4">
-            <Text className="text-sm text-gray-700 text-center font-semibold">
+            <Text
+              className="text-sm text-center font-semibold"
+              style={{ color: "#A3C784", fontFamily: "Baloo2_700Bold" }}
+            >
               Be creative! Describe the tone, length, pitch, and character of
               your fart sound.
             </Text>
