@@ -8,6 +8,7 @@ A modern, AI-powered mobile app that generates custom fart sounds from text desc
 - Describe your perfect fart sound in natural language
 - AI-powered sound generation using ElevenLabs API
 - Instant playback of generated sounds
+- **Smart Sound Matching**: 200+ descriptive adjectives for precise sound selection
 
 ### 💾 Collection Management
 - Save unlimited fart sounds to your personal collection
@@ -23,6 +24,22 @@ A modern, AI-powered mobile app that generates custom fart sounds from text desc
 ### 📤 Sharing
 - Share fart sounds via text message or other apps
 - Sounds are saved as MP3 files
+
+### 🧠 Smart Sound Selection System
+The app features an intelligent sound matching system with 200+ descriptive adjectives organized into 12 categories:
+
+- **Duration**: brief, fleeting, prolonged, eternal, marathon, etc.
+- **Pitch**: squeaky, shrill, bass, rumbling, soprano, baritone, etc.
+- **Wetness**: juicy, sloppy, crisp, desiccated, oozing, etc.
+- **Texture**: bubbly, fizzy, crackling, reverberating, etc.
+- **Volume**: thunderous, whisper-soft, stentorian, ninja-like, etc.
+- **Rhythm**: stuttering, machine-gun, syncopated, cascading, etc.
+- **Intensity**: explosive, volcanic, nuclear, gentle, feeble, etc.
+- **Character**: aggressive, mischievous, innocent, defiant, etc.
+- **Airiness**: ethereal, gaseous, whooshing, billowing, etc.
+- **Impact**: shocking, therapeutic, mortifying, satisfying, etc.
+- **Metaphorical**: trumpet-like, engine-like, supernatural, hydraulic, etc.
+- **Colloquial**: rip-roaring, butt-trumpet, room-clearer, paint-peeler, etc.
 
 ## Tech Stack
 
@@ -85,4 +102,4 @@ Clean, modern interface following Apple's Human Interface Guidelines:
 
 ## Last Updated
 
-Built for Vibecode on 2025-11-19
+Enhanced smart sound selection system with 200+ descriptive adjectives across 12 categories (duration, pitch, wetness, texture, volume, rhythm, intensity, character, airiness, impact, metaphorical, colloquial). Built for Vibecode on 2025-11-20
