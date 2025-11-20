@@ -7,6 +7,7 @@ import {
   Modal,
   TextInput,
   Alert,
+  Image,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
@@ -52,11 +53,13 @@ export default function CollectionScreen() {
     <>
       <View className="flex-1 bg-[#FFF9E6]" style={{ paddingTop: insets.top }}>
         {/* Header */}
-        <View className="px-6 py-4 border-b border-gray-200">
-          <Text className="text-2xl font-bold text-gray-900">
-            Fart Locker
-          </Text>
-          <Text className="text-sm text-gray-600 mt-1">
+        <View className="px-6 py-4 border-b border-gray-200 items-center">
+          <Image
+            source={require("../../assets/image-1763606179.png")}
+            style={{ width: 280, height: 120 }}
+            resizeMode="contain"
+          />
+          <Text className="text-sm text-gray-600 mt-2">
             {farts.length} fart{farts.length !== 1 ? "s" : ""} saved
           </Text>
         </View>
