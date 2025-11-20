@@ -81,7 +81,7 @@ export default function CollectionScreen() {
                 <Pressable
                   onPress={() => handlePlayFart(fart)}
                   onLongPress={() => handleEditFart(fart)}
-                  className="aspect-square rounded-2xl items-center justify-center shadow-sm"
+                  className="aspect-square rounded-lg items-center justify-center shadow-sm"
                   style={{ backgroundColor: fart.color }}
                 >
                   <Text className="text-5xl">💨</Text>
