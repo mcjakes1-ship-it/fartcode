@@ -52,7 +52,7 @@ export default function CollectionScreen() {
         {/* Header */}
         <View className="px-6 py-4 border-b border-gray-200">
           <Text className="text-2xl font-bold text-gray-900">
-            My Collection
+            Fart Locker
           </Text>
           <Text className="text-sm text-gray-600 mt-1">
             {farts.length} fart{farts.length !== 1 ? "s" : ""} saved

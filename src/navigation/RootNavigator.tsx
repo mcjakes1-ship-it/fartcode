@@ -29,7 +29,7 @@ export default function RootNavigator() {
         }}
       />
       <Tab.Screen
-        name="Collection"
+        name="Fart Locker"
         component={CollectionScreen}
         options={{
           tabBarIcon: ({ color, size }) => (
