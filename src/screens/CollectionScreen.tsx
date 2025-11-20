@@ -99,21 +99,23 @@ export default function CollectionScreen() {
                 </Text>
 
                 {/* Action Buttons */}
-                <View className="flex-row justify-center mt-1 gap-3">
+                <View className="flex-row justify-center mt-2 gap-2">
                   <Pressable
                     onPress={() => handleEditFart(fart)}
-                    className="p-1.5"
+                    className="bg-gray-100 rounded-lg p-2.5"
+                    style={{ minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' }}
                   >
-                    <Ionicons name="create-outline" size={18} color="#666" />
+                    <Ionicons name="create-outline" size={24} color="#374151" />
                   </Pressable>
                   <Pressable
                     onPress={() => handleShareFart(fart)}
-                    className="p-1.5"
+                    className="bg-gray-100 rounded-lg p-2.5"
+                    style={{ minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' }}
                   >
                     <Ionicons
                       name="share-social-outline"
-                      size={18}
-                      color="#666"
+                      size={24}
+                      color="#374151"
                     />
                   </Pressable>
                 </View>
