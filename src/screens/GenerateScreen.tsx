@@ -172,7 +172,7 @@ export default function GenerateScreen() {
               <View className="flex-row items-center">
                 <Ionicons name="sparkles" size={22} color="#FFF" />
                 <Text className="text-white text-lg font-bold ml-2">
-                  Generate Fart Sound
+                  Generate Fart
                 </Text>
               </View>
             )}
