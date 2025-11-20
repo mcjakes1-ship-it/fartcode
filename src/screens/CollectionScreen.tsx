@@ -76,15 +76,20 @@ export default function CollectionScreen() {
           <FlashList
             data={farts}
             renderItem={({ item: fart }) => (
-              <View className="w-1/3 p-2">
+              <View style={{ width: '33.33%', padding: 8 }}>
                 {/* Fart Button */}
                 <Pressable
                   onPress={() => handlePlayFart(fart)}
                   onLongPress={() => handleEditFart(fart)}
-                  className="aspect-square rounded-lg items-center justify-center"
-                  style={{ backgroundColor: fart.color }}
+                  style={{
+                    aspectRatio: 1,
+                    borderRadius: 16,
+                    backgroundColor: fart.color,
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
                 >
-                  <Text style={{ fontSize: 56 }}>💨</Text>
+                  <Text style={{ fontSize: 64, textAlign: 'center' }}>💨</Text>
                 </Pressable>
 
                 {/* Fart Name */}
@@ -118,11 +123,11 @@ export default function CollectionScreen() {
             )}
             keyExtractor={(item) => item.id}
             numColumns={3}
-            estimatedItemSize={150}
+            estimatedItemSize={160}
             contentContainerStyle={{
-              paddingHorizontal: 20,
-              paddingTop: 20,
-              paddingBottom: insets.bottom + 20,
+              paddingHorizontal: 12,
+              paddingTop: 12,
+              paddingBottom: insets.bottom + 12,
             }}
           />
         )}
