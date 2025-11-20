@@ -79,14 +79,23 @@ export default function CollectionScreen() {
           <FlashList
             data={farts}
             renderItem={({ item: fart }) => (
-              <View style={{ width: '33.33%', padding: 12, alignItems: 'center' }}>
-                {/* Fart Emoji (colored) */}
+              <View style={{ width: '33.33%', padding: 8, alignItems: 'center' }}>
+                {/* Main Fart Button */}
                 <Pressable
                   onPress={() => handlePlayFart(fart)}
                   onLongPress={() => handleEditFart(fart)}
-                  style={{ alignItems: 'center', justifyContent: 'center' }}
+                  style={{
+                    width: 90,
+                    height: 90,
+                    borderWidth: 2,
+                    borderColor: fart.color,
+                    borderRadius: 12,
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    backgroundColor: 'transparent',
+                  }}
                 >
-                  <Text style={{ fontSize: 72, color: fart.color }}>💨</Text>
+                  <Text style={{ fontSize: 48 }}>💨</Text>
                 </Pressable>
 
                 {/* Fart Name */}
