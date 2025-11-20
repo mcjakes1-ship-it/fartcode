@@ -76,40 +76,40 @@ export default function CollectionScreen() {
           <FlashList
             data={farts}
             renderItem={({ item: fart }) => (
-              <View className="w-1/3 p-3">
+              <View className="w-1/3 p-2">
                 {/* Fart Button */}
                 <Pressable
                   onPress={() => handlePlayFart(fart)}
                   onLongPress={() => handleEditFart(fart)}
-                  className="aspect-square rounded-xl items-center justify-center"
+                  className="aspect-square rounded-2xl items-center justify-center"
                   style={{ backgroundColor: fart.color }}
                 >
-                  <Text style={{ fontSize: 48 }}>💨</Text>
+                  <Text style={{ fontSize: 60 }}>💨</Text>
                 </Pressable>
 
                 {/* Fart Name */}
                 <Text
-                  className="text-sm font-medium text-gray-900 mt-2 text-center"
+                  className="text-xs font-semibold text-gray-900 mt-2 text-center"
                   numberOfLines={2}
                 >
                   {fart.name}
                 </Text>
 
                 {/* Action Buttons */}
-                <View className="flex-row justify-center mt-2 gap-3">
+                <View className="flex-row justify-center mt-1 gap-2">
                   <Pressable
                     onPress={() => handleEditFart(fart)}
-                    className="p-1.5"
+                    className="p-1"
                   >
-                    <Ionicons name="create-outline" size={22} color="#666" />
+                    <Ionicons name="create-outline" size={18} color="#666" />
                   </Pressable>
                   <Pressable
                     onPress={() => handleShareFart(fart)}
-                    className="p-1.5"
+                    className="p-1"
                   >
                     <Ionicons
                       name="share-social-outline"
-                      size={22}
+                      size={18}
                       color="#666"
                     />
                   </Pressable>
@@ -118,11 +118,11 @@ export default function CollectionScreen() {
             )}
             keyExtractor={(item) => item.id}
             numColumns={3}
-            estimatedItemSize={160}
+            estimatedItemSize={150}
             contentContainerStyle={{
-              paddingHorizontal: 16,
-              paddingTop: 16,
-              paddingBottom: insets.bottom + 16,
+              paddingHorizontal: 20,
+              paddingTop: 20,
+              paddingBottom: insets.bottom + 20,
             }}
           />
         )}
