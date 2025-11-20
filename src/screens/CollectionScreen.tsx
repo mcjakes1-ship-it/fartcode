@@ -76,45 +76,40 @@ export default function CollectionScreen() {
           <FlashList
             data={farts}
             renderItem={({ item: fart }) => (
-              <View style={{ width: '33.33%', padding: 8 }}>
-                {/* Fart Button */}
+              <View style={{ width: '33.33%', padding: 12, alignItems: 'center' }}>
+                {/* Fart Emoji (colored) */}
                 <Pressable
                   onPress={() => handlePlayFart(fart)}
                   onLongPress={() => handleEditFart(fart)}
-                  style={{
-                    aspectRatio: 1,
-                    borderRadius: 16,
-                    backgroundColor: fart.color,
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                  }}
+                  style={{ alignItems: 'center', justifyContent: 'center' }}
                 >
-                  <Text style={{ fontSize: 64, textAlign: 'center' }}>💨</Text>
+                  <Text style={{ fontSize: 72, color: fart.color }}>💨</Text>
                 </Pressable>
 
                 {/* Fart Name */}
                 <Text
                   className="text-xs font-medium text-gray-900 mt-2 text-center"
                   numberOfLines={2}
+                  style={{ width: '100%' }}
                 >
                   {fart.name}
                 </Text>
 
                 {/* Action Buttons */}
-                <View className="flex-row justify-center mt-1 gap-2">
+                <View className="flex-row justify-center mt-1 gap-3">
                   <Pressable
                     onPress={() => handleEditFart(fart)}
-                    className="p-1"
+                    className="p-1.5"
                   >
-                    <Ionicons name="create-outline" size={16} color="#666" />
+                    <Ionicons name="create-outline" size={18} color="#666" />
                   </Pressable>
                   <Pressable
                     onPress={() => handleShareFart(fart)}
-                    className="p-1"
+                    className="p-1.5"
                   >
                     <Ionicons
                       name="share-social-outline"
-                      size={16}
+                      size={18}
                       color="#666"
                     />
                   </Pressable>
@@ -123,11 +118,11 @@ export default function CollectionScreen() {
             )}
             keyExtractor={(item) => item.id}
             numColumns={3}
-            estimatedItemSize={160}
+            estimatedItemSize={140}
             contentContainerStyle={{
-              paddingHorizontal: 12,
-              paddingTop: 12,
-              paddingBottom: insets.bottom + 12,
+              paddingHorizontal: 16,
+              paddingTop: 16,
+              paddingBottom: insets.bottom + 16,
             }}
           />
         )}
