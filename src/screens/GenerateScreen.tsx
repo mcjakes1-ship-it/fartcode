@@ -175,7 +175,7 @@ export default function GenerateScreen() {
               style={{ color: "#A3C784", fontFamily: "Baloo2_700Bold" }}
             >
               Be creative! Describe the tone, length, pitch, and character of
-              your fart sound.
+              your fart.
             </Text>
           </View>
         </View>
