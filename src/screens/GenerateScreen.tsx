@@ -96,10 +96,10 @@ export default function GenerateScreen() {
         >
           {/* Header */}
           <View className="items-center mb-8">
-            <View style={{ width: 380, height: 340, overflow: "hidden", alignItems: "center", justifyContent: "center" }}>
+            <View style={{ width: 370, height: 330, overflow: "hidden", alignItems: "center", justifyContent: "center" }}>
               <Image
                 source={require("../../assets/image-1763523805.png")}
-                style={{ width: 420, height: 380 }}
+                style={{ width: 430, height: 390, marginLeft: -5 }}
                 resizeMode="contain"
               />
             </View>
