@@ -16,6 +16,12 @@ import { Ionicons } from "@expo/vector-icons";
 import useFartStore from "../state/fartStore";
 import { generateSound } from "../api/sound-generation";
 import { playSound } from "../utils/audioUtils";
+import {
+  selectFartSound,
+  getFartSoundUri,
+  hasLibrarySounds,
+} from "../utils/fartSoundLibrary";
+import { Audio } from "expo-av";
 
 export default function GenerateScreen() {
   const insets = useSafeAreaInsets();
@@ -37,14 +43,33 @@ export default function GenerateScreen() {
     setIsGenerating(true);
 
     try {
-      // Enhance the prompt to ensure fart-like sounds
-      const enhancedPrompt = `Realistic flatulence sound, ${description.toLowerCase()}, human bodily function, gas passing, comedic fart noise`;
+      let audioUri: string;
 
-      // Generate the sound using ElevenLabs
-      const audioUri = await generateSound({
-        text: enhancedPrompt,
-        prompt_influence: 0.7, // Increased for stronger adherence to prompt
-      });
+      // Try to use library sound first if available
+      if (hasLibrarySounds()) {
+        const selectedSound = selectFartSound(description);
+        if (selectedSound) {
+          // Use library sound
+          const soundAsset = getFartSoundUri(selectedSound);
+
+          // Load the asset and get its URI
+          const { sound } = await Audio.Sound.createAsync(soundAsset);
+          const status = await sound.getStatusAsync();
+
+          if (status.isLoaded && status.uri) {
+            audioUri = status.uri;
+            await sound.unloadAsync();
+          } else {
+            throw new Error("Could not load library sound");
+          }
+        } else {
+          // Fall back to AI generation
+          audioUri = await generateWithAI(description);
+        }
+      } else {
+        // No library sounds, use AI generation
+        audioUri = await generateWithAI(description);
+      }
 
       // Create fart object
       const newFart = {
@@ -81,6 +106,15 @@ export default function GenerateScreen() {
     } finally {
       setIsGenerating(false);
     }
+  };
+
+  // Helper function for AI generation
+  const generateWithAI = async (desc: string): Promise<string> => {
+    const enhancedPrompt = `Realistic flatulence sound, ${desc.toLowerCase()}, human bodily function, gas passing, comedic fart noise`;
+    return await generateSound({
+      text: enhancedPrompt,
+      prompt_influence: 0.7,
+    });
   };
 
   return (
