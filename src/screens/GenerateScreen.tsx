@@ -111,7 +111,10 @@ export default function GenerateScreen() {
 
           {/* Input Section */}
           <View className="mb-6">
-            <Text className="text-base font-bold text-gray-800 mb-3">
+            <Text
+              className="text-base font-bold mb-3"
+              style={{ color: "#A3C784", fontFamily: "Baloo2_700Bold" }}
+            >
               Describe your fart
             </Text>
             <TextInput
