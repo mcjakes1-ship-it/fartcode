@@ -524,11 +524,11 @@ export default function GenerateScreen() {
                 position: "absolute",
                 bottom: 20,
                 right: 20,
-                opacity: 0.12,
+                opacity: 0.15,
               }}
             >
               <Image
-                source={require("../../assets/image-1763597452.png")}
+                source={require("../../assets/image-1763692052.png")}
                 style={{ width: 80, height: 80 }}
                 resizeMode="contain"
               />

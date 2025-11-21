@@ -98,6 +98,20 @@ export default function CollectionScreen() {
             />
           </View>
 
+          {/* Mascot Watermark - positioned below banner */}
+          <View
+            style={{
+              alignItems: "center",
+              marginBottom: 12,
+            }}
+          >
+            <Image
+              source={require("../../assets/image-1763692052.png")}
+              style={{ width: 60, height: 60, opacity: 0.2 }}
+              resizeMode="contain"
+            />
+          </View>
+
           {/* Glassy Stats Card */}
           <View
             style={{
@@ -226,22 +240,6 @@ export default function CollectionScreen() {
             }}
           />
         )}
-
-        {/* Tiny Fart Cloud Mascot Watermark */}
-        <View
-          style={{
-            position: "absolute",
-            bottom: insets.bottom + 80,
-            right: 16,
-            opacity: 0.15,
-          }}
-        >
-          <Image
-            source={require("../../assets/image-1763597452.png")}
-            style={{ width: 70, height: 70 }}
-            resizeMode="contain"
-          />
-        </View>
       </LinearGradient>
 
       {/* Edit Modal */}
