@@ -214,7 +214,7 @@ export default function FartifyScreen() {
             <View
               style={{
                 backgroundColor: "rgba(255, 255, 255, 0.75)",
-                paddingVertical: 16,
+                paddingVertical: 20,
                 paddingHorizontal: 32,
                 borderRadius: 24,
                 borderWidth: 1,
@@ -227,17 +227,11 @@ export default function FartifyScreen() {
                 marginBottom: 16,
               }}
             >
-              <Text
-                style={{
-                  fontSize: 32,
-                  fontWeight: "800",
-                  color: "#6B8E4E",
-                  letterSpacing: 0.5,
-                  textAlign: "center",
-                }}
-              >
-                Fartify 🎤💨
-              </Text>
+              <Image
+                source={require("../../assets/image-1763692642.png")}
+                style={{ width: 280, height: 100 }}
+                resizeMode="contain"
+              />
             </View>
 
             <Text
