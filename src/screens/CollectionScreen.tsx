@@ -16,6 +16,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import { FlashList } from "@shopify/flash-list";
 import useFartStore, { FartSound } from "../state/fartStore";
 import { playSound } from "../utils/audioUtils";
+import { playFartifiedSequence } from "../api/fartify-audio-flagship";
 import * as Sharing from "expo-sharing";
 
 export default function CollectionScreen() {
@@ -29,7 +30,20 @@ export default function CollectionScreen() {
   const handlePlayFart = async (fart: FartSound) => {
     try {
       setErrorMessage(null);
-      await playSound(fart.audioUri, fart.effects);
+
+      // Check if this is a Fartify recording
+      if (fart.isFartified && fart.fartifyData) {
+        // Play the fartified sequence
+        await playFartifiedSequence({
+          sequence: fart.fartifyData.sequence,
+          totalDuration: fart.fartifyData.totalDuration,
+          transcript: fart.fartifyData.originalTranscript,
+          syllableTimings: [], // Not needed for playback
+        });
+      } else {
+        // Play normal fart sound
+        await playSound(fart.audioUri, fart.effects);
+      }
     } catch (error: any) {
       console.error("Error playing fart:", error);
       const message = error?.message || "Failed to play sound";

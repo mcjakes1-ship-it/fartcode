@@ -14,9 +14,12 @@ import { LinearGradient } from "expo-linear-gradient";
 import { Audio } from "expo-av";
 import { fartifyAudio, playFartifiedSequence } from "../api/fartify-audio-flagship";
 import type { FartifyResult } from "../api/fartify-audio-flagship";
+import useFartStore from "../state/fartStore";
+import * as FileSystem from "expo-file-system";
 
 export default function FartifyScreen() {
   const insets = useSafeAreaInsets();
+  const addFart = useFartStore((s) => s.addFart);
   const [recording, setRecording] = useState<Audio.Recording | null>(null);
   const [isRecording, setIsRecording] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
@@ -155,6 +158,49 @@ export default function FartifyScreen() {
     setFartifiedResult(null);
     setDuration(0);
     setIsPlaying(false);
+  };
+
+  const saveToFartLocker = async () => {
+    if (!fartifiedResult || !recordedUri) return;
+
+    try {
+      // Copy the original recording to permanent storage
+      const fileName = `fartify_${Date.now()}.m4a`;
+      const permanentUri = FileSystem.documentDirectory + fileName;
+      await FileSystem.copyAsync({
+        from: recordedUri,
+        to: permanentUri,
+      });
+
+      // Create a fart entry with Fartify data
+      const fartEntry = {
+        id: Date.now().toString(),
+        name: `Fartified: ${fartifiedResult.transcript?.substring(0, 30) || "Recording"}`,
+        description: `${fartifiedResult.sequence.length} fart notes - ${Math.round(fartifiedResult.totalDuration / 1000)}s`,
+        audioUri: permanentUri,
+        color: "#C4A574", // Golden brown color for Fartify recordings
+        createdAt: Date.now(),
+        effects: { reverb: 0, pitch: 0, delay: 0 },
+        isFartified: true,
+        fartifyData: {
+          originalTranscript: fartifiedResult.transcript,
+          originalAudioUri: permanentUri,
+          sequence: fartifiedResult.sequence,
+          totalDuration: fartifiedResult.totalDuration,
+        },
+      };
+
+      addFart(fartEntry);
+
+      Alert.alert(
+        "Saved! 💾",
+        "Your fartified recording has been saved to the Fart Locker!",
+        [{ text: "Awesome!", style: "default" }]
+      );
+    } catch (error) {
+      console.error("Failed to save fartify:", error);
+      Alert.alert("Error", "Failed to save to Fart Locker. Please try again.");
+    }
   };
 
   const handleRecordPress = () => {
@@ -636,6 +682,47 @@ export default function FartifyScreen() {
                       }}
                     >
                       {isPlaying ? "Playing..." : "Play Fartified Audio"}
+                    </Text>
+                  </View>
+                </Pressable>
+              </Animated.View>
+
+              <Animated.View style={{ transform: [{ scale: buttonScale }] }}>
+                <Pressable
+                  onPress={saveToFartLocker}
+                  onPressIn={handleButtonPressIn}
+                  onPressOut={handleButtonPressOut}
+                  style={{
+                    backgroundColor: "#C4A574",
+                    paddingVertical: 16,
+                    borderRadius: 20,
+                    alignItems: "center",
+                    justifyContent: "center",
+                    borderWidth: 2,
+                    borderColor: "rgba(255, 255, 255, 0.3)",
+                    shadowColor: "#C4A574",
+                    shadowOffset: { width: 0, height: 4 },
+                    shadowOpacity: 0.25,
+                    shadowRadius: 10,
+                    elevation: 5,
+                  }}
+                >
+                  <View
+                    style={{
+                      flexDirection: "row",
+                      alignItems: "center",
+                      gap: 8,
+                    }}
+                  >
+                    <Ionicons name="save" size={22} color="#FFF" />
+                    <Text
+                      style={{
+                        color: "#FFF",
+                        fontSize: 16,
+                        fontWeight: "700",
+                      }}
+                    >
+                      Save to Fart Locker
                     </Text>
                   </View>
                 </Pressable>

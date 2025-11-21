@@ -11,6 +11,13 @@ export interface FartSound {
   color: string;
   createdAt: number;
   effects: AudioEffects;
+  isFartified?: boolean; // Flag to indicate this is a Fartify recording
+  fartifyData?: {
+    originalTranscript: string;
+    originalAudioUri: string;
+    sequence: Array<{ sound: any; startTime: number; duration: number }>;
+    totalDuration: number;
+  };
 }
 
 export interface AudioEffects {
