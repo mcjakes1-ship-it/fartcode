@@ -110,7 +110,7 @@ export interface FartifyResult {
 }
 
 /**
- * Analyze pitch characteristics of the audio using AI
+ * Analyze pitch characteristics using detailed AI audio understanding
  */
 async function analyzePitchPattern(
   transcript: string,
@@ -122,48 +122,54 @@ async function analyzePitchPattern(
       apiKey: OPENAI_API_KEY,
     });
 
+    // Create detailed prompt for musical analysis
+    const musicalContext = transcript.toLowerCase().includes("birthday") ||
+                          transcript.toLowerCase().includes("song") ||
+                          transcript.toLowerCase().includes("sing");
+
     const response = await openai.chat.completions.create({
       model: "gpt-4o",
       messages: [
         {
           role: "system",
-          content: `You are an audio analysis expert. Analyze the pitch pattern of speech based on linguistic patterns.
+          content: `You are a music theory expert analyzing sung melodies. Given words with timestamps, estimate the pitch (in Hz) for each word based on melodic patterns.
 
-For each word, estimate the pitch in Hz based on:
-- Typical human voice range (male: 85-180 Hz, female: 165-255 Hz)
-- Syllable emphasis (stressed syllables are higher pitch)
-- Sentence melody (questions rise, statements fall)
-- Word position (beginning words often higher)
+${musicalContext ? 'This appears to be singing. Use these musical pitch ranges:' : 'Use natural speech pitch ranges:'}
+- Very low notes: 100-140 Hz (like "do" in low octave)
+- Low notes: 140-180 Hz
+- Mid-low notes: 180-220 Hz (middle "do")
+- Mid notes: 220-280 Hz (around "mi")
+- Mid-high notes: 280-350 Hz (around "sol")
+- High notes: 350-450 Hz (high "do")
+- Very high notes: 450-600 Hz
 
-Return a JSON array where each word has an estimated "pitch" in Hz.
+For singing, create MORE pitch variation to capture melody:
+- Opening words often start mid-range
+- Melodic lines have clear rises and falls
+- Emphasized words are higher pitch
+- Questions/phrases end with pitch changes
+- Repeat patterns have similar pitches
 
-Example input: ["Happy", "birthday", "to", "you"]
-Example output: [
-  {"word": "Happy", "pitch": 220},
-  {"word": "birthday", "pitch": 200},
-  {"word": "to", "pitch": 180},
-  {"word": "you", "pitch": 240}
-]`,
+Return JSON array with pitch in Hz for each word, considering musical phrasing and melody.`,
         },
         {
           role: "user",
-          content: `Analyze pitch pattern for: ${JSON.stringify(words.map(w => w.word))}\n\nReturn JSON array only.`,
+          content: `Words: ${JSON.stringify(words.map((w, i) => ({ index: i, word: w.word, startTime: w.start })))}\n\nAnalyze pitch pattern for ${musicalContext ? 'this sung melody' : 'this speech'}. Return JSON with "pitches" array.`,
         },
       ],
       response_format: { type: "json_object" },
     });
 
     const analysis = JSON.parse(response.choices[0].message.content || "{}");
-    const pitchData = analysis.words || analysis.pitches || [];
+    const pitchData = analysis.pitches || [];
 
     // Merge pitch data with word timings
     return words.map((word, i) => ({
       ...word,
-      pitch: pitchData[i]?.pitch || 200, // Default to mid-range
+      pitch: pitchData[i]?.pitch || estimatePitchFromPosition(i, words.length, word.word),
     }));
   } catch (error) {
     console.error("Pitch analysis error:", error);
-    // Fallback: estimate pitch based on position and word length
     return words.map((word, i) => ({
       ...word,
       pitch: estimatePitchFromPosition(i, words.length, word.word),
@@ -364,13 +370,37 @@ export const fartifyAudio = async (audioUri: string): Promise<FartifyResult> => 
     const syllableTimings = breakIntoSyllables(wordTimingsWithPitch);
     console.log("Syllable count:", syllableTimings.length);
 
-    // Step 6: Make syllables even shorter for staccato effect (60% of original duration)
-    const staccatoSyllables = syllableTimings.map(s => ({
+    // Step 6: FURTHER subdivide long syllables for better note density
+    const subdividedSyllables: SyllableTiming[] = [];
+    for (const syllable of syllableTimings) {
+      // If syllable is longer than 300ms, split it into multiple notes for melody
+      if (syllable.duration > 300) {
+        const noteCount = Math.ceil(syllable.duration / 200); // One note every ~200ms
+        const noteDuration = syllable.duration / noteCount;
+
+        for (let i = 0; i < noteCount; i++) {
+          subdividedSyllables.push({
+            ...syllable,
+            start: syllable.start + (i * noteDuration),
+            end: syllable.start + ((i + 1) * noteDuration),
+            duration: noteDuration,
+            syllable: syllable.syllable + (i > 0 ? `~${i}` : ''),
+          });
+        }
+      } else {
+        subdividedSyllables.push(syllable);
+      }
+    }
+
+    console.log("Subdivided to", subdividedSyllables.length, "notes");
+
+    // Step 7: Make notes shorter for crisp staccato effect (40% of original duration)
+    const staccatoSyllables = subdividedSyllables.map(s => ({
       ...s,
-      duration: Math.max(50, s.duration * 0.6), // At least 50ms, max 60% of syllable length
+      duration: Math.max(40, s.duration * 0.4), // At least 40ms, max 40% of note length
     }));
 
-    // Step 7: Generate precise fart sequence
+    // Step 8: Generate precise fart sequence
     const fartSequence = generatePreciseFartSequence(staccatoSyllables);
 
     console.log(`Generated ${fartSequence.length} farts for ${durationMs}ms audio`);
