@@ -252,7 +252,7 @@ export default function GenerateScreen() {
                     fontSize: 15,
                     textAlign: "center",
                     fontWeight: "700",
-                    color: "#78350F",
+                    color: "#6B8E4E",
                     letterSpacing: 0.3,
                     lineHeight: 22,
                   }}
@@ -281,12 +281,12 @@ export default function GenerateScreen() {
                   }}
                 >
                   <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-                    <Ionicons name="cloud-outline" size={18} color="#F59E0B" />
+                    <Ionicons name="cloud-outline" size={18} color="#6B8E4E" />
                     <Text
                       style={{
                         fontSize: 15,
                         fontWeight: "700",
-                        color: "#78350F",
+                        color: "#6B8E4E",
                         letterSpacing: 0.2,
                       }}
                     >
@@ -302,7 +302,7 @@ export default function GenerateScreen() {
                       ? "#DC2626"
                       : isNearLimit
                       ? "#EA580C"
-                      : "#92400E",
+                      : "#6B8E4E",
                   }}
                 >
                   {characterCount}/{MAX_DESCRIPTION_LENGTH}
@@ -346,7 +346,7 @@ export default function GenerateScreen() {
                   onBlur={() => setIsFocused(false)}
                   style={{
                     fontSize: 16,
-                    color: "#78350F",
+                    color: "#6B8E4E",
                     fontWeight: "500",
                     lineHeight: 24,
                     textAlignVertical: "top",
@@ -378,11 +378,11 @@ export default function GenerateScreen() {
               >
                 <Ionicons name="warning" size={22} color="#F59E0B" />
                 <View style={{ flex: 1, marginLeft: 12 }}>
-                  <Text style={{ fontSize: 14, color: "#92400E", fontWeight: "500" }}>
+                  <Text style={{ fontSize: 14, color: "#6B8E4E", fontWeight: "500" }}>
                     {storageWarning}
                   </Text>
                   <Pressable onPress={clearStorageWarning} style={{ marginTop: 8 }}>
-                    <Text style={{ fontSize: 13, color: "#78350F", fontWeight: "600" }}>
+                    <Text style={{ fontSize: 13, color: "#6B8E4E", fontWeight: "600" }}>
                       Dismiss
                     </Text>
                   </Pressable>
@@ -426,7 +426,7 @@ export default function GenerateScreen() {
                 style={{
                   backgroundColor: isGenerating || !description.trim()
                     ? "rgba(209, 213, 219, 0.8)"
-                    : "#F59E0B",
+                    : "#C4A574",
                   paddingVertical: 18,
                   borderRadius: 20,
                   alignItems: "center",
@@ -435,7 +435,7 @@ export default function GenerateScreen() {
                   borderColor: isGenerating || !description.trim()
                     ? "rgba(229, 231, 235, 0.9)"
                     : "rgba(255, 255, 255, 0.3)",
-                  shadowColor: isGenerating || !description.trim() ? "#000" : "#F59E0B",
+                  shadowColor: isGenerating || !description.trim() ? "#000" : "#C4A574",
                   shadowOffset: { width: 0, height: 6 },
                   shadowOpacity: isGenerating || !description.trim() ? 0.08 : 0.3,
                   shadowRadius: 12,
@@ -500,16 +500,16 @@ export default function GenerateScreen() {
               }}
             >
               <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, marginBottom: 8 }}>
-                <Ionicons name="sparkles" size={16} color="#F59E0B" />
-                <Ionicons name="sparkles" size={20} color="#FBBF24" />
-                <Ionicons name="sparkles" size={16} color="#F59E0B" />
+                <Ionicons name="sparkles" size={16} color="#6B8E4E" />
+                <Ionicons name="sparkles" size={20} color="#8BAC6B" />
+                <Ionicons name="sparkles" size={16} color="#6B8E4E" />
               </View>
               <Text
                 style={{
                   fontSize: 14,
                   textAlign: "center",
                   fontWeight: "600",
-                  color: "#78350F",
+                  color: "#6B8E4E",
                   lineHeight: 21,
                   letterSpacing: 0.2,
                 }}
