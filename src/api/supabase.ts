@@ -98,9 +98,25 @@ export async function uploadRecordingToSupabase(fileUri: string): Promise<string
       throw error;
     }
 
-    // Return full inputPath for fartify-melodic
+    // Get a signed URL that expires in 10 minutes (for edge function to download)
+    const { data: signedUrlData, error: signedError } = await supabase.storage
+      .from("user_inputs")
+      .createSignedUrl(data.path, 600); // 600 seconds = 10 minutes
+
+    if (signedError) {
+      console.error("Error creating signed URL:", signedError);
+      // Fall back to path
+      const fullPath = `user_inputs/${data.path}`;
+      console.log(`Uploaded recording to: ${fullPath} (no signed URL)`);
+      return fullPath;
+    }
+
+    const signedUrl = signedUrlData.signedUrl;
+    console.log(`Created signed URL: ${signedUrl}`);
+
+    // Return just the path - edge function should handle authentication
     const fullPath = `user_inputs/${data.path}`;
-    console.log(`Uploaded recording to: ${fullPath}`);
+    console.log(`Returning path: ${fullPath}`);
     return fullPath;
   } catch (error) {
     console.error("Error uploading recording to Supabase:", error);
@@ -155,6 +171,9 @@ export async function getFartEvents(
 
     if (!response.ok) {
       const errorText = await response.text();
+      console.error("Fartify-melodic error response:", errorText);
+      console.error("Request was sent with inputPath:", inputPath);
+      console.error("Full request payload was:", { inputPath, mode, quantizeMs });
       throw new Error(`Fartify-melodic error (${response.status}): ${errorText}`);
     }
 
