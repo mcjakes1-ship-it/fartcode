@@ -20,12 +20,12 @@ export default function FartifyScreen() {
   const [isRecording, setIsRecording] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
   const [recordedUri, setRecordedUri] = useState<string | null>(null);
-  const [fartifiedResult, setFartifiedResult] = useState<{ uri: string | number; transcript?: string } | null>(null);
+  const [fartifiedResult, setFartifiedResult] = useState<{ uri: string | number | Array<{ sound: any; delayMs: number }>; transcript?: string } | null>(null);
   const [duration, setDuration] = useState(0);
   const [buttonScale] = useState(new Animated.Value(1));
   const recordingAnimation = useRef(new Animated.Value(0)).current;
   const durationInterval = useRef<NodeJS.Timeout | null>(null);
-  const [currentSound, setCurrentSound] = useState<Audio.Sound | null>(null);
+  const [currentSounds, setCurrentSounds] = useState<Audio.Sound[]>([]);
 
   const startRecording = async () => {
     try {
@@ -126,16 +126,8 @@ export default function FartifyScreen() {
       });
 
       // Automatically play the result
-      const sound = await playFartifiedAudio(result.uri);
-      setCurrentSound(sound);
-
-      // Clean up sound when done
-      sound.setOnPlaybackStatusUpdate((status) => {
-        if (status.isLoaded && status.didJustFinish) {
-          sound.unloadAsync();
-          setCurrentSound(null);
-        }
-      });
+      const sounds = await playFartifiedAudio(result.uri);
+      setCurrentSounds(sounds);
 
     } catch (err) {
       console.error("Failed to process fartify:", err);
@@ -149,33 +141,30 @@ export default function FartifyScreen() {
     if (!fartifiedResult) return;
 
     try {
-      // Stop current sound if playing
-      if (currentSound) {
-        await currentSound.stopAsync();
-        await currentSound.unloadAsync();
+      // Stop current sounds if playing
+      if (currentSounds.length > 0) {
+        for (const sound of currentSounds) {
+          await sound.stopAsync();
+          await sound.unloadAsync();
+        }
       }
 
       // Play the fartified result
-      const sound = await playFartifiedAudio(fartifiedResult.uri);
-      setCurrentSound(sound);
+      const sounds = await playFartifiedAudio(fartifiedResult.uri);
+      setCurrentSounds(sounds);
 
-      // Clean up when done
-      sound.setOnPlaybackStatusUpdate((status) => {
-        if (status.isLoaded && status.didJustFinish) {
-          sound.unloadAsync();
-          setCurrentSound(null);
-        }
-      });
     } catch (err) {
       console.error("Failed to play result:", err);
       Alert.alert("Error", "Failed to play audio. Please try again.");
     }
   };
 
-  const resetAndRecordAgain = () => {
-    if (currentSound) {
-      currentSound.unloadAsync();
-      setCurrentSound(null);
+  const resetAndRecordAgain = async () => {
+    if (currentSounds.length > 0) {
+      for (const sound of currentSounds) {
+        await sound.unloadAsync();
+      }
+      setCurrentSounds([]);
     }
     setRecordedUri(null);
     setFartifiedResult(null);

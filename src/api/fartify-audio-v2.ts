@@ -85,7 +85,7 @@ interface VoiceAnalysis {
 }
 
 interface FartifyResult {
-  uri: string | number;
+  uri: string | number | Array<{ sound: any; delayMs: number }>;
   duration: number;
   transcript?: string;
   analysis?: VoiceAnalysis;
@@ -276,12 +276,9 @@ export const fartifyAudio = async (audioUri: string): Promise<FartifyResult> => 
     const fartSequence = generateFartSequence(analysis);
     console.log("Fart sequence generated with", fartSequence.length, "sounds");
 
-    // Step 5: For MVP, return the first fart sound
-    // In production, you'd mix these together at the right timing
-    const selectedSound = fartSequence[0]?.sound || FART_LIBRARY.midPitch.medium[0];
-
+    // Step 5: Return the full sequence for playback
     return {
-      uri: selectedSound,
+      uri: fartSequence, // Pass the whole sequence
       duration: durationMs,
       transcript,
       analysis,
@@ -293,18 +290,42 @@ export const fartifyAudio = async (audioUri: string): Promise<FartifyResult> => 
 };
 
 /**
- * Play a fartified audio result
+ * Play a fartified audio result (handles sequences)
  */
 export const playFartifiedAudio = async (
-  resultUri: string | number
-): Promise<Audio.Sound> => {
+  resultUri: string | number | Array<{ sound: any; delayMs: number }>
+): Promise<Audio.Sound[]> => {
   try {
-    const { sound } = await Audio.Sound.createAsync(
-      typeof resultUri === "string" ? { uri: resultUri } : resultUri,
-      { shouldPlay: true }
-    );
+    // If it's a sequence, play all sounds with timing
+    if (Array.isArray(resultUri)) {
+      const sounds: Audio.Sound[] = [];
 
-    return sound;
+      for (const item of resultUri) {
+        // Wait for the delay
+        await new Promise(resolve => setTimeout(resolve, item.delayMs - (sounds.length > 0 ? resultUri[sounds.length - 1].delayMs : 0)));
+
+        // Play the sound
+        const { sound } = await Audio.Sound.createAsync(item.sound, { shouldPlay: true });
+        sounds.push(sound);
+
+        // Clean up after it finishes
+        sound.setOnPlaybackStatusUpdate((status) => {
+          if (status.isLoaded && status.didJustFinish) {
+            sound.unloadAsync();
+          }
+        });
+      }
+
+      return sounds;
+    } else {
+      // Single sound playback
+      const { sound } = await Audio.Sound.createAsync(
+        typeof resultUri === "string" ? { uri: resultUri } : resultUri,
+        { shouldPlay: true }
+      );
+
+      return [sound];
+    }
   } catch (error) {
     console.error("Playback error:", error);
     throw error;
