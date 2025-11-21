@@ -13,12 +13,14 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import { Audio } from "expo-av";
-import { fartifyAudioPitchAware, playPitchAwareFartifiedSequence } from "../api/fartify-pitch-aware";
-import type { PitchAwareResult } from "../api/fartify-pitch-aware";
+import {
+  uploadRecordingToSupabase,
+  getFartEvents,
+  playFartEvents,
+  type FartifyMelodicEvent
+} from "../api/supabase";
 import useFartStore from "../state/fartStore";
 import * as FileSystem from "expo-file-system";
-import { callHelloWorld } from "../api/supabase";
-import type { HelloWorldResponse, FartEvent } from "../api/supabase";
 
 export default function FartifyScreen() {
   const insets = useSafeAreaInsets();
@@ -27,14 +29,13 @@ export default function FartifyScreen() {
   const [isRecording, setIsRecording] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
   const [recordedUri, setRecordedUri] = useState<string | null>(null);
-  const [fartifiedResult, setFartifiedResult] = useState<PitchAwareResult | null>(null);
+  const [fartifiedEvents, setFartifiedEvents] = useState<FartifyMelodicEvent[] | null>(null);
   const [duration, setDuration] = useState(0);
   const [buttonScale] = useState(new Animated.Value(1));
   const recordingAnimation = useRef(new Animated.Value(0)).current;
   const durationInterval = useRef<NodeJS.Timeout | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [supabaseMessage, setSupabaseMessage] = useState<string>("");
-  const [supabaseResponse, setSupabaseResponse] = useState<HelloWorldResponse | null>(null);
+  const [statusMessage, setStatusMessage] = useState<string>("");
 
   const startRecording = async () => {
     try {
@@ -124,50 +125,40 @@ export default function FartifyScreen() {
     if (!recordedUri) return;
 
     setIsProcessing(true);
-    setSupabaseMessage("");
-    setSupabaseResponse(null);
+    setStatusMessage("");
 
     try {
-      // First, transcribe the audio to get a description
-      console.log("Starting Pitch-Aware Fartify...");
-      const result = await fartifyAudioPitchAware(recordedUri);
+      console.log("Starting Fartify-Melodic workflow...");
 
-      const description = result.transcript || "fartify voice recording";
-      const durationMs = Math.round(result.totalDuration);
+      // 1. Upload recording to Supabase Storage
+      setStatusMessage("Uploading recording...");
+      console.log("Uploading recording to Supabase Storage...");
+      const inputPath = await uploadRecordingToSupabase(recordedUri);
+      console.log(`Uploaded to: ${inputPath}`);
 
-      console.log(`Using description: "${description}"`);
-      console.log(`Duration: ${durationMs}ms`);
+      // 2. Call fartify-melodic edge function
+      setStatusMessage("Analyzing audio and generating fart melody...");
+      console.log("Calling fartify-melodic edge function...");
+      const events = await getFartEvents(inputPath, {
+        mode: "balanced",
+        quantizeMs: 250,
+      });
+      console.log(`Received ${events.length} fart events`);
 
-      // Call Supabase Edge Function with the transcription
-      console.log("Calling Supabase hello-world function...");
-      const response = await callHelloWorld(
-        description,
-        "high",
-        durationMs
-      );
-      console.log("Supabase response:", response);
-      console.log("Full pattern from engine:", response.pattern);
+      setFartifiedEvents(events);
+      setStatusMessage(`Generated ${events.length} fart notes!`);
 
-      // Store the full response
-      setSupabaseResponse(response);
-
-      // Extract and display message from response
-      const message = response?.message || "No message returned";
-      setSupabaseMessage(message);
-      console.log("Displaying message:", message);
-      console.log(`Event count: ${response?.eventCount || 0}`);
-
-      setFartifiedResult(result);
-
-      // Automatically play the result
+      // 3. Automatically play the result
       setIsPlaying(true);
-      await playPitchAwareFartifiedSequence(result);
+      setStatusMessage("Playing fartified audio...");
+      await playFartEvents(events);
       setIsPlaying(false);
+      setStatusMessage("Playback complete!");
 
     } catch (err) {
       console.error("Failed to process fartify:", err);
       const errorMessage = err instanceof Error ? err.message : "Unknown error";
-      setSupabaseMessage(`Error: ${errorMessage}`);
+      setStatusMessage(`Error: ${errorMessage}`);
       Alert.alert("Error", "Failed to fartify audio. Please try again.");
     } finally {
       setIsProcessing(false);
@@ -175,11 +166,11 @@ export default function FartifyScreen() {
   };
 
   const playResult = async () => {
-    if (!fartifiedResult || isPlaying) return;
+    if (!fartifiedEvents || isPlaying) return;
 
     try {
       setIsPlaying(true);
-      await playPitchAwareFartifiedSequence(fartifiedResult);
+      await playFartEvents(fartifiedEvents);
       setIsPlaying(false);
     } catch (err) {
       console.error("Failed to play result:", err);
@@ -190,15 +181,14 @@ export default function FartifyScreen() {
 
   const resetAndRecordAgain = async () => {
     setRecordedUri(null);
-    setFartifiedResult(null);
+    setFartifiedEvents(null);
     setDuration(0);
     setIsPlaying(false);
-    setSupabaseMessage("");
-    setSupabaseResponse(null);
+    setStatusMessage("");
   };
 
   const saveToFartLocker = async () => {
-    if (!fartifiedResult || !recordedUri) return;
+    if (!fartifiedEvents || !recordedUri) return;
 
     try {
       // Copy the original recording to permanent storage
@@ -209,22 +199,15 @@ export default function FartifyScreen() {
         to: permanentUri,
       });
 
-      // Create a fart entry with Fartify data
+      // Create a fart entry with Fartify data (without fartifyData for now)
       const fartEntry = {
         id: Date.now().toString(),
-        name: `Fartified: ${fartifiedResult.transcript?.substring(0, 30) || "Recording"}`,
-        description: `${fartifiedResult.sequence.length} fart notes - ${Math.round(fartifiedResult.totalDuration / 1000)}s`,
+        name: `Fartified: ${fartifiedEvents.length} notes`,
+        description: `${fartifiedEvents.length} fart notes from recording`,
         audioUri: permanentUri,
         color: "#C4A574", // Golden brown color for Fartify recordings
         createdAt: Date.now(),
         effects: { reverb: 0, pitch: 0, delay: 0 },
-        isFartified: true,
-        fartifyData: {
-          originalTranscript: fartifiedResult.transcript,
-          originalAudioUri: permanentUri,
-          sequence: fartifiedResult.sequence,
-          totalDuration: fartifiedResult.totalDuration,
-        },
       };
 
       addFart(fartEntry);
@@ -552,7 +535,7 @@ export default function FartifyScreen() {
           </View>
 
           {/* Fartify Button */}
-          {recordedUri && !isRecording && !fartifiedResult && (
+          {recordedUri && !isRecording && !fartifiedEvents && (
             <Animated.View style={{ transform: [{ scale: buttonScale }] }}>
               <Pressable
                 onPress={processFartify}
@@ -650,7 +633,7 @@ export default function FartifyScreen() {
           )}
 
           {/* Result Playback Controls */}
-          {fartifiedResult && (
+          {fartifiedEvents && (
             <View style={{ gap: 12 }}>
               <View
                 style={{
@@ -681,32 +664,30 @@ export default function FartifyScreen() {
                     Fartify Complete! 💨
                   </Text>
                 </View>
-                {fartifiedResult.transcript && (
-                  <>
-                    <Text
-                      style={{
-                        fontSize: 13,
-                        color: "#6B8E4E",
-                        textAlign: "center",
-                        fontWeight: "600",
-                        opacity: 0.8,
-                        marginBottom: 8,
-                      }}
-                    >
-                      &quot;{fartifiedResult.transcript}&quot;
-                    </Text>
-                    <Text
-                      style={{
-                        fontSize: 11,
-                        color: "#6B8E4E",
-                        textAlign: "center",
-                        fontWeight: "600",
-                        opacity: 0.6,
-                      }}
-                    >
-                      {fartifiedResult.sequence.length} farts matched to your voice
-                    </Text>
-                  </>
+                <Text
+                  style={{
+                    fontSize: 13,
+                    color: "#6B8E4E",
+                    textAlign: "center",
+                    fontWeight: "600",
+                    opacity: 0.8,
+                    marginBottom: 8,
+                  }}
+                >
+                  {fartifiedEvents.length} fart notes generated
+                </Text>
+                {statusMessage && (
+                  <Text
+                    style={{
+                      fontSize: 11,
+                      color: "#6B8E4E",
+                      textAlign: "center",
+                      fontWeight: "600",
+                      opacity: 0.6,
+                    }}
+                  >
+                    {statusMessage}
+                  </Text>
                 )}
               </View>
 

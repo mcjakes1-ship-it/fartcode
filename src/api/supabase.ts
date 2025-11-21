@@ -3,10 +3,18 @@
  *
  * This module provides a typed client for calling Supabase Edge Functions.
  * Make sure to add your Supabase credentials to .env:
- * - SUPABASE_URL=https://<your-project-id>.supabase.co
- * - SUPABASE_ANON_KEY=<your-anon-key>
+ * - EXPO_PUBLIC_SUPABASE_URL=https://<your-project-id>.supabase.co
+ * - EXPO_PUBLIC_SUPABASE_ANON_KEY=<your-anon-key>
  */
 
+import * as FileSystem from "expo-file-system";
+import { Audio } from "expo-av";
+
+// ===== TYPE DEFINITIONS =====
+
+/**
+ * Old hello-world function types (deprecated, kept for backward compatibility)
+ */
 interface HelloWorldRequest {
   description: string;
   intensity: string;
@@ -31,12 +39,253 @@ interface HelloWorldResponse {
 }
 
 /**
- * Calls the hello-world Supabase Edge Function
+ * New fartify-melodic function types
+ */
+export interface FartifyMelodicEvent {
+  start: number;        // Start time in seconds
+  end: number;          // End time in seconds
+  fartUrl: string;      // Public URL to fart sample
+  playbackRate: number; // Pitch adjustment (1.0 = normal)
+  gain?: number;        // Volume (0-1)
+}
+
+export interface FartifyMelodicResponse {
+  events: FartifyMelodicEvent[];
+  success?: boolean;
+  error?: string;
+}
+
+export interface FartifyOptions {
+  mode?: "balanced" | "low_only" | "high_only" | "random_in_range" | "chaos";
+  quantizeMs?: number; // 0 = no quantization, or snap to grid (e.g., 250ms)
+}
+
+// ===== HELPER FUNCTIONS =====
+
+/**
+ * Uploads a recording to Supabase Storage
  *
- * @param description - Text description input
- * @param intensity - Intensity level input
- * @param durationMs - Optional duration in milliseconds (defaults to 5000)
- * @returns Promise with the function response
+ * @param fileUri - Local file URI from Expo FileSystem
+ * @returns Storage path (e.g., "user_inputs/recording-123456.wav")
+ */
+export async function uploadRecordingToSupabase(fileUri: string): Promise<string> {
+  const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL;
+  const supabaseAnonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY;
+
+  if (!supabaseUrl || !supabaseAnonKey) {
+    throw new Error(
+      "Missing Supabase credentials. Please add EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_ANON_KEY to your .env file."
+    );
+  }
+
+  const fileName = `recording-${Date.now()}.wav`;
+  const storagePath = `user_inputs/${fileName}`;
+
+  try {
+    // Upload using FormData for React Native compatibility
+    const uploadUrl = `${supabaseUrl}/storage/v1/object/user_inputs/${fileName}`;
+
+    // Create FormData for file upload
+    const formData = new FormData();
+    formData.append("file", {
+      uri: fileUri,
+      type: "audio/wav",
+      name: fileName,
+    } as any);
+
+    const response = await fetch(uploadUrl, {
+      method: "POST",
+      headers: {
+        "Authorization": `Bearer ${supabaseAnonKey}`,
+      },
+      body: formData,
+    });
+
+    if (!response.ok) {
+      const errorText = await response.text();
+      throw new Error(`Upload failed (${response.status}): ${errorText}`);
+    }
+
+    console.log(`Uploaded recording to: ${storagePath}`);
+    return storagePath;
+  } catch (error) {
+    console.error("Error uploading recording to Supabase:", error);
+    throw error;
+  }
+}
+
+/**
+ * Calls the fartify-melodic Edge Function
+ *
+ * @param inputPath - Storage path returned from uploadRecordingToSupabase
+ * @param options - Fartify configuration options
+ * @returns Fart events with timing and pitch information
+ */
+export async function getFartEvents(
+  inputPath: string,
+  options: FartifyOptions = {}
+): Promise<FartifyMelodicEvent[]> {
+  const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL;
+  const supabaseAnonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY;
+
+  if (!supabaseUrl || !supabaseAnonKey) {
+    throw new Error(
+      "Missing Supabase credentials. Please add EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_ANON_KEY to your .env file."
+    );
+  }
+
+  const mode = options.mode ?? "balanced";
+  const quantizeMs = options.quantizeMs ?? 250;
+
+  const url = `${supabaseUrl}/functions/v1/fartify-melodic`;
+
+  try {
+    const response = await fetch(url, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${supabaseAnonKey}`,
+      },
+      body: JSON.stringify({
+        inputPath,
+        mode,
+        quantizeMs,
+      }),
+    });
+
+    if (!response.ok) {
+      const errorText = await response.text();
+      throw new Error(`Fartify-melodic error (${response.status}): ${errorText}`);
+    }
+
+    const data = await response.json();
+
+    if (!data.events || data.events.length === 0) {
+      console.warn("No fart events returned from fartify-melodic");
+      return [];
+    }
+
+    console.log(`Received ${data.events.length} fart events from fartify-melodic`);
+    return data.events;
+  } catch (error) {
+    console.error("Error calling fartify-melodic:", error);
+    throw error;
+  }
+}
+
+/**
+ * Plays fart events using Expo AV (React Native compatible)
+ *
+ * @param events - Array of fart events from getFartEvents
+ */
+export async function playFartEvents(events: FartifyMelodicEvent[]): Promise<void> {
+  if (!events || events.length === 0) {
+    console.warn("No fart events to play");
+    return;
+  }
+
+  // Configure audio mode for playback
+  await Audio.setAudioModeAsync({
+    allowsRecordingIOS: false,
+    playsInSilentModeIOS: true,
+    staysActiveInBackground: false,
+  });
+
+  const startTime = Date.now();
+
+  try {
+    // Play all events with timing
+    const playPromises = events.map(async (event) => {
+      try {
+        // Calculate when to start this event
+        const delayMs = event.start * 1000;
+        const durationMs = Math.max(10, (event.end - event.start) * 1000);
+
+        // Wait until it's time to play
+        const elapsed = Date.now() - startTime;
+        const waitTime = Math.max(0, delayMs - elapsed);
+
+        if (waitTime > 0) {
+          await new Promise((resolve) => setTimeout(resolve, waitTime));
+        }
+
+        // Load and play the sound
+        const { sound } = await Audio.Sound.createAsync(
+          { uri: event.fartUrl },
+          {
+            shouldPlay: true,
+            rate: event.playbackRate || 1.0,
+            volume: event.gain ?? 1.0,
+          }
+        );
+
+        // Stop after duration
+        setTimeout(async () => {
+          try {
+            await sound.stopAsync();
+            await sound.unloadAsync();
+          } catch (err) {
+            console.error("Error stopping sound:", err);
+          }
+        }, durationMs);
+      } catch (err) {
+        console.error("Error playing fart event:", err);
+      }
+    });
+
+    // Wait for all sounds to finish
+    await Promise.all(playPromises);
+
+    // Wait for the longest event to finish
+    const longestEvent = events.reduce(
+      (max, ev) => Math.max(max, ev.end),
+      0
+    );
+    const totalDuration = longestEvent * 1000;
+    const elapsed = Date.now() - startTime;
+    const remainingTime = Math.max(0, totalDuration - elapsed);
+
+    if (remainingTime > 0) {
+      await new Promise((resolve) => setTimeout(resolve, remainingTime));
+    }
+  } catch (error) {
+    console.error("Error in playFartEvents:", error);
+    throw error;
+  }
+}
+
+/**
+ * One-call wrapper: Upload → Fartify → Play
+ *
+ * @param fileUri - Local file URI from recording
+ * @param options - Fartify configuration options
+ */
+export async function fartifyRecording(
+  fileUri: string,
+  options: FartifyOptions = {}
+): Promise<FartifyMelodicEvent[]> {
+  console.log("Starting fartifyRecording workflow...");
+
+  // 1. Upload to Supabase Storage
+  console.log("Uploading recording to Supabase...");
+  const inputPath = await uploadRecordingToSupabase(fileUri);
+
+  // 2. Get fart events from edge function
+  console.log("Getting fart events from fartify-melodic...");
+  const events = await getFartEvents(inputPath, options);
+
+  // 3. Play the events
+  console.log("Playing fart events...");
+  await playFartEvents(events);
+
+  return events;
+}
+
+// ===== LEGACY FUNCTION (Backward Compatibility) =====
+
+/**
+ * @deprecated Use fartifyRecording instead
+ * Calls the old hello-world Supabase Edge Function
  */
 export async function callHelloWorld(
   description: string,

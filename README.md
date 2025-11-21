@@ -104,6 +104,17 @@ Clean, modern interface following Apple's Human Interface Guidelines:
 
 ## Last Updated
 
+**Fartify-Melodic Integration (2025-11-21):**
+- **Upgraded to Supabase fartify-melodic edge function** for advanced audio processing
+- **Cloud-based audio upload and processing** via Supabase Storage
+- **Professional fart event sequencing** with precise timing and pitch control
+- Replaced local pitch-aware algorithm with server-side melodic engine
+- Multiple fart generation modes: balanced, low_only, high_only, random_in_range, chaos
+- Quantization support for rhythmic snapping (250ms grid by default)
+- Real-time playback with Expo AV using precise timing and pitch shifting
+- Full React Native compatibility (replaced Web Audio API with Expo AV)
+- Upload → Process → Play workflow with detailed status messages
+
 **Fart Sound Library Auto-Population (2025-11-21):**
 - **Populated fart library with 100+ categorized sounds** from 136 available audio files
 - Intelligent auto-categorization based on filename patterns and file size analysis
