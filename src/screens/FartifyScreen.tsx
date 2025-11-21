@@ -125,14 +125,17 @@ export default function FartifyScreen() {
 
     try {
       // Call Supabase Edge Function
+      console.log("Calling Supabase hello-world function...");
       const supabaseResponse = await callHelloWorld(
         "fartify voice recording",
         "high"
       );
+      console.log("Supabase response:", supabaseResponse);
 
       // Extract and display message from response
       const message = supabaseResponse?.message || JSON.stringify(supabaseResponse);
       setSupabaseMessage(message);
+      console.log("Displaying message:", message);
 
       // Actually process the audio and generate fart sounds
       const result = await fartifyAudioPitchAware(recordedUri);
