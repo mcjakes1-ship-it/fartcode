@@ -137,7 +137,7 @@ export async function getFartEvents(
   const mode = options.mode ?? "balanced";
   const quantizeMs = options.quantizeMs ?? 250;
 
-  const url = `${supabaseUrl}/functions/v1/fartify-melodic`;
+  const url = "https://zhiyvyhminxudkkingge.supabase.co/functions/v1/fartify-melodic";
 
   try {
     const response = await fetch(url, {
