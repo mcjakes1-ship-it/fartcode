@@ -79,7 +79,7 @@ export default function CollectionScreen() {
           <FlashList
             data={farts}
             renderItem={({ item: fart }) => (
-              <View style={{ width: '33.33%', padding: 8, alignItems: 'center' }}>
+              <View style={{ width: '33.33%', paddingVertical: 12, alignItems: 'center', justifyContent: 'center' }}>
                 {/* Main Fart Button */}
                 <Pressable
                   onPress={() => handlePlayFart(fart)}
@@ -92,7 +92,7 @@ export default function CollectionScreen() {
                     borderRadius: 12,
                     alignItems: 'center',
                     justifyContent: 'center',
-                    backgroundColor: 'transparent',
+                    backgroundColor: fart.color,
                   }}
                 >
                   <Text style={{ fontSize: 48 }}>💨</Text>
@@ -102,7 +102,7 @@ export default function CollectionScreen() {
                 <Text
                   className="text-xs font-medium text-gray-900 mt-2 text-center"
                   numberOfLines={2}
-                  style={{ width: '100%' }}
+                  style={{ width: '100%', paddingHorizontal: 4 }}
                 >
                   {fart.name}
                 </Text>
@@ -132,9 +132,8 @@ export default function CollectionScreen() {
             )}
             keyExtractor={(item) => item.id}
             numColumns={3}
-            estimatedItemSize={140}
+            estimatedItemSize={160}
             contentContainerStyle={{
-              paddingHorizontal: 16,
               paddingTop: 16,
               paddingBottom: insets.bottom + 16,
             }}
