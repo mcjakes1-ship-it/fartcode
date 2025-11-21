@@ -89,11 +89,11 @@ export default function CollectionScreen() {
         />
 
         {/* Header with Logo */}
-        <View style={{ paddingHorizontal: 0, paddingVertical: 16, alignItems: "center" }}>
-          <View style={{ width: "100%", paddingHorizontal: 12, alignItems: "center", marginBottom: 12 }}>
+        <View style={{ paddingHorizontal: 0, paddingVertical: 12, alignItems: "center" }}>
+          <View style={{ width: "100%", paddingHorizontal: 8, alignItems: "center", marginBottom: 10 }}>
             <Image
               source={require("../../assets/image-1763688097.png")}
-              style={{ width: "100%", height: 200 }}
+              style={{ width: "100%", height: 240 }}
               resizeMode="contain"
             />
           </View>
