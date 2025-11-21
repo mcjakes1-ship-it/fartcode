@@ -16,7 +16,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import { FlashList } from "@shopify/flash-list";
 import useFartStore, { FartSound } from "../state/fartStore";
 import { playSound } from "../utils/audioUtils";
-import { playSimpleFartifiedSequence } from "../api/fartify-simple";
+import { playPitchAwareFartifiedSequence } from "../api/fartify-pitch-aware";
 import * as Sharing from "expo-sharing";
 
 export default function CollectionScreen() {
@@ -33,8 +33,8 @@ export default function CollectionScreen() {
 
       // Check if this is a Fartify recording
       if (fart.isFartified && fart.fartifyData) {
-        // Play the fartified sequence by reconstructing the SimpleFartifyResult
-        await playSimpleFartifiedSequence({
+        // Play the fartified sequence by reconstructing the PitchAwareResult
+        await playPitchAwareFartifiedSequence({
           sequence: fart.fartifyData.sequence,
           totalDuration: fart.fartifyData.totalDuration,
           transcript: fart.fartifyData.originalTranscript,

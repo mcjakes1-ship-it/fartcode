@@ -25,7 +25,7 @@ export interface PitchAwareResult {
     index: number;
     startTime: number;
     duration: number;
-    estimatedMidi: number;
+    estimatedMidi?: number; // Optional for backward compatibility
   }>;
   totalDuration: number;
   transcript: string;

@@ -12,8 +12,8 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import { Audio } from "expo-av";
-import { fartifyAudioSimple, playSimpleFartifiedSequence } from "../api/fartify-simple";
-import type { SimpleFartifyResult } from "../api/fartify-simple";
+import { fartifyAudioPitchAware, playPitchAwareFartifiedSequence } from "../api/fartify-pitch-aware";
+import type { PitchAwareResult } from "../api/fartify-pitch-aware";
 import useFartStore from "../state/fartStore";
 import * as FileSystem from "expo-file-system";
 
@@ -24,7 +24,7 @@ export default function FartifyScreen() {
   const [isRecording, setIsRecording] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
   const [recordedUri, setRecordedUri] = useState<string | null>(null);
-  const [fartifiedResult, setFartifiedResult] = useState<SimpleFartifyResult | null>(null);
+  const [fartifiedResult, setFartifiedResult] = useState<PitchAwareResult | null>(null);
   const [duration, setDuration] = useState(0);
   const [buttonScale] = useState(new Animated.Value(1));
   const recordingAnimation = useRef(new Animated.Value(0)).current;
@@ -122,13 +122,13 @@ export default function FartifyScreen() {
 
     try {
       // Actually process the audio and generate fart sounds
-      const result = await fartifyAudioSimple(recordedUri);
+      const result = await fartifyAudioPitchAware(recordedUri);
 
       setFartifiedResult(result);
 
       // Automatically play the result
       setIsPlaying(true);
-      await playSimpleFartifiedSequence(result);
+      await playPitchAwareFartifiedSequence(result);
       setIsPlaying(false);
 
     } catch (err) {
@@ -144,7 +144,7 @@ export default function FartifyScreen() {
 
     try {
       setIsPlaying(true);
-      await playSimpleFartifiedSequence(fartifiedResult);
+      await playPitchAwareFartifiedSequence(fartifiedResult);
       setIsPlaying(false);
     } catch (err) {
       console.error("Failed to play result:", err);

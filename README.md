@@ -104,13 +104,22 @@ Clean, modern interface following Apple's Human Interface Guidelines:
 
 ## Last Updated
 
+**Fartify Pitch-Aware Engine (2025-11-21):**
+- Upgraded to pitch-aware Fartify engine with intelligent melody detection
+- Estimates pitch from word characteristics (position, length, duration)
+- Maps notes to C major scale (C, D, E, F, G, A, B, C) matching MIDI notes
+- Creates natural melody contours: start mid, rise, peak, fall
+- Snaps all notes to musical scale for harmonious output
+- Happy Birthday detection with proper MIDI note sequence
+- Backend-ready pitch detection engine included for future server deployment
+- Maintains backward compatibility with existing Fartify recordings
+
 **Fartify Feature Implementation & Optimization (2025-11-21):**
 - Implemented Fartify feature: record voice and transform into fart melody
 - Fixed Fart Locker icon overlapping with better spacing (paddingVertical: 20)
 - Fixed Fartify playback in Fart Locker by making sequence data serializable
 - Simplified Fartify algorithm to use musical scale mapping (like piano keys)
 - Created dedicated 8-note fart musical scale (do-re-mi-fa-sol-la-ti-do)
-- Added Happy Birthday melody detection with known note pattern
 - Fartify recordings save to Fart Locker with full playback support
 
 **Major Bug Fixes & Optimizations (2025-11-20):**
