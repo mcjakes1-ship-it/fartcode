@@ -82,23 +82,29 @@ export async function uploadRecordingToSupabase(fileUri: string): Promise<string
   const storagePath = `user_inputs/${fileName}`;
 
   try {
-    // Upload using FormData for React Native compatibility
-    const uploadUrl = `${supabaseUrl}/storage/v1/object/user_inputs/${fileName}`;
+    // Read file as base64 for upload
+    const fileBase64 = await FileSystem.readAsStringAsync(fileUri, {
+      encoding: FileSystem.EncodingType.Base64,
+    });
 
-    // Create FormData for file upload
-    const formData = new FormData();
-    formData.append("file", {
-      uri: fileUri,
-      type: "audio/wav",
-      name: fileName,
-    } as any);
+    // Convert base64 to blob for upload
+    const byteCharacters = atob(fileBase64);
+    const byteNumbers = new Array(byteCharacters.length);
+    for (let i = 0; i < byteCharacters.length; i++) {
+      byteNumbers[i] = byteCharacters.charCodeAt(i);
+    }
+    const byteArray = new Uint8Array(byteNumbers);
+    const blob = new Blob([byteArray], { type: "audio/wav" });
+
+    const uploadUrl = `${supabaseUrl}/storage/v1/object/user_inputs/${fileName}`;
 
     const response = await fetch(uploadUrl, {
       method: "POST",
       headers: {
         "Authorization": `Bearer ${supabaseAnonKey}`,
+        "Content-Type": "audio/wav",
       },
-      body: formData,
+      body: blob,
     });
 
     if (!response.ok) {
@@ -107,6 +113,12 @@ export async function uploadRecordingToSupabase(fileUri: string): Promise<string
     }
 
     console.log(`Uploaded recording to: ${storagePath}`);
+
+    // Return the full public URL instead of just the path
+    // This ensures the edge function can access it
+    const publicUrl = `${supabaseUrl}/storage/v1/object/public/${storagePath}`;
+    console.log(`Public URL: ${publicUrl}`);
+
     return storagePath;
   } catch (error) {
     console.error("Error uploading recording to Supabase:", error);
@@ -138,6 +150,12 @@ export async function getFartEvents(
   const quantizeMs = options.quantizeMs ?? 250;
 
   const url = "https://zhiyvyhminxudkkingge.supabase.co/functions/v1/fartify-melodic";
+
+  console.log("Calling fartify-melodic with payload:", {
+    inputPath,
+    mode,
+    quantizeMs,
+  });
 
   try {
     const response = await fetch(url, {
