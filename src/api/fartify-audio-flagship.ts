@@ -94,11 +94,19 @@ interface WordTiming {
   pitch?: number; // Hz
 }
 
+interface SyllableTiming {
+  syllable: string;
+  start: number; // ms
+  end: number; // ms
+  duration: number; // ms
+  pitch?: number; // Hz
+}
+
 export interface FartifyResult {
   sequence: Array<{ sound: any; startTime: number; duration: number }>;
   totalDuration: number;
   transcript: string;
-  wordTimings: WordTiming[];
+  syllableTimings: SyllableTiming[];
 }
 
 /**
@@ -227,21 +235,21 @@ function selectFartByPitch(pitch: number, index: number): any {
 /**
  * Generate precise fart sequence matching the exact timing and pitch
  */
-function generatePreciseFartSequence(wordTimings: WordTiming[]): Array<{
+function generatePreciseFartSequence(timings: SyllableTiming[]): Array<{
   sound: any;
   startTime: number;
   duration: number;
 }> {
   const sequence: Array<{ sound: any; startTime: number; duration: number }> = [];
 
-  for (let i = 0; i < wordTimings.length; i++) {
-    const word = wordTimings[i];
-    const fartSound = selectFartByPitch(word.pitch || 200, i);
+  for (let i = 0; i < timings.length; i++) {
+    const timing = timings[i];
+    const fartSound = selectFartByPitch(timing.pitch || 200, i);
 
     sequence.push({
       sound: fartSound,
-      startTime: word.start,
-      duration: word.duration,
+      startTime: timing.start,
+      duration: timing.duration,
     });
   }
 
@@ -249,7 +257,69 @@ function generatePreciseFartSequence(wordTimings: WordTiming[]): Array<{
 }
 
 /**
- * Main fartify function with precise timing and pitch matching
+ * Break words into syllables with proportional timing
+ */
+function breakIntoSyllables(wordTimings: WordTiming[]): SyllableTiming[] {
+  const syllables: SyllableTiming[] = [];
+
+  for (const word of wordTimings) {
+    const syllableBreaks = splitWordIntoSyllables(word.word);
+    const syllableCount = syllableBreaks.length;
+    const syllableDuration = word.duration / syllableCount;
+
+    for (let i = 0; i < syllableCount; i++) {
+      syllables.push({
+        syllable: syllableBreaks[i],
+        start: word.start + (i * syllableDuration),
+        end: word.start + ((i + 1) * syllableDuration),
+        duration: syllableDuration,
+        pitch: word.pitch,
+      });
+    }
+  }
+
+  return syllables;
+}
+
+/**
+ * Split a word into syllables using simple rules
+ */
+function splitWordIntoSyllables(word: string): string[] {
+  const lower = word.toLowerCase();
+
+  // Simple syllable detection based on vowel groups
+  const vowelGroups = lower.match(/[aeiouy]+/g);
+
+  if (!vowelGroups || vowelGroups.length === 0) {
+    return [word];
+  }
+
+  const syllables: string[] = [];
+  let currentPos = 0;
+
+  for (let i = 0; i < vowelGroups.length; i++) {
+    const vowelGroup = vowelGroups[i];
+    const vowelPos = lower.indexOf(vowelGroup, currentPos);
+
+    // Find the end of this syllable (next vowel or end of word)
+    const nextVowelPos = i < vowelGroups.length - 1
+      ? lower.indexOf(vowelGroups[i + 1], vowelPos + vowelGroup.length)
+      : lower.length;
+
+    // Include consonants after the vowel (up to halfway to next vowel)
+    const syllableEnd = i < vowelGroups.length - 1
+      ? vowelPos + vowelGroup.length + Math.floor((nextVowelPos - vowelPos - vowelGroup.length) / 2)
+      : lower.length;
+
+    syllables.push(word.substring(currentPos, syllableEnd));
+    currentPos = syllableEnd;
+  }
+
+  return syllables.filter(s => s.length > 0);
+}
+
+/**
+ * Main fartify function with syllable-level precision
  */
 export const fartifyAudio = async (audioUri: string): Promise<FartifyResult> => {
   try {
@@ -281,7 +351,7 @@ export const fartifyAudio = async (audioUri: string): Promise<FartifyResult> => 
 
     console.log("Word timings calculated:", wordTimings.length);
 
-    // Step 4: Analyze pitch pattern
+    // Step 4: Analyze pitch pattern for words
     const wordTimingsWithPitch = await analyzePitchPattern(
       transcriptionResult.text,
       wordTimings,
@@ -290,8 +360,18 @@ export const fartifyAudio = async (audioUri: string): Promise<FartifyResult> => 
 
     console.log("Pitch analysis complete");
 
-    // Step 5: Generate precise fart sequence
-    const fartSequence = generatePreciseFartSequence(wordTimingsWithPitch);
+    // Step 5: Break words into syllables for finer-grained timing
+    const syllableTimings = breakIntoSyllables(wordTimingsWithPitch);
+    console.log("Syllable count:", syllableTimings.length);
+
+    // Step 6: Make syllables even shorter for staccato effect (60% of original duration)
+    const staccatoSyllables = syllableTimings.map(s => ({
+      ...s,
+      duration: Math.max(50, s.duration * 0.6), // At least 50ms, max 60% of syllable length
+    }));
+
+    // Step 7: Generate precise fart sequence
+    const fartSequence = generatePreciseFartSequence(staccatoSyllables);
 
     console.log(`Generated ${fartSequence.length} farts for ${durationMs}ms audio`);
 
@@ -299,7 +379,7 @@ export const fartifyAudio = async (audioUri: string): Promise<FartifyResult> => 
       sequence: fartSequence,
       totalDuration: durationMs,
       transcript: transcriptionResult.text,
-      wordTimings: wordTimingsWithPitch,
+      syllableTimings: staccatoSyllables,
     };
   } catch (error) {
     console.error("Fartify error:", error);
