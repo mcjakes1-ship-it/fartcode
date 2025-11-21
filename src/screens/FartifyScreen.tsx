@@ -16,6 +16,7 @@ import { fartifyAudioPitchAware, playPitchAwareFartifiedSequence } from "../api/
 import type { PitchAwareResult } from "../api/fartify-pitch-aware";
 import useFartStore from "../state/fartStore";
 import * as FileSystem from "expo-file-system";
+import { callHelloWorld } from "../api/supabase";
 
 export default function FartifyScreen() {
   const insets = useSafeAreaInsets();
@@ -30,6 +31,7 @@ export default function FartifyScreen() {
   const recordingAnimation = useRef(new Animated.Value(0)).current;
   const durationInterval = useRef<NodeJS.Timeout | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [supabaseMessage, setSupabaseMessage] = useState<string>("");
 
   const startRecording = async () => {
     try {
@@ -119,8 +121,19 @@ export default function FartifyScreen() {
     if (!recordedUri) return;
 
     setIsProcessing(true);
+    setSupabaseMessage("");
 
     try {
+      // Call Supabase Edge Function
+      const supabaseResponse = await callHelloWorld(
+        "fartify voice recording",
+        "high"
+      );
+
+      // Extract and display message from response
+      const message = supabaseResponse?.message || JSON.stringify(supabaseResponse);
+      setSupabaseMessage(message);
+
       // Actually process the audio and generate fart sounds
       const result = await fartifyAudioPitchAware(recordedUri);
 
@@ -133,6 +146,8 @@ export default function FartifyScreen() {
 
     } catch (err) {
       console.error("Failed to process fartify:", err);
+      const errorMessage = err instanceof Error ? err.message : "Unknown error";
+      setSupabaseMessage(`Error: ${errorMessage}`);
       Alert.alert("Error", "Failed to fartify audio. Please try again.");
     } finally {
       setIsProcessing(false);
@@ -158,6 +173,7 @@ export default function FartifyScreen() {
     setFartifiedResult(null);
     setDuration(0);
     setIsPlaying(false);
+    setSupabaseMessage("");
   };
 
   const saveToFartLocker = async () => {
@@ -581,6 +597,51 @@ export default function FartifyScreen() {
                 </View>
               </Pressable>
             </Animated.View>
+          )}
+
+          {/* Supabase Response Message */}
+          {supabaseMessage && (
+            <View
+              style={{
+                backgroundColor: "rgba(196, 165, 116, 0.2)",
+                borderRadius: 16,
+                padding: 16,
+                marginTop: 12,
+                marginBottom: 12,
+                borderWidth: 1,
+                borderColor: "rgba(196, 165, 116, 0.4)",
+              }}
+            >
+              <View
+                style={{
+                  flexDirection: "row",
+                  alignItems: "center",
+                  gap: 8,
+                  marginBottom: 8,
+                }}
+              >
+                <Ionicons name="server" size={20} color="#C4A574" />
+                <Text
+                  style={{
+                    fontSize: 14,
+                    fontWeight: "700",
+                    color: "#C4A574",
+                  }}
+                >
+                  Server Response
+                </Text>
+              </View>
+              <Text
+                style={{
+                  fontSize: 13,
+                  color: "#8B7355",
+                  lineHeight: 18,
+                  fontWeight: "600",
+                }}
+              >
+                {supabaseMessage}
+              </Text>
+            </View>
           )}
 
           {/* Result Playback Controls */}

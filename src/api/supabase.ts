@@ -17,6 +17,8 @@ interface HelloWorldResponse {
   success?: boolean;
   data?: any;
   error?: string;
+  message?: string;
+  [key: string]: any; // Allow any additional properties
 }
 
 /**
