@@ -162,14 +162,44 @@ export async function getFartEvents(
 
     console.log("Raw fartify-melodic response:", JSON.stringify(data, null, 2));
 
-    if (!data.events || data.events.length === 0) {
-      console.warn("No fart events returned from fartify-melodic");
-      console.warn("Response data:", data);
-      return [];
+    // Check if response has the new format (events) or old format (pattern)
+    if (data.events && data.events.length > 0) {
+      console.log(`Received ${data.events.length} fart events (new format)`);
+      return data.events;
     }
 
-    console.log(`Received ${data.events.length} fart events from fartify-melodic`);
-    return data.events;
+    // Handle old format (pattern) - convert to new format
+    if (data.pattern && data.pattern.length > 0) {
+      console.log(`Received ${data.pattern.length} fart events (old format - converting...)`);
+
+      const convertedEvents: FartifyMelodicEvent[] = data.pattern.map((oldEvent: any) => {
+        // Convert pitch shift semitones to playback rate
+        // Each semitone = 2^(1/12) ratio
+        const playbackRate = Math.pow(2, oldEvent.pitchShift / 12);
+
+        // Convert timeMs to start/end in seconds
+        const startSec = oldEvent.timeMs / 1000;
+        const durationSec = 0.5; // Default duration for old events
+
+        // Build fart URL (assuming they're in assets or a CDN)
+        const fartUrl = `https://zhiyvyhminxudkkingge.supabase.co/storage/v1/object/public/fart-samples/${oldEvent.sample}`;
+
+        return {
+          start: startSec,
+          end: startSec + durationSec,
+          fartUrl: fartUrl,
+          playbackRate: playbackRate,
+          gain: oldEvent.volume,
+        };
+      });
+
+      console.log(`Converted ${convertedEvents.length} events to new format`);
+      return convertedEvents;
+    }
+
+    console.warn("No fart events returned from fartify-melodic");
+    console.warn("Response data:", data);
+    return [];
   } catch (error) {
     console.error("Error calling fartify-melodic:", error);
     throw error;
