@@ -211,7 +211,7 @@ export default function FartifyScreen() {
         >
           {/* Header */}
           <View style={{ alignItems: "center", marginBottom: 40 }}>
-            <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 10, marginBottom: 16 }}>
+            <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 10, marginBottom: 16, paddingHorizontal: 20 }}>
               <Text style={{ fontSize: 40 }}>🎤</Text>
               <Image
                 source={require("../../assets/image-1763693116.jpeg")}
