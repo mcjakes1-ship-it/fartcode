@@ -69,15 +69,15 @@ export default function CollectionScreen() {
     <>
       <View className="flex-1 bg-[#FFF9E6]" style={{ paddingTop: insets.top }}>
         {/* Header */}
-        <View className="border-b border-gray-200 items-center" style={{ paddingHorizontal: 0, paddingVertical: 12 }}>
-          <View style={{ width: '100%', paddingHorizontal: 16, alignItems: 'center' }}>
+        <View className="border-b border-gray-200 items-center" style={{ paddingHorizontal: 0, paddingVertical: 8 }}>
+          <View style={{ width: '100%', paddingHorizontal: 8, alignItems: 'center' }}>
             <Image
               source={require("../../assets/image-1763688097.png")}
-              style={{ width: '100%', height: 120 }}
-              resizeMode="cover"
+              style={{ width: '100%', height: 160 }}
+              resizeMode="contain"
             />
           </View>
-          <Text className="text-sm text-gray-600 mt-2">
+          <Text className="text-sm text-gray-600 mt-1">
             {farts.length} fart{farts.length !== 1 ? "s" : ""} saved
           </Text>
         </View>
