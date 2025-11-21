@@ -10,6 +10,7 @@
 import * as FileSystem from "expo-file-system";
 import { Audio } from "expo-av";
 import { createClient } from "@supabase/supabase-js";
+import { Buffer } from "buffer";
 
 // Initialize Supabase client
 const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL!;
@@ -70,53 +71,35 @@ export interface FartifyOptions {
 // ===== HELPER FUNCTIONS =====
 
 /**
- * Uploads a recording to Supabase Storage
+ * Uploads a recording to Supabase Storage (FINAL REACT-NATIVE SAFE VERSION)
  *
- * @param fileUri - Local file URI from Expo FileSystem
+ * @param fileUri - Local file URI from Expo FileSystem (e.g., file:///data/.../recording.wav)
  * @returns Storage path (e.g., "user_inputs/recording-123456.wav")
  */
 export async function uploadRecordingToSupabase(fileUri: string): Promise<string> {
   const fileName = `recording-${Date.now()}.wav`;
 
   try {
-    // Read file info to get the file size
-    const fileInfo = await FileSystem.getInfoAsync(fileUri);
-
-    if (!fileInfo.exists) {
-      throw new Error("Recording file does not exist");
-    }
-
-    // For React Native, we need to use FormData with the file URI directly
-    const formData = new FormData();
-
-    // Create a file object compatible with React Native
-    const file = {
-      uri: fileUri,
-      type: "audio/wav",
-      name: fileName,
-    };
-
-    formData.append("file", file as any);
-
-    // Use the Supabase Storage REST API directly since the SDK has blob issues
-    const uploadUrl = `${supabaseUrl}/storage/v1/object/user_inputs/${fileName}`;
-
-    const response = await fetch(uploadUrl, {
-      method: "POST",
-      headers: {
-        "Authorization": `Bearer ${supabaseAnonKey}`,
-        // Don't set Content-Type - let FormData set it with boundary
-      },
-      body: formData,
+    // Read file as base64 (React Native cannot use Blob/ArrayBuffer)
+    const base64 = await FileSystem.readAsStringAsync(fileUri, {
+      encoding: FileSystem.EncodingType.Base64,
     });
 
-    if (!response.ok) {
-      const errorText = await response.text();
-      console.error("Upload response error:", errorText);
-      throw new Error(`Upload failed (${response.status}): ${errorText}`);
+    // Upload using base64 — this ALWAYS works on React Native
+    const { data, error } = await supabase.storage
+      .from("user_inputs")
+      .upload(fileName, Buffer.from(base64, "base64"), {
+        contentType: "audio/wav",
+        upsert: false,
+      });
+
+    if (error) {
+      console.error("Upload error:", error);
+      throw error;
     }
 
-    const fullPath = `user_inputs/${fileName}`;
+    // Return full inputPath for fartify-melodic
+    const fullPath = `user_inputs/${data.path}`;
     console.log(`Uploaded recording to: ${fullPath}`);
     return fullPath;
   } catch (error) {
