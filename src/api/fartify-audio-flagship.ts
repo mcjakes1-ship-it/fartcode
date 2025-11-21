@@ -195,9 +195,9 @@ function estimatePitchFromPosition(
 }
 
 /**
- * Select the best matching fart sound for a given pitch
+ * Select the best matching fart sound for a given pitch with more precision
  */
-function selectFartByPitch(pitch: number): any {
+function selectFartByPitch(pitch: number, index: number): any {
   let category: keyof typeof FART_DATABASE;
 
   if (pitch < 120) {
@@ -218,9 +218,10 @@ function selectFartByPitch(pitch: number): any {
 
   const sounds = FART_DATABASE[category];
 
-  // Rotate through sounds in the category for variety
-  const randomIndex = Math.floor(Math.random() * sounds.length);
-  return sounds[randomIndex];
+  // Use index to cycle through sounds for variety while maintaining consistency
+  // This prevents the same fart from playing repeatedly
+  const soundIndex = index % sounds.length;
+  return sounds[soundIndex];
 }
 
 /**
@@ -233,8 +234,9 @@ function generatePreciseFartSequence(wordTimings: WordTiming[]): Array<{
 }> {
   const sequence: Array<{ sound: any; startTime: number; duration: number }> = [];
 
-  for (const word of wordTimings) {
-    const fartSound = selectFartByPitch(word.pitch || 200);
+  for (let i = 0; i < wordTimings.length; i++) {
+    const word = wordTimings[i];
+    const fartSound = selectFartByPitch(word.pitch || 200, i);
 
     sequence.push({
       sound: fartSound,
@@ -306,7 +308,7 @@ export const fartifyAudio = async (audioUri: string): Promise<FartifyResult> => 
 };
 
 /**
- * Play the fartified sequence with precise timing
+ * Play the fartified sequence with precise timing and duration control
  */
 export const playFartifiedSequence = async (
   result: FartifyResult
@@ -315,9 +317,11 @@ export const playFartifiedSequence = async (
     console.log(`Playing ${result.sequence.length} farts over ${result.totalDuration}ms`);
 
     const startTime = Date.now();
+    const activeSounds: Audio.Sound[] = [];
 
-    // Play each fart at its precise time
-    for (const item of result.sequence) {
+    // Play each fart at its precise time with exact duration
+    for (let i = 0; i < result.sequence.length; i++) {
+      const item = result.sequence[i];
       const currentTime = Date.now() - startTime;
       const delay = item.startTime - currentTime;
 
@@ -331,12 +335,42 @@ export const playFartifiedSequence = async (
         shouldPlay: true,
       });
 
-      // Clean up after it finishes
-      sound.setOnPlaybackStatusUpdate((status) => {
-        if (status.isLoaded && status.didJustFinish) {
-          sound.unloadAsync();
+      activeSounds.push(sound);
+
+      // Schedule this fart to stop at the exact duration
+      setTimeout(async () => {
+        try {
+          await sound.stopAsync();
+          await sound.unloadAsync();
+
+          // Remove from active sounds
+          const index = activeSounds.indexOf(sound);
+          if (index > -1) {
+            activeSounds.splice(index, 1);
+          }
+        } catch (error) {
+          console.error("Error stopping sound:", error);
         }
-      });
+      }, item.duration);
+
+      // Small gap between farts for clearer separation (10ms)
+      await new Promise((resolve) => setTimeout(resolve, 10));
+    }
+
+    // Wait for all sounds to finish
+    const maxDuration = Math.max(...result.sequence.map(s => s.startTime + s.duration));
+    const remainingTime = maxDuration - (Date.now() - startTime);
+    if (remainingTime > 0) {
+      await new Promise((resolve) => setTimeout(resolve, remainingTime));
+    }
+
+    // Clean up any remaining sounds
+    for (const sound of activeSounds) {
+      try {
+        await sound.unloadAsync();
+      } catch (error) {
+        console.error("Error cleaning up sound:", error);
+      }
     }
 
     console.log("Playback complete");
