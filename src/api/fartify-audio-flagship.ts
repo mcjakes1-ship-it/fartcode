@@ -1,90 +1,9 @@
 import { Audio } from "expo-av";
 import { transcribeAudioWithTimestamps } from "./transcribe-audio-enhanced";
 import OpenAI from "openai";
+import { selectFartByCharacteristics } from "./fart-database";
 
 const OPENAI_API_KEY = process.env.EXPO_PUBLIC_VIBECODE_OPENAI_API_KEY;
-
-// Comprehensive fart database organized by pitch frequency (Hz approximations)
-// Low pitch: 80-150 Hz, Mid pitch: 150-300 Hz, High pitch: 300-600 Hz
-const FART_DATABASE = {
-  // Very Low (Deep bass) - 80-120 Hz
-  veryLow: [
-    require("../../assets/260961--smokevhstapes--fart5.wav"),
-    require("../../assets/260960--smokevhstapes--fart7.wav"),
-    require("../../assets/163378--under7dude--fart-1.wav"),
-    require("../../assets/777432--frenkfurth--wav-fart-vegan-071.wav"),
-    require("../../assets/777433--frenkfurth--wav-fart-vegan-072.wav"),
-  ],
-  // Low (Bass) - 120-180 Hz
-  low: [
-    require("../../assets/177050--smokevhstapes--fart.wav"),
-    require("../../assets/260957--smokevhstapes--fart3.wav"),
-    require("../../assets/260956--smokevhstapes--fart4.wav"),
-    require("../../assets/260959--smokevhstapes--fart1.wav"),
-    require("../../assets/260958--smokevhstapes--fart2.wav"),
-    require("../../assets/777069--frenkfurth--fart-066.wav"),
-    require("../../assets/777070--frenkfurth--fart-067.wav"),
-    require("../../assets/777071--frenkfurth--fart-068.wav"),
-    require("../../assets/777434--frenkfurth--wav-fart-vegan-073.wav"),
-  ],
-  // Mid-Low - 180-220 Hz
-  midLow: [
-    require("../../assets/253799--jagadamba--fart-04.wav"),
-    require("../../assets/253800--jagadamba--fart-03.wav"),
-    require("../../assets/253801--jagadamba--fart-02.wav"),
-    require("../../assets/777064--frenkfurth--fart-061.wav"),
-    require("../../assets/777065--frenkfurth--fart-062.wav"),
-    require("../../assets/777066--frenkfurth--fart-063.wav"),
-    require("../../assets/253810--jagadamba--fart-44.wav"),
-    require("../../assets/253811--jagadamba--fart-42.wav"),
-    require("../../assets/253812--jagadamba--fart-43.wav"),
-  ],
-  // Mid - 220-280 Hz
-  mid: [
-    require("../../assets/253806--jagadamba--fart-05.wav"),
-    require("../../assets/253804--jagadamba--fart-07.wav"),
-    require("../../assets/253807--jagadamba--fart-10.wav"),
-    require("../../assets/253808--jagadamba--fart-09.wav"),
-    require("../../assets/777067--frenkfurth--fart-064.wav"),
-    require("../../assets/777068--frenkfurth--fart-065.wav"),
-    require("../../assets/253813--jagadamba--fart-30.wav"),
-    require("../../assets/253814--jagadamba--fart-31.wav"),
-    require("../../assets/777435--frenkfurth--wav-fart-vegan-074.wav"),
-  ],
-  // Mid-High - 280-350 Hz
-  midHigh: [
-    require("../../assets/253805--jagadamba--fart-06.wav"),
-    require("../../assets/253803--jagadamba--fart-08.wav"),
-    require("../../assets/777061--frenkfurth--wav-fart-058.wav"),
-    require("../../assets/777062--frenkfurth--wav-fart-059.wav"),
-    require("../../assets/777063--frenkfurth--wav-fart-060.wav"),
-    require("../../assets/253815--jagadamba--fart-46.wav"),
-    require("../../assets/253816--jagadamba--fart-47.wav"),
-    require("../../assets/777436--frenkfurth--wav-fart-vegan-075.wav"),
-  ],
-  // High - 350-450 Hz
-  high: [
-    require("../../assets/253802--jagadamba--fart-01.wav"),
-    require("../../assets/777054--frenkfurth--wav-fart-051.wav"),
-    require("../../assets/777055--frenkfurth--wav-fart-052.wav"),
-    require("../../assets/777056--frenkfurth--wav-fart-053.wav"),
-    require("../../assets/777057--frenkfurth--wav-fart-054.wav"),
-    require("../../assets/777058--frenkfurth--wav-fart-055.wav"),
-    require("../../assets/253817--jagadamba--fart-48.wav"),
-    require("../../assets/253818--jagadamba--fart-49.wav"),
-    require("../../assets/777437--frenkfurth--wav-fart-vegan-076.wav"),
-  ],
-  // Very High (Squeaky) - 450+ Hz
-  veryHigh: [
-    require("../../assets/777059--frenkfurth--wav-fart-056.wav"),
-    require("../../assets/777060--frenkfurth--wav-fart-057.wav"),
-    require("../../assets/777430--frenkfurth--wav-fart-vegan-069.wav"),
-    require("../../assets/777431--frenkfurth--wav-fart-vegan-070.wav"),
-    require("../../assets/253819--jagadamba--fart-24.wav"),
-    require("../../assets/253820--jagadamba--fart-25.wav"),
-    require("../../assets/777438--frenkfurth--wav-fart-vegan-077.wav"),
-  ],
-};
 
 interface WordTiming {
   word: string;
@@ -238,34 +157,37 @@ function estimatePitchFromPosition(
 }
 
 /**
- * Select the best matching fart sound for a given pitch with EXTREME precision
- * Use very different fart sounds for different pitches to make melody obvious
+ * Select the best matching fart sound using the curated database
  */
 function selectFartByPitch(pitch: number, index: number): any {
-  let category: keyof typeof FART_DATABASE;
+  let category: "veryLow" | "low" | "midLow" | "mid" | "midHigh" | "high" | "veryHigh";
+  let preferredTone: "deep" | "airy" | "squeaky" | "wet" | "dry" | undefined;
 
-  // Use wider, non-overlapping ranges for more distinct pitch differences
+  // Map Hz to pitch category with tone preferences
   if (pitch < 150) {
-    category = "veryLow";  // Deep bass - 80-150Hz
+    category = "veryLow";
+    preferredTone = "deep";
   } else if (pitch < 200) {
-    category = "low";      // Low bass - 150-200Hz
+    category = "low";
+    preferredTone = pitch < 175 ? "deep" : "airy";
   } else if (pitch < 250) {
-    category = "midLow";   // Lower mid - 200-250Hz
+    category = "midLow";
+    preferredTone = "dry";
   } else if (pitch < 300) {
-    category = "mid";      // True mid - 250-300Hz
+    category = "mid";
+    preferredTone = pitch < 275 ? "dry" : "airy";
   } else if (pitch < 370) {
-    category = "midHigh";  // Upper mid - 300-370Hz
+    category = "midHigh";
+    preferredTone = "airy";
   } else if (pitch < 480) {
-    category = "high";     // High - 370-480Hz
+    category = "high";
+    preferredTone = "squeaky";
   } else {
-    category = "veryHigh"; // Very high - 480+Hz
+    category = "veryHigh";
+    preferredTone = "squeaky";
   }
 
-  const sounds = FART_DATABASE[category];
-
-  // Use index to cycle through sounds for variety while maintaining consistency
-  const soundIndex = index % sounds.length;
-  return sounds[soundIndex];
+  return selectFartByCharacteristics(category, index, preferredTone);
 }
 
 /**
