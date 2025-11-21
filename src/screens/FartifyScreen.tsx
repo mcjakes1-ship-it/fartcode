@@ -12,6 +12,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import { Audio } from "expo-av";
+import { fartifyAudio, playFartifiedAudio } from "../api/fartify-audio";
 
 export default function FartifyScreen() {
   const insets = useSafeAreaInsets();
@@ -19,10 +20,12 @@ export default function FartifyScreen() {
   const [isRecording, setIsRecording] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
   const [recordedUri, setRecordedUri] = useState<string | null>(null);
+  const [fartifiedResult, setFartifiedResult] = useState<{ uri: string | number; transcript?: string } | null>(null);
   const [duration, setDuration] = useState(0);
   const [buttonScale] = useState(new Animated.Value(1));
   const recordingAnimation = useRef(new Animated.Value(0)).current;
   const durationInterval = useRef<NodeJS.Timeout | null>(null);
+  const [currentSound, setCurrentSound] = useState<Audio.Sound | null>(null);
 
   const startRecording = async () => {
     try {
@@ -114,28 +117,69 @@ export default function FartifyScreen() {
     setIsProcessing(true);
 
     try {
-      // Simulate processing (in a real implementation, you would:
-      // 1. Analyze the audio for pitch, rhythm, and intensity
-      // 2. Generate corresponding fart sounds
-      // 3. Stitch them together to match the original cadence)
+      // Actually process the audio and generate fart sounds
+      const result = await fartifyAudio(recordedUri);
 
-      await new Promise((resolve) => setTimeout(resolve, 2000));
+      setFartifiedResult({
+        uri: result.uri,
+        transcript: result.transcript,
+      });
 
-      Alert.alert(
-        "Fartify Complete! 💨",
-        "Your audio has been successfully fartified! The feature is coming soon with full AI-powered audio recreation.",
-        [{ text: "Awesome!", style: "default" }]
-      );
+      // Automatically play the result
+      const sound = await playFartifiedAudio(result.uri);
+      setCurrentSound(sound);
 
-      // Reset
-      setRecordedUri(null);
-      setDuration(0);
+      // Clean up sound when done
+      sound.setOnPlaybackStatusUpdate((status) => {
+        if (status.isLoaded && status.didJustFinish) {
+          sound.unloadAsync();
+          setCurrentSound(null);
+        }
+      });
+
     } catch (err) {
       console.error("Failed to process fartify:", err);
       Alert.alert("Error", "Failed to fartify audio. Please try again.");
     } finally {
       setIsProcessing(false);
     }
+  };
+
+  const playResult = async () => {
+    if (!fartifiedResult) return;
+
+    try {
+      // Stop current sound if playing
+      if (currentSound) {
+        await currentSound.stopAsync();
+        await currentSound.unloadAsync();
+      }
+
+      // Play the fartified result
+      const sound = await playFartifiedAudio(fartifiedResult.uri);
+      setCurrentSound(sound);
+
+      // Clean up when done
+      sound.setOnPlaybackStatusUpdate((status) => {
+        if (status.isLoaded && status.didJustFinish) {
+          sound.unloadAsync();
+          setCurrentSound(null);
+        }
+      });
+    } catch (err) {
+      console.error("Failed to play result:", err);
+      Alert.alert("Error", "Failed to play audio. Please try again.");
+    }
+  };
+
+  const resetAndRecordAgain = () => {
+    if (currentSound) {
+      currentSound.unloadAsync();
+      setCurrentSound(null);
+    }
+    setRecordedUri(null);
+    setFartifiedResult(null);
+    setDuration(0);
   };
 
   const handleRecordPress = () => {
@@ -450,7 +494,7 @@ export default function FartifyScreen() {
           </View>
 
           {/* Fartify Button */}
-          {recordedUri && !isRecording && (
+          {recordedUri && !isRecording && !fartifiedResult && (
             <Animated.View style={{ transform: [{ scale: buttonScale }] }}>
               <Pressable
                 onPress={processFartify}
@@ -516,6 +560,133 @@ export default function FartifyScreen() {
                 </View>
               </Pressable>
             </Animated.View>
+          )}
+
+          {/* Result Playback Controls */}
+          {fartifiedResult && (
+            <View style={{ gap: 12 }}>
+              <View
+                style={{
+                  backgroundColor: "rgba(107, 142, 78, 0.15)",
+                  borderRadius: 20,
+                  padding: 20,
+                  borderWidth: 2,
+                  borderColor: "rgba(107, 142, 78, 0.3)",
+                }}
+              >
+                <View
+                  style={{
+                    flexDirection: "row",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    gap: 8,
+                    marginBottom: 12,
+                  }}
+                >
+                  <Ionicons name="checkmark-circle" size={28} color="#6B8E4E" />
+                  <Text
+                    style={{
+                      fontSize: 18,
+                      fontWeight: "700",
+                      color: "#6B8E4E",
+                    }}
+                  >
+                    Fartify Complete! 💨
+                  </Text>
+                </View>
+                {fartifiedResult.transcript && (
+                  <Text
+                    style={{
+                      fontSize: 13,
+                      color: "#6B8E4E",
+                      textAlign: "center",
+                      fontWeight: "600",
+                      opacity: 0.8,
+                    }}
+                  >
+                    &quot;{fartifiedResult.transcript}&quot;
+                  </Text>
+                )}
+              </View>
+
+              <Animated.View style={{ transform: [{ scale: buttonScale }] }}>
+                <Pressable
+                  onPress={playResult}
+                  onPressIn={handleButtonPressIn}
+                  onPressOut={handleButtonPressOut}
+                  style={{
+                    backgroundColor: "#6B8E4E",
+                    paddingVertical: 18,
+                    borderRadius: 20,
+                    alignItems: "center",
+                    justifyContent: "center",
+                    borderWidth: 2,
+                    borderColor: "rgba(255, 255, 255, 0.3)",
+                    shadowColor: "#6B8E4E",
+                    shadowOffset: { width: 0, height: 6 },
+                    shadowOpacity: 0.3,
+                    shadowRadius: 12,
+                    elevation: 6,
+                  }}
+                >
+                  <View
+                    style={{
+                      flexDirection: "row",
+                      alignItems: "center",
+                      gap: 10,
+                    }}
+                  >
+                    <Ionicons name="play" size={24} color="#FFF" />
+                    <Text
+                      style={{
+                        color: "#FFF",
+                        fontSize: 17,
+                        fontWeight: "700",
+                        letterSpacing: 0.3,
+                      }}
+                    >
+                      Play Fartified Audio
+                    </Text>
+                  </View>
+                </Pressable>
+              </Animated.View>
+
+              <Animated.View style={{ transform: [{ scale: buttonScale }] }}>
+                <Pressable
+                  onPress={resetAndRecordAgain}
+                  onPressIn={handleButtonPressIn}
+                  onPressOut={handleButtonPressOut}
+                  style={{
+                    backgroundColor: "rgba(255, 255, 255, 0.7)",
+                    paddingVertical: 14,
+                    borderRadius: 20,
+                    alignItems: "center",
+                    justifyContent: "center",
+                    borderWidth: 1,
+                    borderColor: "rgba(107, 142, 78, 0.3)",
+                  }}
+                >
+                  <View
+                    style={{
+                      flexDirection: "row",
+                      alignItems: "center",
+                      gap: 8,
+                    }}
+                  >
+                    <Ionicons name="refresh" size={20} color="#6B8E4E" />
+                    <Text
+                      style={{
+                        color: "#6B8E4E",
+                        fontSize: 15,
+                        fontWeight: "700",
+                      }}
+                    >
+                      Record Again
+                    </Text>
+                  </View>
+                </Pressable>
+              </Animated.View>
+            </View>
           )}
 
           {/* Tips Card */}
