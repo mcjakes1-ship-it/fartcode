@@ -22,7 +22,12 @@ interface SyllableTiming {
 }
 
 export interface FartifyResult {
-  sequence: Array<{ sound: any; startTime: number; duration: number }>;
+  sequence: Array<{
+    pitchCategory: "veryLow" | "low" | "midLow" | "mid" | "midHigh" | "high" | "veryHigh";
+    index: number;
+    startTime: number;
+    duration: number;
+  }>;
   totalDuration: number;
   transcript: string;
   syllableTimings: SyllableTiming[];
@@ -158,54 +163,57 @@ function estimatePitchFromPosition(
 
 /**
  * Select the best matching fart sound using the curated database
+ * Returns both the pitch category and index for serialization
  */
-function selectFartByPitch(pitch: number, index: number): any {
+function selectFartByPitch(pitch: number, index: number): {
+  pitchCategory: "veryLow" | "low" | "midLow" | "mid" | "midHigh" | "high" | "veryHigh";
+  index: number;
+} {
   let category: "veryLow" | "low" | "midLow" | "mid" | "midHigh" | "high" | "veryHigh";
-  let preferredTone: "deep" | "airy" | "squeaky" | "wet" | "dry" | undefined;
 
-  // Map Hz to pitch category with tone preferences
+  // Map Hz to pitch category
   if (pitch < 150) {
     category = "veryLow";
-    preferredTone = "deep";
   } else if (pitch < 200) {
     category = "low";
-    preferredTone = pitch < 175 ? "deep" : "airy";
   } else if (pitch < 250) {
     category = "midLow";
-    preferredTone = "dry";
   } else if (pitch < 300) {
     category = "mid";
-    preferredTone = pitch < 275 ? "dry" : "airy";
   } else if (pitch < 370) {
     category = "midHigh";
-    preferredTone = "airy";
   } else if (pitch < 480) {
     category = "high";
-    preferredTone = "squeaky";
   } else {
     category = "veryHigh";
-    preferredTone = "squeaky";
   }
 
-  return selectFartByCharacteristics(category, index, preferredTone);
+  return { pitchCategory: category, index };
 }
 
 /**
  * Generate precise fart sequence matching the exact timing and pitch
  */
 function generatePreciseFartSequence(timings: SyllableTiming[]): Array<{
-  sound: any;
+  pitchCategory: "veryLow" | "low" | "midLow" | "mid" | "midHigh" | "high" | "veryHigh";
+  index: number;
   startTime: number;
   duration: number;
 }> {
-  const sequence: Array<{ sound: any; startTime: number; duration: number }> = [];
+  const sequence: Array<{
+    pitchCategory: "veryLow" | "low" | "midLow" | "mid" | "midHigh" | "high" | "veryHigh";
+    index: number;
+    startTime: number;
+    duration: number;
+  }> = [];
 
   for (let i = 0; i < timings.length; i++) {
     const timing = timings[i];
-    const fartSound = selectFartByPitch(timing.pitch || 200, i);
+    const fartInfo = selectFartByPitch(timing.pitch || 200, i);
 
     sequence.push({
-      sound: fartSound,
+      pitchCategory: fartInfo.pitchCategory,
+      index: fartInfo.index,
       startTime: timing.start,
       duration: timing.duration,
     });
@@ -392,8 +400,11 @@ export const playFartifiedSequence = async (
         await new Promise((resolve) => setTimeout(resolve, delay));
       }
 
+      // Get the actual fart sound file from the database
+      const fartSound = selectFartByCharacteristics(item.pitchCategory, item.index);
+
       // Play the fart sound
-      const { sound } = await Audio.Sound.createAsync(item.sound, {
+      const { sound } = await Audio.Sound.createAsync(fartSound, {
         shouldPlay: true,
       });
 

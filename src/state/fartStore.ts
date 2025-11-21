@@ -15,7 +15,12 @@ export interface FartSound {
   fartifyData?: {
     originalTranscript: string;
     originalAudioUri: string;
-    sequence: Array<{ sound: any; startTime: number; duration: number }>;
+    sequence: Array<{
+      pitchCategory: "veryLow" | "low" | "midLow" | "mid" | "midHigh" | "high" | "veryHigh";
+      index: number;
+      startTime: number;
+      duration: number;
+    }>;
     totalDuration: number;
   };
 }

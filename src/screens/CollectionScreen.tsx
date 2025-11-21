@@ -16,7 +16,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import { FlashList } from "@shopify/flash-list";
 import useFartStore, { FartSound } from "../state/fartStore";
 import { playSound } from "../utils/audioUtils";
-import { playFartifiedSequence } from "../api/fartify-audio-flagship";
+import { playSimpleFartifiedSequence } from "../api/fartify-simple";
 import * as Sharing from "expo-sharing";
 
 export default function CollectionScreen() {
@@ -33,12 +33,11 @@ export default function CollectionScreen() {
 
       // Check if this is a Fartify recording
       if (fart.isFartified && fart.fartifyData) {
-        // Play the fartified sequence
-        await playFartifiedSequence({
+        // Play the fartified sequence by reconstructing the SimpleFartifyResult
+        await playSimpleFartifiedSequence({
           sequence: fart.fartifyData.sequence,
           totalDuration: fart.fartifyData.totalDuration,
           transcript: fart.fartifyData.originalTranscript,
-          syllableTimings: [], // Not needed for playback
         });
       } else {
         // Play normal fart sound
@@ -233,7 +232,7 @@ export default function CollectionScreen() {
             renderItem={({ item: fart }) => <FartCard fart={fart} onPlay={handlePlayFart} onEdit={handleEditFart} onShare={handleShareFart} />}
             keyExtractor={(item) => item.id}
             numColumns={3}
-            estimatedItemSize={180}
+            estimatedItemSize={220}
             contentContainerStyle={{
               paddingHorizontal: 16,
               paddingTop: 20,
@@ -287,110 +286,113 @@ function FartCard({
     <View
       style={{
         flex: 1,
-        paddingVertical: 12,
+        paddingVertical: 20,
         paddingHorizontal: 6,
         alignItems: "center",
-        justifyContent: "center",
+        justifyContent: "flex-start",
       }}
     >
-      <Animated.View style={{ transform: [{ scale: scaleAnim }] }}>
+      <Animated.View style={{ transform: [{ scale: scaleAnim }], width: "100%" }}>
         {/* Main Fart Button - Glassy Gel Style */}
-        <Pressable
-          onPress={() => onPlay(fart)}
-          onLongPress={() => onEdit(fart)}
-          onPressIn={handlePressIn}
-          onPressOut={handlePressOut}
-          style={{
-            width: 100,
-            height: 100,
-            borderRadius: 22,
-            alignItems: "center",
-            justifyContent: "center",
-            backgroundColor: fart.color,
-            borderWidth: 2,
-            borderColor: "rgba(255, 255, 255, 0.4)",
-            shadowColor: "#000",
-            shadowOffset: { width: 0, height: 6 },
-            shadowOpacity: 0.15,
-            shadowRadius: 12,
-            elevation: 8,
-            overflow: "hidden",
-          }}
-        >
-          {/* Inner Glow Effect */}
-          <View
+        <View style={{ alignItems: "center" }}>
+          <Pressable
+            onPress={() => onPlay(fart)}
+            onLongPress={() => onEdit(fart)}
+            onPressIn={handlePressIn}
+            onPressOut={handlePressOut}
             style={{
-              position: "absolute",
-              top: 0,
-              left: 0,
-              right: 0,
-              height: "50%",
-              backgroundColor: "rgba(255, 255, 255, 0.25)",
+              width: 100,
+              height: 100,
               borderRadius: 22,
-            }}
-          />
-          <Text style={{ fontSize: 52 }}>💨</Text>
-        </Pressable>
-
-        {/* Fart Name */}
-        <Text
-          numberOfLines={2}
-          style={{
-            fontSize: 13,
-            fontWeight: "600",
-            color: "#6B8E4E",
-            marginTop: 10,
-            textAlign: "center",
-            width: "100%",
-            paddingHorizontal: 4,
-            letterSpacing: 0.2,
-          }}
-        >
-          {fart.name}
-        </Text>
-
-        {/* Action Buttons - Glassy Style */}
-        <View style={{ flexDirection: "row", justifyContent: "center", marginTop: 10, gap: 8 }}>
-          <Pressable
-            onPress={() => onEdit(fart)}
-            style={{
-              width: 40,
-              height: 40,
-              backgroundColor: "rgba(255, 255, 255, 0.8)",
-              borderRadius: 12,
               alignItems: "center",
               justifyContent: "center",
-              borderWidth: 1,
-              borderColor: "rgba(255, 255, 255, 0.9)",
+              backgroundColor: fart.color,
+              borderWidth: 2,
+              borderColor: "rgba(255, 255, 255, 0.4)",
               shadowColor: "#000",
-              shadowOffset: { width: 0, height: 2 },
-              shadowOpacity: 0.08,
-              shadowRadius: 6,
-              elevation: 2,
+              shadowOffset: { width: 0, height: 6 },
+              shadowOpacity: 0.15,
+              shadowRadius: 12,
+              elevation: 8,
+              overflow: "hidden",
             }}
           >
-            <Ionicons name="create-outline" size={20} color="#6B8E4E" />
+            {/* Inner Glow Effect */}
+            <View
+              style={{
+                position: "absolute",
+                top: 0,
+                left: 0,
+                right: 0,
+                height: "50%",
+                backgroundColor: "rgba(255, 255, 255, 0.25)",
+                borderRadius: 22,
+              }}
+            />
+            <Text style={{ fontSize: 52 }}>💨</Text>
           </Pressable>
-          <Pressable
-            onPress={() => onShare(fart)}
+
+          {/* Fart Name */}
+          <Text
+            numberOfLines={2}
             style={{
-              width: 40,
-              height: 40,
-              backgroundColor: "rgba(255, 255, 255, 0.8)",
-              borderRadius: 12,
-              alignItems: "center",
-              justifyContent: "center",
-              borderWidth: 1,
-              borderColor: "rgba(255, 255, 255, 0.9)",
-              shadowColor: "#000",
-              shadowOffset: { width: 0, height: 2 },
-              shadowOpacity: 0.08,
-              shadowRadius: 6,
-              elevation: 2,
+              fontSize: 13,
+              fontWeight: "600",
+              color: "#6B8E4E",
+              marginTop: 10,
+              textAlign: "center",
+              width: "100%",
+              paddingHorizontal: 4,
+              letterSpacing: 0.2,
+              minHeight: 36,
             }}
           >
-            <Ionicons name="share-social-outline" size={20} color="#6B8E4E" />
-          </Pressable>
+            {fart.name}
+          </Text>
+
+          {/* Action Buttons - Glassy Style */}
+          <View style={{ flexDirection: "row", justifyContent: "center", marginTop: 12, gap: 8 }}>
+            <Pressable
+              onPress={() => onEdit(fart)}
+              style={{
+                width: 36,
+                height: 36,
+                backgroundColor: "rgba(255, 255, 255, 0.8)",
+                borderRadius: 10,
+                alignItems: "center",
+                justifyContent: "center",
+                borderWidth: 1,
+                borderColor: "rgba(255, 255, 255, 0.9)",
+                shadowColor: "#000",
+                shadowOffset: { width: 0, height: 2 },
+                shadowOpacity: 0.08,
+                shadowRadius: 6,
+                elevation: 2,
+              }}
+            >
+              <Ionicons name="create-outline" size={18} color="#6B8E4E" />
+            </Pressable>
+            <Pressable
+              onPress={() => onShare(fart)}
+              style={{
+                width: 36,
+                height: 36,
+                backgroundColor: "rgba(255, 255, 255, 0.8)",
+                borderRadius: 10,
+                alignItems: "center",
+                justifyContent: "center",
+                borderWidth: 1,
+                borderColor: "rgba(255, 255, 255, 0.9)",
+                shadowColor: "#000",
+                shadowOffset: { width: 0, height: 2 },
+                shadowOpacity: 0.08,
+                shadowRadius: 6,
+                elevation: 2,
+              }}
+            >
+              <Ionicons name="share-social-outline" size={18} color="#6B8E4E" />
+            </Pressable>
+          </View>
         </View>
       </Animated.View>
     </View>
