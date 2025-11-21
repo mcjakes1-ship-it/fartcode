@@ -70,10 +70,10 @@ export default function CollectionScreen() {
       <View className="flex-1 bg-[#FFF9E6]" style={{ paddingTop: insets.top }}>
         {/* Header */}
         <View className="border-b border-gray-200 items-center" style={{ paddingHorizontal: 0, paddingVertical: 16 }}>
-          <View style={{ width: '100%', paddingHorizontal: 16 }}>
+          <View style={{ width: '100%', paddingHorizontal: 16, alignItems: 'center' }}>
             <Image
-              source={require("../../assets/image-1763683054.png")}
-              style={{ width: '100%', height: 200 }}
+              source={require("../../assets/japanese-art-logo.png")}
+              style={{ width: '65%', height: 180 }}
               resizeMode="contain"
             />
           </View>
