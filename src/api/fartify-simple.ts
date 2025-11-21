@@ -168,6 +168,10 @@ export const playSimpleFartifiedSequence = async (
   try {
     console.log(`Playing ${result.sequence.length} farts over ${result.totalDuration}ms`);
 
+    if (!result.sequence || result.sequence.length === 0) {
+      throw new Error("No fart sequence to play");
+    }
+
     const startTime = Date.now();
     const soundCleanupTasks: Promise<void>[] = [];
 
@@ -181,7 +185,20 @@ export const playSimpleFartifiedSequence = async (
       }
 
       // Get the fart from our musical scale
-      const fartSound = getFartFromScale(item.index);
+      let fartIndex = item.index;
+
+      // Validate index
+      if (fartIndex === null || fartIndex === undefined || fartIndex < 0 || fartIndex >= FART_MUSICAL_SCALE.length) {
+        console.warn(`Invalid fart index: ${fartIndex}, using 0`);
+        fartIndex = 0;
+      }
+
+      const fartSound = FART_MUSICAL_SCALE[fartIndex % FART_MUSICAL_SCALE.length];
+
+      if (!fartSound) {
+        console.error(`Failed to get fart sound at index ${fartIndex}`);
+        continue;
+      }
 
       const { sound } = await Audio.Sound.createAsync(fartSound, {
         shouldPlay: true,
