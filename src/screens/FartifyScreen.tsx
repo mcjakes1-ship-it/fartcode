@@ -12,7 +12,8 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import { Audio } from "expo-av";
-import { fartifyAudio, playFartifiedAudio } from "../api/fartify-audio-v2";
+import { fartifyAudio, playFartifiedSequence } from "../api/fartify-audio-flagship";
+import type { FartifyResult } from "../api/fartify-audio-flagship";
 
 export default function FartifyScreen() {
   const insets = useSafeAreaInsets();
@@ -20,12 +21,12 @@ export default function FartifyScreen() {
   const [isRecording, setIsRecording] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
   const [recordedUri, setRecordedUri] = useState<string | null>(null);
-  const [fartifiedResult, setFartifiedResult] = useState<{ uri: string | number | Array<{ sound: any; delayMs: number }>; transcript?: string } | null>(null);
+  const [fartifiedResult, setFartifiedResult] = useState<FartifyResult | null>(null);
   const [duration, setDuration] = useState(0);
   const [buttonScale] = useState(new Animated.Value(1));
   const recordingAnimation = useRef(new Animated.Value(0)).current;
   const durationInterval = useRef<NodeJS.Timeout | null>(null);
-  const [currentSounds, setCurrentSounds] = useState<Audio.Sound[]>([]);
+  const [isPlaying, setIsPlaying] = useState(false);
 
   const startRecording = async () => {
     try {
@@ -120,14 +121,12 @@ export default function FartifyScreen() {
       // Actually process the audio and generate fart sounds
       const result = await fartifyAudio(recordedUri);
 
-      setFartifiedResult({
-        uri: result.uri,
-        transcript: result.transcript,
-      });
+      setFartifiedResult(result);
 
       // Automatically play the result
-      const sounds = await playFartifiedAudio(result.uri);
-      setCurrentSounds(sounds);
+      setIsPlaying(true);
+      await playFartifiedSequence(result);
+      setIsPlaying(false);
 
     } catch (err) {
       console.error("Failed to process fartify:", err);
@@ -138,37 +137,24 @@ export default function FartifyScreen() {
   };
 
   const playResult = async () => {
-    if (!fartifiedResult) return;
+    if (!fartifiedResult || isPlaying) return;
 
     try {
-      // Stop current sounds if playing
-      if (currentSounds.length > 0) {
-        for (const sound of currentSounds) {
-          await sound.stopAsync();
-          await sound.unloadAsync();
-        }
-      }
-
-      // Play the fartified result
-      const sounds = await playFartifiedAudio(fartifiedResult.uri);
-      setCurrentSounds(sounds);
-
+      setIsPlaying(true);
+      await playFartifiedSequence(fartifiedResult);
+      setIsPlaying(false);
     } catch (err) {
       console.error("Failed to play result:", err);
       Alert.alert("Error", "Failed to play audio. Please try again.");
+      setIsPlaying(false);
     }
   };
 
   const resetAndRecordAgain = async () => {
-    if (currentSounds.length > 0) {
-      for (const sound of currentSounds) {
-        await sound.unloadAsync();
-      }
-      setCurrentSounds([]);
-    }
     setRecordedUri(null);
     setFartifiedResult(null);
     setDuration(0);
+    setIsPlaying(false);
   };
 
   const handleRecordPress = () => {
@@ -584,17 +570,31 @@ export default function FartifyScreen() {
                   </Text>
                 </View>
                 {fartifiedResult.transcript && (
-                  <Text
-                    style={{
-                      fontSize: 13,
-                      color: "#6B8E4E",
-                      textAlign: "center",
-                      fontWeight: "600",
-                      opacity: 0.8,
-                    }}
-                  >
-                    &quot;{fartifiedResult.transcript}&quot;
-                  </Text>
+                  <>
+                    <Text
+                      style={{
+                        fontSize: 13,
+                        color: "#6B8E4E",
+                        textAlign: "center",
+                        fontWeight: "600",
+                        opacity: 0.8,
+                        marginBottom: 8,
+                      }}
+                    >
+                      &quot;{fartifiedResult.transcript}&quot;
+                    </Text>
+                    <Text
+                      style={{
+                        fontSize: 11,
+                        color: "#6B8E4E",
+                        textAlign: "center",
+                        fontWeight: "600",
+                        opacity: 0.6,
+                      }}
+                    >
+                      {fartifiedResult.sequence.length} farts matched to your voice
+                    </Text>
+                  </>
                 )}
               </View>
 
@@ -603,8 +603,9 @@ export default function FartifyScreen() {
                   onPress={playResult}
                   onPressIn={handleButtonPressIn}
                   onPressOut={handleButtonPressOut}
+                  disabled={isPlaying}
                   style={{
-                    backgroundColor: "#6B8E4E",
+                    backgroundColor: isPlaying ? "rgba(107, 142, 78, 0.6)" : "#6B8E4E",
                     paddingVertical: 18,
                     borderRadius: 20,
                     alignItems: "center",
@@ -634,7 +635,7 @@ export default function FartifyScreen() {
                         letterSpacing: 0.3,
                       }}
                     >
-                      Play Fartified Audio
+                      {isPlaying ? "Playing..." : "Play Fartified Audio"}
                     </Text>
                   </View>
                 </Pressable>

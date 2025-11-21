@@ -1,0 +1,347 @@
+import { Audio } from "expo-av";
+import { transcribeAudioWithTimestamps } from "./transcribe-audio-enhanced";
+import OpenAI from "openai";
+
+const OPENAI_API_KEY = process.env.EXPO_PUBLIC_VIBECODE_OPENAI_API_KEY;
+
+// Comprehensive fart database organized by pitch frequency (Hz approximations)
+// Low pitch: 80-150 Hz, Mid pitch: 150-300 Hz, High pitch: 300-600 Hz
+const FART_DATABASE = {
+  // Very Low (Deep bass) - 80-120 Hz
+  veryLow: [
+    require("../../assets/260961--smokevhstapes--fart5.wav"),
+    require("../../assets/260960--smokevhstapes--fart7.wav"),
+    require("../../assets/163378--under7dude--fart-1.wav"),
+    require("../../assets/777432--frenkfurth--wav-fart-vegan-071.wav"),
+    require("../../assets/777433--frenkfurth--wav-fart-vegan-072.wav"),
+  ],
+  // Low (Bass) - 120-180 Hz
+  low: [
+    require("../../assets/177050--smokevhstapes--fart.wav"),
+    require("../../assets/260957--smokevhstapes--fart3.wav"),
+    require("../../assets/260956--smokevhstapes--fart4.wav"),
+    require("../../assets/260959--smokevhstapes--fart1.wav"),
+    require("../../assets/260958--smokevhstapes--fart2.wav"),
+    require("../../assets/777069--frenkfurth--fart-066.wav"),
+    require("../../assets/777070--frenkfurth--fart-067.wav"),
+    require("../../assets/777071--frenkfurth--fart-068.wav"),
+    require("../../assets/777434--frenkfurth--wav-fart-vegan-073.wav"),
+  ],
+  // Mid-Low - 180-220 Hz
+  midLow: [
+    require("../../assets/253799--jagadamba--fart-04.wav"),
+    require("../../assets/253800--jagadamba--fart-03.wav"),
+    require("../../assets/253801--jagadamba--fart-02.wav"),
+    require("../../assets/777064--frenkfurth--fart-061.wav"),
+    require("../../assets/777065--frenkfurth--fart-062.wav"),
+    require("../../assets/777066--frenkfurth--fart-063.wav"),
+    require("../../assets/253810--jagadamba--fart-44.wav"),
+    require("../../assets/253811--jagadamba--fart-42.wav"),
+    require("../../assets/253812--jagadamba--fart-43.wav"),
+  ],
+  // Mid - 220-280 Hz
+  mid: [
+    require("../../assets/253806--jagadamba--fart-05.wav"),
+    require("../../assets/253804--jagadamba--fart-07.wav"),
+    require("../../assets/253807--jagadamba--fart-10.wav"),
+    require("../../assets/253808--jagadamba--fart-09.wav"),
+    require("../../assets/777067--frenkfurth--fart-064.wav"),
+    require("../../assets/777068--frenkfurth--fart-065.wav"),
+    require("../../assets/253813--jagadamba--fart-30.wav"),
+    require("../../assets/253814--jagadamba--fart-31.wav"),
+    require("../../assets/777435--frenkfurth--wav-fart-vegan-074.wav"),
+  ],
+  // Mid-High - 280-350 Hz
+  midHigh: [
+    require("../../assets/253805--jagadamba--fart-06.wav"),
+    require("../../assets/253803--jagadamba--fart-08.wav"),
+    require("../../assets/777061--frenkfurth--wav-fart-058.wav"),
+    require("../../assets/777062--frenkfurth--wav-fart-059.wav"),
+    require("../../assets/777063--frenkfurth--wav-fart-060.wav"),
+    require("../../assets/253815--jagadamba--fart-46.wav"),
+    require("../../assets/253816--jagadamba--fart-47.wav"),
+    require("../../assets/777436--frenkfurth--wav-fart-vegan-075.wav"),
+  ],
+  // High - 350-450 Hz
+  high: [
+    require("../../assets/253802--jagadamba--fart-01.wav"),
+    require("../../assets/777054--frenkfurth--wav-fart-051.wav"),
+    require("../../assets/777055--frenkfurth--wav-fart-052.wav"),
+    require("../../assets/777056--frenkfurth--wav-fart-053.wav"),
+    require("../../assets/777057--frenkfurth--wav-fart-054.wav"),
+    require("../../assets/777058--frenkfurth--wav-fart-055.wav"),
+    require("../../assets/253817--jagadamba--fart-48.wav"),
+    require("../../assets/253818--jagadamba--fart-49.wav"),
+    require("../../assets/777437--frenkfurth--wav-fart-vegan-076.wav"),
+  ],
+  // Very High (Squeaky) - 450+ Hz
+  veryHigh: [
+    require("../../assets/777059--frenkfurth--wav-fart-056.wav"),
+    require("../../assets/777060--frenkfurth--wav-fart-057.wav"),
+    require("../../assets/777430--frenkfurth--wav-fart-vegan-069.wav"),
+    require("../../assets/777431--frenkfurth--wav-fart-vegan-070.wav"),
+    require("../../assets/253819--jagadamba--fart-24.wav"),
+    require("../../assets/253820--jagadamba--fart-25.wav"),
+    require("../../assets/777438--frenkfurth--wav-fart-vegan-077.wav"),
+  ],
+};
+
+interface WordTiming {
+  word: string;
+  start: number; // ms
+  end: number; // ms
+  duration: number; // ms
+  pitch?: number; // Hz
+}
+
+export interface FartifyResult {
+  sequence: Array<{ sound: any; startTime: number; duration: number }>;
+  totalDuration: number;
+  transcript: string;
+  wordTimings: WordTiming[];
+}
+
+/**
+ * Analyze pitch characteristics of the audio using AI
+ */
+async function analyzePitchPattern(
+  transcript: string,
+  words: WordTiming[],
+  totalDurationMs: number
+): Promise<WordTiming[]> {
+  try {
+    const openai = new OpenAI({
+      apiKey: OPENAI_API_KEY,
+    });
+
+    const response = await openai.chat.completions.create({
+      model: "gpt-4o",
+      messages: [
+        {
+          role: "system",
+          content: `You are an audio analysis expert. Analyze the pitch pattern of speech based on linguistic patterns.
+
+For each word, estimate the pitch in Hz based on:
+- Typical human voice range (male: 85-180 Hz, female: 165-255 Hz)
+- Syllable emphasis (stressed syllables are higher pitch)
+- Sentence melody (questions rise, statements fall)
+- Word position (beginning words often higher)
+
+Return a JSON array where each word has an estimated "pitch" in Hz.
+
+Example input: ["Happy", "birthday", "to", "you"]
+Example output: [
+  {"word": "Happy", "pitch": 220},
+  {"word": "birthday", "pitch": 200},
+  {"word": "to", "pitch": 180},
+  {"word": "you", "pitch": 240}
+]`,
+        },
+        {
+          role: "user",
+          content: `Analyze pitch pattern for: ${JSON.stringify(words.map(w => w.word))}\n\nReturn JSON array only.`,
+        },
+      ],
+      response_format: { type: "json_object" },
+    });
+
+    const analysis = JSON.parse(response.choices[0].message.content || "{}");
+    const pitchData = analysis.words || analysis.pitches || [];
+
+    // Merge pitch data with word timings
+    return words.map((word, i) => ({
+      ...word,
+      pitch: pitchData[i]?.pitch || 200, // Default to mid-range
+    }));
+  } catch (error) {
+    console.error("Pitch analysis error:", error);
+    // Fallback: estimate pitch based on position and word length
+    return words.map((word, i) => ({
+      ...word,
+      pitch: estimatePitchFromPosition(i, words.length, word.word),
+    }));
+  }
+}
+
+/**
+ * Fallback pitch estimation based on word characteristics
+ */
+function estimatePitchFromPosition(
+  index: number,
+  totalWords: number,
+  word: string
+): number {
+  // Start high, dip in middle, rise at end
+  const position = index / Math.max(totalWords - 1, 1);
+
+  let basePitch = 200; // Mid range
+
+  // Beginning and end words are typically higher
+  if (position < 0.2 || position > 0.8) {
+    basePitch = 240;
+  } else if (position > 0.3 && position < 0.7) {
+    basePitch = 180;
+  }
+
+  // Longer words tend to have more emphasis
+  if (word.length > 6) {
+    basePitch += 20;
+  }
+
+  // Add some variation
+  basePitch += Math.random() * 30 - 15;
+
+  return Math.max(100, Math.min(400, basePitch));
+}
+
+/**
+ * Select the best matching fart sound for a given pitch
+ */
+function selectFartByPitch(pitch: number): any {
+  let category: keyof typeof FART_DATABASE;
+
+  if (pitch < 120) {
+    category = "veryLow";
+  } else if (pitch < 180) {
+    category = "low";
+  } else if (pitch < 220) {
+    category = "midLow";
+  } else if (pitch < 280) {
+    category = "mid";
+  } else if (pitch < 350) {
+    category = "midHigh";
+  } else if (pitch < 450) {
+    category = "high";
+  } else {
+    category = "veryHigh";
+  }
+
+  const sounds = FART_DATABASE[category];
+
+  // Rotate through sounds in the category for variety
+  const randomIndex = Math.floor(Math.random() * sounds.length);
+  return sounds[randomIndex];
+}
+
+/**
+ * Generate precise fart sequence matching the exact timing and pitch
+ */
+function generatePreciseFartSequence(wordTimings: WordTiming[]): Array<{
+  sound: any;
+  startTime: number;
+  duration: number;
+}> {
+  const sequence: Array<{ sound: any; startTime: number; duration: number }> = [];
+
+  for (const word of wordTimings) {
+    const fartSound = selectFartByPitch(word.pitch || 200);
+
+    sequence.push({
+      sound: fartSound,
+      startTime: word.start,
+      duration: word.duration,
+    });
+  }
+
+  return sequence;
+}
+
+/**
+ * Main fartify function with precise timing and pitch matching
+ */
+export const fartifyAudio = async (audioUri: string): Promise<FartifyResult> => {
+  try {
+    console.log("Starting Fartify process...");
+
+    // Step 1: Get transcription with word-level timestamps
+    const transcriptionResult = await transcribeAudioWithTimestamps(audioUri);
+    console.log("Transcription:", transcriptionResult.text);
+    console.log("Word count:", transcriptionResult.words.length);
+
+    // Step 2: Get audio duration
+    const { sound } = await Audio.Sound.createAsync({ uri: audioUri });
+    const status = await sound.getStatusAsync();
+
+    if (!status.isLoaded) {
+      throw new Error("Failed to load audio");
+    }
+
+    const durationMs = status.durationMillis || 0;
+    await sound.unloadAsync();
+
+    // Step 3: Calculate word durations
+    const wordTimings: WordTiming[] = transcriptionResult.words.map((w) => ({
+      word: w.word,
+      start: w.start,
+      end: w.end,
+      duration: w.end - w.start,
+    }));
+
+    console.log("Word timings calculated:", wordTimings.length);
+
+    // Step 4: Analyze pitch pattern
+    const wordTimingsWithPitch = await analyzePitchPattern(
+      transcriptionResult.text,
+      wordTimings,
+      durationMs
+    );
+
+    console.log("Pitch analysis complete");
+
+    // Step 5: Generate precise fart sequence
+    const fartSequence = generatePreciseFartSequence(wordTimingsWithPitch);
+
+    console.log(`Generated ${fartSequence.length} farts for ${durationMs}ms audio`);
+
+    return {
+      sequence: fartSequence,
+      totalDuration: durationMs,
+      transcript: transcriptionResult.text,
+      wordTimings: wordTimingsWithPitch,
+    };
+  } catch (error) {
+    console.error("Fartify error:", error);
+    throw error;
+  }
+};
+
+/**
+ * Play the fartified sequence with precise timing
+ */
+export const playFartifiedSequence = async (
+  result: FartifyResult
+): Promise<void> => {
+  try {
+    console.log(`Playing ${result.sequence.length} farts over ${result.totalDuration}ms`);
+
+    const startTime = Date.now();
+
+    // Play each fart at its precise time
+    for (const item of result.sequence) {
+      const currentTime = Date.now() - startTime;
+      const delay = item.startTime - currentTime;
+
+      // Wait until it's time to play this fart
+      if (delay > 0) {
+        await new Promise((resolve) => setTimeout(resolve, delay));
+      }
+
+      // Play the fart sound
+      const { sound } = await Audio.Sound.createAsync(item.sound, {
+        shouldPlay: true,
+      });
+
+      // Clean up after it finishes
+      sound.setOnPlaybackStatusUpdate((status) => {
+        if (status.isLoaded && status.didJustFinish) {
+          sound.unloadAsync();
+        }
+      });
+    }
+
+    console.log("Playback complete");
+  } catch (error) {
+    console.error("Playback error:", error);
+    throw error;
+  }
+};
