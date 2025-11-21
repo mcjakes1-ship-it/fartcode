@@ -160,8 +160,11 @@ export async function getFartEvents(
 
     const data = await response.json();
 
+    console.log("Raw fartify-melodic response:", JSON.stringify(data, null, 2));
+
     if (!data.events || data.events.length === 0) {
       console.warn("No fart events returned from fartify-melodic");
+      console.warn("Response data:", data);
       return [];
     }
 
