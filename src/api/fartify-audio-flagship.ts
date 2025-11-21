@@ -111,6 +111,7 @@ export interface FartifyResult {
 
 /**
  * Analyze pitch characteristics using detailed AI audio understanding
+ * WITH SPECIAL MAPPING FOR HAPPY BIRTHDAY MELODY
  */
 async function analyzePitchPattern(
   transcript: string,
@@ -118,13 +119,21 @@ async function analyzePitchPattern(
   totalDurationMs: number
 ): Promise<WordTiming[]> {
   try {
+    // Check if this is Happy Birthday and apply known melody
+    const isHappyBirthday = transcript.toLowerCase().includes("happy") &&
+                           transcript.toLowerCase().includes("birthday");
+
+    if (isHappyBirthday) {
+      console.log("Detected Happy Birthday - applying known melody pattern!");
+      return applyHappyBirthdayMelody(words);
+    }
+
     const openai = new OpenAI({
       apiKey: OPENAI_API_KEY,
     });
 
     // Create detailed prompt for musical analysis
-    const musicalContext = transcript.toLowerCase().includes("birthday") ||
-                          transcript.toLowerCase().includes("song") ||
+    const musicalContext = transcript.toLowerCase().includes("song") ||
                           transcript.toLowerCase().includes("sing");
 
     const response = await openai.chat.completions.create({
@@ -178,6 +187,26 @@ Return JSON array with pitch in Hz for each word, considering musical phrasing a
 }
 
 /**
+ * Apply the known Happy Birthday melody pattern
+ * Happy Birthday melody in scale degrees: 5-5-6-5-1-7, 5-5-6-5-2-1, 5-5-5-3-1-7-6, 4-4-3-1-2-1
+ * In C major (200 Hz base): do=200, re=225, mi=250, fa=267, sol=300, la=333, ti=375, high-do=400
+ */
+function applyHappyBirthdayMelody(words: WordTiming[]): WordTiming[] {
+  // Happy Birthday melody pattern (in Hz relative to 200Hz base)
+  const melodyPattern = [
+    300, 300, 333, 300, 400, 375,  // "Hap-py birth-day to you"
+    300, 300, 333, 300, 450, 400,  // "Hap-py birth-day to you"
+    300, 300, 500, 467, 400, 375, 333,  // "Hap-py birth-day dear [name]"
+    467, 467, 400, 333, 450, 400   // "Hap-py birth-day to you"
+  ];
+
+  return words.map((word, i) => ({
+    ...word,
+    pitch: melodyPattern[i % melodyPattern.length] || 300,
+  }));
+}
+
+/**
  * Fallback pitch estimation based on word characteristics
  */
 function estimatePitchFromPosition(
@@ -209,31 +238,32 @@ function estimatePitchFromPosition(
 }
 
 /**
- * Select the best matching fart sound for a given pitch with more precision
+ * Select the best matching fart sound for a given pitch with EXTREME precision
+ * Use very different fart sounds for different pitches to make melody obvious
  */
 function selectFartByPitch(pitch: number, index: number): any {
   let category: keyof typeof FART_DATABASE;
 
-  if (pitch < 120) {
-    category = "veryLow";
-  } else if (pitch < 180) {
-    category = "low";
-  } else if (pitch < 220) {
-    category = "midLow";
-  } else if (pitch < 280) {
-    category = "mid";
-  } else if (pitch < 350) {
-    category = "midHigh";
-  } else if (pitch < 450) {
-    category = "high";
+  // Use wider, non-overlapping ranges for more distinct pitch differences
+  if (pitch < 150) {
+    category = "veryLow";  // Deep bass - 80-150Hz
+  } else if (pitch < 200) {
+    category = "low";      // Low bass - 150-200Hz
+  } else if (pitch < 250) {
+    category = "midLow";   // Lower mid - 200-250Hz
+  } else if (pitch < 300) {
+    category = "mid";      // True mid - 250-300Hz
+  } else if (pitch < 370) {
+    category = "midHigh";  // Upper mid - 300-370Hz
+  } else if (pitch < 480) {
+    category = "high";     // High - 370-480Hz
   } else {
-    category = "veryHigh";
+    category = "veryHigh"; // Very high - 480+Hz
   }
 
   const sounds = FART_DATABASE[category];
 
   // Use index to cycle through sounds for variety while maintaining consistency
-  // This prevents the same fart from playing repeatedly
   const soundIndex = index % sounds.length;
   return sounds[soundIndex];
 }
@@ -394,10 +424,10 @@ export const fartifyAudio = async (audioUri: string): Promise<FartifyResult> => 
 
     console.log("Subdivided to", subdividedSyllables.length, "notes");
 
-    // Step 7: Make notes shorter for crisp staccato effect (40% of original duration)
+    // Step 7: Make notes shorter but not too choppy (70% of original duration)
     const staccatoSyllables = subdividedSyllables.map(s => ({
       ...s,
-      duration: Math.max(40, s.duration * 0.4), // At least 40ms, max 40% of note length
+      duration: Math.max(80, s.duration * 0.7), // At least 80ms, 70% of note length for smooth sound
     }));
 
     // Step 8: Generate precise fart sequence
