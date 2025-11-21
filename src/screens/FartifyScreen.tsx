@@ -12,7 +12,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import { Audio } from "expo-av";
-import { fartifyAudio, playFartifiedAudio } from "../api/fartify-audio";
+import { fartifyAudio, playFartifiedAudio } from "../api/fartify-audio-v2";
 
 export default function FartifyScreen() {
   const insets = useSafeAreaInsets();
