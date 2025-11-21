@@ -307,15 +307,6 @@ export const FART_LIBRARY: FartSound[] = [
   // frenkfurth regular series - also stuttering/rapid
   {
     id: "stuttering_1",
-    file: require("../../assets/777051--frenkfurth--wav-fart-051.wav"),
-    category: "stuttering",
-    keywords: ["stuttering", "rapid", "choppy", "staccato"],
-    duration: "long",
-    pitch: "medium",
-    wetness: "neutral"
-  },
-  {
-    id: "stuttering_2",
     file: require("../../assets/777054--frenkfurth--wav-fart-051.wav"),
     category: "stuttering",
     keywords: ["stuttering", "rapid", "choppy", "staccato"],
@@ -324,7 +315,7 @@ export const FART_LIBRARY: FartSound[] = [
     wetness: "neutral"
   },
   {
-    id: "stuttering_3",
+    id: "stuttering_2",
     file: require("../../assets/777055--frenkfurth--wav-fart-052.wav"),
     category: "stuttering",
     keywords: ["stuttering", "rapid", "choppy", "staccato"],
@@ -333,7 +324,7 @@ export const FART_LIBRARY: FartSound[] = [
     wetness: "neutral"
   },
   {
-    id: "stuttering_4",
+    id: "stuttering_3",
     file: require("../../assets/777056--frenkfurth--wav-fart-053.wav"),
     category: "stuttering",
     keywords: ["stuttering", "rapid", "choppy", "staccato"],
@@ -342,7 +333,7 @@ export const FART_LIBRARY: FartSound[] = [
     wetness: "neutral"
   },
   {
-    id: "stuttering_5",
+    id: "stuttering_4",
     file: require("../../assets/777057--frenkfurth--wav-fart-054.wav"),
     category: "stuttering",
     keywords: ["stuttering", "rapid", "choppy", "staccato"],
@@ -351,7 +342,7 @@ export const FART_LIBRARY: FartSound[] = [
     wetness: "neutral"
   },
   {
-    id: "stuttering_6",
+    id: "stuttering_5",
     file: require("../../assets/777058--frenkfurth--wav-fart-055.wav"),
     category: "stuttering",
     keywords: ["stuttering", "rapid", "choppy", "staccato"],
@@ -360,7 +351,7 @@ export const FART_LIBRARY: FartSound[] = [
     wetness: "neutral"
   },
   {
-    id: "stuttering_7",
+    id: "stuttering_6",
     file: require("../../assets/777059--frenkfurth--wav-fart-056.wav"),
     category: "stuttering",
     keywords: ["stuttering", "rapid", "choppy", "staccato"],
@@ -369,7 +360,7 @@ export const FART_LIBRARY: FartSound[] = [
     wetness: "neutral"
   },
   {
-    id: "stuttering_8",
+    id: "stuttering_7",
     file: require("../../assets/777060--frenkfurth--wav-fart-057.wav"),
     category: "stuttering",
     keywords: ["stuttering", "rapid", "choppy", "staccato"],
@@ -378,7 +369,7 @@ export const FART_LIBRARY: FartSound[] = [
     wetness: "neutral"
   },
   {
-    id: "stuttering_9",
+    id: "stuttering_8",
     file: require("../../assets/777061--frenkfurth--wav-fart-058.wav"),
     category: "stuttering",
     keywords: ["stuttering", "rapid", "choppy", "staccato"],
@@ -387,7 +378,7 @@ export const FART_LIBRARY: FartSound[] = [
     wetness: "neutral"
   },
   {
-    id: "stuttering_10",
+    id: "stuttering_9",
     file: require("../../assets/777062--frenkfurth--wav-fart-059.wav"),
     category: "stuttering",
     keywords: ["stuttering", "rapid", "choppy", "staccato"],
@@ -396,7 +387,7 @@ export const FART_LIBRARY: FartSound[] = [
     wetness: "neutral"
   },
   {
-    id: "stuttering_11",
+    id: "stuttering_10",
     file: require("../../assets/777063--frenkfurth--wav-fart-060.wav"),
     category: "stuttering",
     keywords: ["stuttering", "rapid", "choppy", "staccato"],
@@ -405,7 +396,7 @@ export const FART_LIBRARY: FartSound[] = [
     wetness: "neutral"
   },
   {
-    id: "stuttering_12",
+    id: "stuttering_11",
     file: require("../../assets/777064--frenkfurth--fart-061.wav"),
     category: "stuttering",
     keywords: ["stuttering", "rapid", "choppy", "staccato"],
@@ -414,7 +405,7 @@ export const FART_LIBRARY: FartSound[] = [
     wetness: "neutral"
   },
   {
-    id: "stuttering_13",
+    id: "stuttering_12",
     file: require("../../assets/777065--frenkfurth--fart-062.wav"),
     category: "stuttering",
     keywords: ["stuttering", "rapid", "choppy", "staccato"],
@@ -423,7 +414,7 @@ export const FART_LIBRARY: FartSound[] = [
     wetness: "neutral"
   },
   {
-    id: "stuttering_14",
+    id: "stuttering_13",
     file: require("../../assets/777066--frenkfurth--fart-063.wav"),
     category: "stuttering",
     keywords: ["stuttering", "rapid", "choppy", "staccato"],
@@ -432,7 +423,7 @@ export const FART_LIBRARY: FartSound[] = [
     wetness: "neutral"
   },
   {
-    id: "stuttering_15",
+    id: "stuttering_14",
     file: require("../../assets/777067--frenkfurth--fart-064.wav"),
     category: "stuttering",
     keywords: ["stuttering", "rapid", "choppy", "staccato"],
@@ -441,7 +432,7 @@ export const FART_LIBRARY: FartSound[] = [
     wetness: "neutral"
   },
   {
-    id: "stuttering_16",
+    id: "stuttering_15",
     file: require("../../assets/777068--frenkfurth--fart-065.wav"),
     category: "stuttering",
     keywords: ["stuttering", "rapid", "choppy", "staccato"],
@@ -450,7 +441,7 @@ export const FART_LIBRARY: FartSound[] = [
     wetness: "neutral"
   },
   {
-    id: "stuttering_17",
+    id: "stuttering_16",
     file: require("../../assets/777069--frenkfurth--fart-066.wav"),
     category: "stuttering",
     keywords: ["stuttering", "rapid", "choppy", "staccato"],
@@ -459,7 +450,7 @@ export const FART_LIBRARY: FartSound[] = [
     wetness: "neutral"
   },
   {
-    id: "stuttering_18",
+    id: "stuttering_17",
     file: require("../../assets/777070--frenkfurth--fart-067.wav"),
     category: "stuttering",
     keywords: ["stuttering", "rapid", "choppy", "staccato"],
@@ -468,7 +459,7 @@ export const FART_LIBRARY: FartSound[] = [
     wetness: "neutral"
   },
   {
-    id: "stuttering_19",
+    id: "stuttering_18",
     file: require("../../assets/777071--frenkfurth--fart-068.wav"),
     category: "stuttering",
     keywords: ["stuttering", "rapid", "choppy", "staccato"],
