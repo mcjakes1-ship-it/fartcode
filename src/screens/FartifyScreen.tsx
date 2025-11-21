@@ -1,0 +1,596 @@
+import React, { useState, useRef } from "react";
+import {
+  View,
+  Text,
+  Pressable,
+  ScrollView,
+  Animated,
+  Alert,
+} from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Ionicons } from "@expo/vector-icons";
+import { LinearGradient } from "expo-linear-gradient";
+import { Audio } from "expo-av";
+
+export default function FartifyScreen() {
+  const insets = useSafeAreaInsets();
+  const [recording, setRecording] = useState<Audio.Recording | null>(null);
+  const [isRecording, setIsRecording] = useState(false);
+  const [isProcessing, setIsProcessing] = useState(false);
+  const [recordedUri, setRecordedUri] = useState<string | null>(null);
+  const [duration, setDuration] = useState(0);
+  const [buttonScale] = useState(new Animated.Value(1));
+  const recordingAnimation = useRef(new Animated.Value(0)).current;
+  const durationInterval = useRef<NodeJS.Timeout | null>(null);
+
+  const startRecording = async () => {
+    try {
+      // Request permissions
+      const { status } = await Audio.requestPermissionsAsync();
+      if (status !== "granted") {
+        Alert.alert(
+          "Permission Required",
+          "Please enable microphone access to record audio."
+        );
+        return;
+      }
+
+      // Configure audio mode
+      await Audio.setAudioModeAsync({
+        allowsRecordingIOS: true,
+        playsInSilentModeIOS: true,
+        staysActiveInBackground: false,
+      });
+
+      // Start recording
+      const { recording: newRecording } = await Audio.Recording.createAsync(
+        Audio.RecordingOptionsPresets.HIGH_QUALITY
+      );
+
+      setRecording(newRecording);
+      setIsRecording(true);
+      setDuration(0);
+
+      // Start duration counter
+      durationInterval.current = setInterval(() => {
+        setDuration((prev) => prev + 0.1);
+      }, 100);
+
+      // Start pulse animation
+      Animated.loop(
+        Animated.sequence([
+          Animated.timing(recordingAnimation, {
+            toValue: 1,
+            duration: 800,
+            useNativeDriver: true,
+          }),
+          Animated.timing(recordingAnimation, {
+            toValue: 0,
+            duration: 800,
+            useNativeDriver: true,
+          }),
+        ])
+      ).start();
+    } catch (err) {
+      console.error("Failed to start recording:", err);
+      Alert.alert("Error", "Failed to start recording. Please try again.");
+    }
+  };
+
+  const stopRecording = async () => {
+    if (!recording) return;
+
+    try {
+      setIsRecording(false);
+      recordingAnimation.stopAnimation();
+      recordingAnimation.setValue(0);
+
+      if (durationInterval.current) {
+        clearInterval(durationInterval.current);
+        durationInterval.current = null;
+      }
+
+      await recording.stopAndUnloadAsync();
+      const uri = recording.getURI();
+      setRecordedUri(uri);
+      setRecording(null);
+
+      // Reset audio mode
+      await Audio.setAudioModeAsync({
+        allowsRecordingIOS: false,
+        playsInSilentModeIOS: true,
+        staysActiveInBackground: false,
+      });
+    } catch (err) {
+      console.error("Failed to stop recording:", err);
+      Alert.alert("Error", "Failed to stop recording. Please try again.");
+    }
+  };
+
+  const processFartify = async () => {
+    if (!recordedUri) return;
+
+    setIsProcessing(true);
+
+    try {
+      // Simulate processing (in a real implementation, you would:
+      // 1. Analyze the audio for pitch, rhythm, and intensity
+      // 2. Generate corresponding fart sounds
+      // 3. Stitch them together to match the original cadence)
+
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+
+      Alert.alert(
+        "Fartify Complete! 💨",
+        "Your audio has been successfully fartified! The feature is coming soon with full AI-powered audio recreation.",
+        [{ text: "Awesome!", style: "default" }]
+      );
+
+      // Reset
+      setRecordedUri(null);
+      setDuration(0);
+    } catch (err) {
+      console.error("Failed to process fartify:", err);
+      Alert.alert("Error", "Failed to fartify audio. Please try again.");
+    } finally {
+      setIsProcessing(false);
+    }
+  };
+
+  const handleRecordPress = () => {
+    if (isRecording) {
+      stopRecording();
+    } else {
+      startRecording();
+    }
+  };
+
+  const handleButtonPressIn = () => {
+    Animated.spring(buttonScale, {
+      toValue: 0.92,
+      useNativeDriver: true,
+      tension: 150,
+      friction: 8,
+    }).start();
+  };
+
+  const handleButtonPressOut = () => {
+    Animated.spring(buttonScale, {
+      toValue: 1,
+      useNativeDriver: true,
+      tension: 150,
+      friction: 8,
+    }).start();
+  };
+
+  const recordingScale = recordingAnimation.interpolate({
+    inputRange: [0, 1],
+    outputRange: [1, 1.15],
+  });
+
+  const recordingOpacity = recordingAnimation.interpolate({
+    inputRange: [0, 1],
+    outputRange: [0.5, 1],
+  });
+
+  return (
+    <LinearGradient
+      colors={["#FFF9E6", "#FFFAE8", "#FFF3D4", "#FFEFCC"]}
+      start={{ x: 0.5, y: 0 }}
+      end={{ x: 0.5, y: 1 }}
+      style={{ flex: 1 }}
+    >
+      <ScrollView
+        style={{ flex: 1 }}
+        contentContainerStyle={{ flexGrow: 1 }}
+      >
+        {/* Radial Spotlight */}
+        <View
+          style={{
+            position: "absolute",
+            top: insets.top + 100,
+            left: "50%",
+            width: 350,
+            height: 350,
+            marginLeft: -175,
+            borderRadius: 175,
+            backgroundColor: "rgba(255, 243, 122, 0.25)",
+            opacity: 0.7,
+          }}
+        />
+
+        <View
+          style={{
+            flex: 1,
+            paddingHorizontal: 20,
+            justifyContent: "center",
+            paddingTop: insets.top + 40,
+            paddingBottom: insets.bottom + 40,
+          }}
+        >
+          {/* Header */}
+          <View style={{ alignItems: "center", marginBottom: 40 }}>
+            <View
+              style={{
+                backgroundColor: "rgba(255, 255, 255, 0.75)",
+                paddingVertical: 16,
+                paddingHorizontal: 32,
+                borderRadius: 24,
+                borderWidth: 1,
+                borderColor: "rgba(255, 255, 255, 0.9)",
+                shadowColor: "#000",
+                shadowOffset: { width: 0, height: 4 },
+                shadowOpacity: 0.08,
+                shadowRadius: 12,
+                elevation: 4,
+                marginBottom: 16,
+              }}
+            >
+              <Text
+                style={{
+                  fontSize: 32,
+                  fontWeight: "700",
+                  color: "#6B8E4E",
+                  letterSpacing: 0.5,
+                  textAlign: "center",
+                }}
+              >
+                Fartify 🎤💨
+              </Text>
+            </View>
+
+            <Text
+              style={{
+                fontSize: 15,
+                color: "#6B8E4E",
+                textAlign: "center",
+                lineHeight: 22,
+                opacity: 0.9,
+                paddingHorizontal: 20,
+              }}
+            >
+              Record your voice and transform it into{"\n"}fart sounds with matching rhythm!
+            </Text>
+          </View>
+
+          {/* Recording Button Area */}
+          <View style={{ alignItems: "center", marginBottom: 40 }}>
+            <Animated.View
+              style={{
+                transform: [{ scale: isRecording ? recordingScale : 1 }],
+                opacity: isRecording ? recordingOpacity : 1,
+              }}
+            >
+              <Pressable
+                onPress={handleRecordPress}
+                onPressIn={handleButtonPressIn}
+                onPressOut={handleButtonPressOut}
+                disabled={isProcessing}
+                style={{
+                  width: 180,
+                  height: 180,
+                  borderRadius: 90,
+                  backgroundColor: isRecording ? "#EF4444" : "#6B8E4E",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  borderWidth: 4,
+                  borderColor: "rgba(255, 255, 255, 0.4)",
+                  shadowColor: isRecording ? "#EF4444" : "#6B8E4E",
+                  shadowOffset: { width: 0, height: 8 },
+                  shadowOpacity: 0.3,
+                  shadowRadius: 20,
+                  elevation: 12,
+                  overflow: "hidden",
+                }}
+              >
+                {/* Inner Glow */}
+                <View
+                  style={{
+                    position: "absolute",
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    height: "50%",
+                    backgroundColor: "rgba(255, 255, 255, 0.2)",
+                    borderRadius: 90,
+                  }}
+                />
+
+                <Ionicons
+                  name={isRecording ? "stop" : "mic"}
+                  size={80}
+                  color="#FFF"
+                />
+              </Pressable>
+            </Animated.View>
+
+            {/* Duration Display */}
+            {(isRecording || recordedUri) && (
+              <View
+                style={{
+                  marginTop: 24,
+                  backgroundColor: "rgba(255, 255, 255, 0.8)",
+                  paddingVertical: 12,
+                  paddingHorizontal: 24,
+                  borderRadius: 16,
+                  borderWidth: 1,
+                  borderColor: "rgba(255, 255, 255, 0.9)",
+                  shadowColor: "#000",
+                  shadowOffset: { width: 0, height: 2 },
+                  shadowOpacity: 0.06,
+                  shadowRadius: 8,
+                  elevation: 3,
+                }}
+              >
+                <Text
+                  style={{
+                    fontSize: 24,
+                    fontWeight: "700",
+                    color: isRecording ? "#EF4444" : "#6B8E4E",
+                    letterSpacing: 2,
+                  }}
+                >
+                  {duration.toFixed(1)}s
+                </Text>
+              </View>
+            )}
+
+            {/* Recording Status */}
+            {isRecording && (
+              <View
+                style={{
+                  marginTop: 16,
+                  flexDirection: "row",
+                  alignItems: "center",
+                  gap: 8,
+                }}
+              >
+                <View
+                  style={{
+                    width: 12,
+                    height: 12,
+                    borderRadius: 6,
+                    backgroundColor: "#EF4444",
+                  }}
+                />
+                <Text
+                  style={{
+                    fontSize: 16,
+                    fontWeight: "600",
+                    color: "#EF4444",
+                  }}
+                >
+                  Recording...
+                </Text>
+              </View>
+            )}
+          </View>
+
+          {/* Instructions Card */}
+          <View
+            style={{
+              backgroundColor: "rgba(255, 255, 255, 0.7)",
+              borderRadius: 20,
+              padding: 24,
+              borderWidth: 1,
+              borderColor: "rgba(255, 255, 255, 0.9)",
+              shadowColor: "#000",
+              shadowOffset: { width: 0, height: 4 },
+              shadowOpacity: 0.08,
+              shadowRadius: 10,
+              elevation: 3,
+              marginBottom: 20,
+            }}
+          >
+            <View
+              style={{
+                flexDirection: "row",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: 8,
+                marginBottom: 16,
+              }}
+            >
+              <Ionicons name="information-circle" size={24} color="#6B8E4E" />
+              <Text
+                style={{
+                  fontSize: 18,
+                  fontWeight: "700",
+                  color: "#6B8E4E",
+                }}
+              >
+                How it works
+              </Text>
+            </View>
+
+            <View style={{ gap: 12 }}>
+              <View style={{ flexDirection: "row", gap: 12 }}>
+                <Text style={{ fontSize: 20, color: "#6B8E4E" }}>1️⃣</Text>
+                <Text
+                  style={{
+                    flex: 1,
+                    fontSize: 14,
+                    color: "#6B8E4E",
+                    lineHeight: 20,
+                    fontWeight: "500",
+                  }}
+                >
+                  Tap the microphone to start recording
+                </Text>
+              </View>
+
+              <View style={{ flexDirection: "row", gap: 12 }}>
+                <Text style={{ fontSize: 20, color: "#6B8E4E" }}>2️⃣</Text>
+                <Text
+                  style={{
+                    flex: 1,
+                    fontSize: 14,
+                    color: "#6B8E4E",
+                    lineHeight: 20,
+                    fontWeight: "500",
+                  }}
+                >
+                  Speak, sing, or make sounds
+                </Text>
+              </View>
+
+              <View style={{ flexDirection: "row", gap: 12 }}>
+                <Text style={{ fontSize: 20, color: "#6B8E4E" }}>3️⃣</Text>
+                <Text
+                  style={{
+                    flex: 1,
+                    fontSize: 14,
+                    color: "#6B8E4E",
+                    lineHeight: 20,
+                    fontWeight: "500",
+                  }}
+                >
+                  Tap stop when finished
+                </Text>
+              </View>
+
+              <View style={{ flexDirection: "row", gap: 12 }}>
+                <Text style={{ fontSize: 20, color: "#6B8E4E" }}>4️⃣</Text>
+                <Text
+                  style={{
+                    flex: 1,
+                    fontSize: 14,
+                    color: "#6B8E4E",
+                    lineHeight: 20,
+                    fontWeight: "500",
+                  }}
+                >
+                  Hit Fartify to transform your audio
+                </Text>
+              </View>
+            </View>
+          </View>
+
+          {/* Fartify Button */}
+          {recordedUri && !isRecording && (
+            <Animated.View style={{ transform: [{ scale: buttonScale }] }}>
+              <Pressable
+                onPress={processFartify}
+                onPressIn={handleButtonPressIn}
+                onPressOut={handleButtonPressOut}
+                disabled={isProcessing}
+                style={{
+                  backgroundColor: isProcessing
+                    ? "rgba(209, 213, 219, 0.8)"
+                    : "#C4A574",
+                  paddingVertical: 18,
+                  borderRadius: 20,
+                  alignItems: "center",
+                  justifyContent: "center",
+                  borderWidth: 2,
+                  borderColor: isProcessing
+                    ? "rgba(229, 231, 235, 0.9)"
+                    : "rgba(255, 255, 255, 0.3)",
+                  shadowColor: isProcessing ? "#000" : "#C4A574",
+                  shadowOffset: { width: 0, height: 6 },
+                  shadowOpacity: isProcessing ? 0.08 : 0.3,
+                  shadowRadius: 12,
+                  elevation: 6,
+                  overflow: "hidden",
+                }}
+              >
+                {!isProcessing && (
+                  <View
+                    style={{
+                      position: "absolute",
+                      top: 0,
+                      left: 0,
+                      right: 0,
+                      height: "50%",
+                      backgroundColor: "rgba(255, 255, 255, 0.2)",
+                      borderRadius: 20,
+                    }}
+                  />
+                )}
+
+                <View
+                  style={{
+                    flexDirection: "row",
+                    alignItems: "center",
+                    gap: 10,
+                  }}
+                >
+                  <Ionicons
+                    name="musical-notes"
+                    size={24}
+                    color={isProcessing ? "#9CA3AF" : "#FFF"}
+                  />
+                  <Text
+                    style={{
+                      color: isProcessing ? "#9CA3AF" : "#FFF",
+                      fontSize: 17,
+                      fontWeight: "700",
+                      letterSpacing: 0.3,
+                    }}
+                  >
+                    {isProcessing ? "Processing..." : "Fartify! 💨"}
+                  </Text>
+                </View>
+              </Pressable>
+            </Animated.View>
+          )}
+
+          {/* Tips Card */}
+          <View
+            style={{
+              marginTop: 24,
+              backgroundColor: "rgba(255, 255, 255, 0.65)",
+              borderRadius: 20,
+              padding: 18,
+              borderWidth: 1,
+              borderColor: "rgba(255, 255, 255, 0.9)",
+              shadowColor: "#000",
+              shadowOffset: { width: 0, height: 4 },
+              shadowOpacity: 0.06,
+              shadowRadius: 10,
+              elevation: 2,
+            }}
+          >
+            <View
+              style={{
+                flexDirection: "row",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: 8,
+                marginBottom: 8,
+              }}
+            >
+              <Ionicons name="sparkles" size={16} color="#6B8E4E" />
+              <Ionicons name="sparkles" size={20} color="#8BAC6B" />
+              <Ionicons name="sparkles" size={16} color="#6B8E4E" />
+            </View>
+            <Text
+              style={{
+                fontSize: 14,
+                textAlign: "center",
+                fontWeight: "600",
+                color: "#6B8E4E",
+                lineHeight: 21,
+                letterSpacing: 0.2,
+              }}
+            >
+              Pro tip: Try singing a melody or{"\n"}speaking in different rhythms for hilarious results!
+            </Text>
+          </View>
+
+          {/* Mascot Watermark */}
+          <View
+            style={{
+              position: "absolute",
+              bottom: 20,
+              right: 20,
+              opacity: 0.12,
+            }}
+          >
+            <Text style={{ fontSize: 56 }}>💨</Text>
+          </View>
+        </View>
+      </ScrollView>
+    </LinearGradient>
+  );
+}

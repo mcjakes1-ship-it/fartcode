@@ -3,6 +3,7 @@ import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { Ionicons } from "@expo/vector-icons";
 import GenerateScreen from "../screens/GenerateScreen";
 import CollectionScreen from "../screens/CollectionScreen";
+import FartifyScreen from "../screens/FartifyScreen";
 
 const Tab = createBottomTabNavigator();
 
@@ -25,6 +26,15 @@ export default function RootNavigator() {
         options={{
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="sparkles" size={size} color={color} />
+          ),
+        }}
+      />
+      <Tab.Screen
+        name="Fartify"
+        component={FartifyScreen}
+        options={{
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="mic" size={size} color={color} />
           ),
         }}
       />
