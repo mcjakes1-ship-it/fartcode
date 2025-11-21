@@ -211,32 +211,14 @@ export default function FartifyScreen() {
         >
           {/* Header */}
           <View style={{ alignItems: "center", marginBottom: 40 }}>
-            <View
-              style={{
-                backgroundColor: "rgba(255, 255, 255, 0.75)",
-                paddingVertical: 32,
-                paddingHorizontal: 12,
-                borderRadius: 24,
-                borderWidth: 1,
-                borderColor: "rgba(255, 255, 255, 0.9)",
-                shadowColor: "#000",
-                shadowOffset: { width: 0, height: 4 },
-                shadowOpacity: 0.08,
-                shadowRadius: 12,
-                elevation: 4,
-                marginBottom: 16,
-                width: "100%",
-              }}
-            >
-              <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 10 }}>
-                <Text style={{ fontSize: 40 }}>🎤</Text>
-                <Image
-                  source={require("../../assets/image-1763693116.jpeg")}
-                  style={{ flex: 1, height: 120, maxWidth: 300 }}
-                  resizeMode="contain"
-                />
-                <Text style={{ fontSize: 40 }}>💨</Text>
-              </View>
+            <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 10, marginBottom: 16 }}>
+              <Text style={{ fontSize: 40 }}>🎤</Text>
+              <Image
+                source={require("../../assets/image-1763693116.jpeg")}
+                style={{ flex: 1, height: 120, maxWidth: 300 }}
+                resizeMode="contain"
+              />
+              <Text style={{ fontSize: 40 }}>💨</Text>
             </View>
 
             <Text
