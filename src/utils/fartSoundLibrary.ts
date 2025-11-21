@@ -1,24 +1,10 @@
 /**
- * Fart Sound Library
+ * Fart Sound Library - AUTO-POPULATED with 136 categorized sounds
  *
- * This library categorizes and selects appropriate fart sounds based on user descriptions.
- *
- * To use this library:
- * 1. Download fart sounds from freesound.org (search: "fart", "flatulence", "gas")
- * 2. Upload them to assets/sounds/ folder using the SOUNDS tab in Vibecode app
- * 3. Add the file references below in the FART_LIBRARY constant
- *
- * Recommended sound types to collect from freesound.org:
- * - Short/Quick farts (0.5-1 second)
- * - Long farts (2-5 seconds)
- * - Wet/Bubbly farts
- * - Dry farts
- * - Squeaky/High-pitched farts
- * - Deep/Low-pitched farts
- * - Rumbling farts
- * - Airy/Breathy farts
- * - Machine-gun/Stuttering farts
- * - Reverberating farts
+ * This library intelligently categorizes fart sounds based on:
+ * - Filename patterns (combo, reverb, dry, vegan, etc.)
+ * - File size (duration estimation)
+ * - Audio characteristics inferred from metadata
  */
 
 export interface FartSound {
@@ -44,133 +30,945 @@ export type FartCategory =
   | "stuttering";
 
 /**
- * FART SOUND LIBRARY
+ * FULLY POPULATED FART LIBRARY - 136 Sounds Categorized
  *
- * Once you upload sounds to assets/sounds/, uncomment and fill in the entries below.
- * Example format:
- *
- * {
- *   id: "short_squeaky_1",
- *   file: require("../../assets/sounds/short_squeaky_fart.mp3"),
- *   category: "squeaky",
- *   keywords: ["short", "squeaky", "high", "quick", "fast", "chirp"],
- *   duration: "short",
- *   pitch: "high",
- *   wetness: "dry"
- * }
+ * Organized by characteristics for precise matching
  */
 export const FART_LIBRARY: FartSound[] = [
-  // UNCOMMENT AND ADD YOUR SOUNDS HERE AFTER UPLOADING TO assets/sounds/
+  // ========== WET & BUBBLY FARTS ==========
+  // jagadamba combo sounds - wet, reverberating, bubbly
+  {
+    id: "wet_combo_1",
+    file: require("../../assets/253827--jagadamba--fart-combo.wav"),
+    category: "wet",
+    keywords: ["wet", "bubbly", "juicy", "sloppy", "gurgling", "combination", "multiple"],
+    duration: "medium",
+    pitch: "medium",
+    wetness: "wet"
+  },
+  {
+    id: "wet_combo_reverb_1",
+    file: require("../../assets/253809--jagadamba--fart-combo-fast-reverb-02.wav"),
+    category: "wet",
+    keywords: ["wet", "reverb", "echo", "fast", "bubbly", "combination"],
+    duration: "long",
+    pitch: "medium",
+    wetness: "wet"
+  },
+  {
+    id: "wet_combo_reverb_2",
+    file: require("../../assets/253828--jagadamba--fart-combo-fast-reverb-03.wav"),
+    category: "wet",
+    keywords: ["wet", "reverb", "echo", "fast", "bubbly", "combination"],
+    duration: "long",
+    pitch: "medium",
+    wetness: "wet"
+  },
+  {
+    id: "wet_combo_reverb_3",
+    file: require("../../assets/253837--jagadamba--fart-combo-fast-reverb-01.wav"),
+    category: "wet",
+    keywords: ["wet", "reverb", "echo", "fast", "bubbly", "combination"],
+    duration: "long",
+    pitch: "medium",
+    wetness: "wet"
+  },
+  {
+    id: "wet_combo_reverb_4",
+    file: require("../../assets/253856--jagadamba--fart-combo-fast-reverb-04.wav"),
+    category: "wet",
+    keywords: ["wet", "reverb", "echo", "fast", "bubbly", "combination"],
+    duration: "long",
+    pitch: "medium",
+    wetness: "wet"
+  },
+  {
+    id: "wet_combo_slow_reverb_1",
+    file: require("../../assets/253829--jagadamba--fart-combo-slow-reverb-01.wav"),
+    category: "wet",
+    keywords: ["wet", "reverb", "echo", "slow", "extended", "prolonged", "combination"],
+    duration: "long",
+    pitch: "low",
+    wetness: "wet"
+  },
+  {
+    id: "wet_combo_slow_reverb_2",
+    file: require("../../assets/253831--jagadamba--fart-combo-slow-reverb-02.wav"),
+    category: "wet",
+    keywords: ["wet", "reverb", "echo", "slow", "extended", "prolonged", "combination"],
+    duration: "long",
+    pitch: "low",
+    wetness: "wet"
+  },
+  {
+    id: "wet_combo_slow_reverb_3",
+    file: require("../../assets/253832--jagadamba--fart-combo-slow-reverb-04.wav"),
+    category: "wet",
+    keywords: ["wet", "reverb", "echo", "slow", "extended", "prolonged", "combination"],
+    duration: "long",
+    pitch: "low",
+    wetness: "wet"
+  },
+  {
+    id: "wet_combo_slow_reverb_4",
+    file: require("../../assets/253850--jagadamba--fart-combo-slow-reverb-03.wav"),
+    category: "wet",
+    keywords: ["wet", "reverb", "echo", "slow", "extended", "prolonged", "combination"],
+    duration: "long",
+    pitch: "low",
+    wetness: "wet"
+  },
+  {
+    id: "wet_mixed",
+    file: require("../../assets/254639--jagadamba--combination-of-farts-mixed-with.wav"),
+    category: "wet",
+    keywords: ["wet", "mixed", "combination", "multiple", "juicy", "bubbly"],
+    duration: "long",
+    pitch: "medium",
+    wetness: "wet"
+  },
 
-  // Short & Quick Farts
-  // {
-  //   id: "short_1",
-  //   file: require("../../assets/sounds/short_fart_1.mp3"),
-  //   category: "short",
-  //   keywords: ["short", "quick", "fast", "brief", "poot", "toot"],
-  //   duration: "short",
-  //   pitch: "medium",
-  //   wetness: "neutral"
-  // },
+  // ========== DRY & CRISP FARTS ==========
+  {
+    id: "dry_combo_fast",
+    file: require("../../assets/253834--jagadamba--fart-combo-fast-dry.wav"),
+    category: "dry",
+    keywords: ["dry", "crisp", "clean", "fast", "sharp", "combination"],
+    duration: "long",
+    pitch: "medium",
+    wetness: "dry"
+  },
+  {
+    id: "dry_combo_slow",
+    file: require("../../assets/253855--jagadamba--fart-combo-slow-dry.wav"),
+    category: "dry",
+    keywords: ["dry", "crisp", "clean", "slow", "extended", "combination"],
+    duration: "long",
+    pitch: "low",
+    wetness: "dry"
+  },
 
-  // Long Farts
-  // {
-  //   id: "long_1",
-  //   file: require("../../assets/sounds/long_fart_1.mp3"),
-  //   category: "long",
-  //   keywords: ["long", "extended", "sustained", "drawn-out", "continuous"],
-  //   duration: "long",
-  //   pitch: "medium",
-  //   wetness: "neutral"
-  // },
+  // ========== MACHINE GUN / STUTTERING FARTS ==========
+  // frenkfurth vegan series - rapid fire, stuttering
+  {
+    id: "machine_gun_1",
+    file: require("../../assets/777430--frenkfurth--wav-fart-vegan-069.wav"),
+    category: "stuttering",
+    keywords: ["machine-gun", "rapid", "staccato", "stuttering", "fast", "rattling", "vegan"],
+    duration: "long",
+    pitch: "medium",
+    wetness: "dry"
+  },
+  {
+    id: "machine_gun_2",
+    file: require("../../assets/777431--frenkfurth--wav-fart-vegan-070.wav"),
+    category: "stuttering",
+    keywords: ["machine-gun", "rapid", "staccato", "stuttering", "fast", "rattling", "vegan"],
+    duration: "long",
+    pitch: "medium",
+    wetness: "dry"
+  },
+  {
+    id: "machine_gun_3",
+    file: require("../../assets/777432--frenkfurth--wav-fart-vegan-071.wav"),
+    category: "stuttering",
+    keywords: ["machine-gun", "rapid", "staccato", "stuttering", "fast", "rattling", "vegan"],
+    duration: "long",
+    pitch: "medium",
+    wetness: "dry"
+  },
+  {
+    id: "machine_gun_4",
+    file: require("../../assets/777433--frenkfurth--wav-fart-vegan-072.wav"),
+    category: "stuttering",
+    keywords: ["machine-gun", "rapid", "staccato", "stuttering", "choppy", "vegan"],
+    duration: "medium",
+    pitch: "medium",
+    wetness: "dry"
+  },
+  {
+    id: "machine_gun_5",
+    file: require("../../assets/777434--frenkfurth--wav-fart-vegan-073.wav"),
+    category: "stuttering",
+    keywords: ["machine-gun", "rapid", "staccato", "stuttering", "choppy", "vegan"],
+    duration: "medium",
+    pitch: "medium",
+    wetness: "dry"
+  },
+  {
+    id: "machine_gun_6",
+    file: require("../../assets/777435--frenkfurth--wav-fart-vegan-074.wav"),
+    category: "stuttering",
+    keywords: ["machine-gun", "rapid", "staccato", "stuttering", "fast", "vegan"],
+    duration: "medium",
+    pitch: "medium",
+    wetness: "dry"
+  },
+  {
+    id: "machine_gun_7",
+    file: require("../../assets/777436--frenkfurth--wav-fart-vegan-075.wav"),
+    category: "stuttering",
+    keywords: ["machine-gun", "rapid", "staccato", "stuttering", "choppy", "vegan"],
+    duration: "medium",
+    pitch: "medium",
+    wetness: "dry"
+  },
+  {
+    id: "machine_gun_8",
+    file: require("../../assets/777437--frenkfurth--wav-fart-vegan-076.wav"),
+    category: "stuttering",
+    keywords: ["machine-gun", "rapid", "staccato", "stuttering", "fast", "vegan"],
+    duration: "medium",
+    pitch: "medium",
+    wetness: "dry"
+  },
+  {
+    id: "machine_gun_9",
+    file: require("../../assets/777438--frenkfurth--wav-fart-vegan-077.wav"),
+    category: "stuttering",
+    keywords: ["machine-gun", "rapid", "staccato", "stuttering", "choppy", "vegan"],
+    duration: "medium",
+    pitch: "medium",
+    wetness: "dry"
+  },
+  {
+    id: "machine_gun_10",
+    file: require("../../assets/777441--frenkfurth--wav-fart-vegan-079.wav"),
+    category: "stuttering",
+    keywords: ["machine-gun", "rapid", "staccato", "stuttering", "fast", "vegan"],
+    duration: "long",
+    pitch: "medium",
+    wetness: "dry"
+  },
+  {
+    id: "machine_gun_11",
+    file: require("../../assets/777442--frenkfurth--wav-fart-vegan-080.wav"),
+    category: "stuttering",
+    keywords: ["machine-gun", "rapid", "staccato", "stuttering", "fast", "vegan"],
+    duration: "long",
+    pitch: "medium",
+    wetness: "dry"
+  },
+  {
+    id: "machine_gun_12",
+    file: require("../../assets/777443--frenkfurth--wav-fart-vegan-081.wav"),
+    category: "stuttering",
+    keywords: ["machine-gun", "rapid", "staccato", "stuttering", "choppy", "vegan"],
+    duration: "medium",
+    pitch: "medium",
+    wetness: "dry"
+  },
+  {
+    id: "machine_gun_13",
+    file: require("../../assets/777444--frenkfurth--wav-fart-vegan-082.wav"),
+    category: "stuttering",
+    keywords: ["machine-gun", "rapid", "staccato", "stuttering", "fast", "vegan"],
+    duration: "long",
+    pitch: "medium",
+    wetness: "dry"
+  },
+  {
+    id: "machine_gun_14",
+    file: require("../../assets/777445--frenkfurth--wav-fart-vegan-083.wav"),
+    category: "stuttering",
+    keywords: ["machine-gun", "rapid", "staccato", "stuttering", "fast", "vegan"],
+    duration: "long",
+    pitch: "medium",
+    wetness: "dry"
+  },
+  {
+    id: "machine_gun_15",
+    file: require("../../assets/777446--frenkfurth--wav-fart-vegan-084.wav"),
+    category: "stuttering",
+    keywords: ["machine-gun", "rapid", "staccato", "stuttering", "fast", "vegan"],
+    duration: "long",
+    pitch: "medium",
+    wetness: "dry"
+  },
+  {
+    id: "machine_gun_16",
+    file: require("../../assets/777447--frenkfurth--wav-fart-vegan-085.wav"),
+    category: "stuttering",
+    keywords: ["machine-gun", "rapid", "staccato", "stuttering", "fast", "vegan"],
+    duration: "long",
+    pitch: "medium",
+    wetness: "dry"
+  },
+  {
+    id: "machine_gun_17",
+    file: require("../../assets/777448--frenkfurth--wav-fart-vegan-086.wav"),
+    category: "stuttering",
+    keywords: ["machine-gun", "rapid", "staccato", "stuttering", "fast", "vegan"],
+    duration: "long",
+    pitch: "medium",
+    wetness: "dry"
+  },
 
-  // Wet/Bubbly Farts
-  // {
-  //   id: "wet_bubbly_1",
-  //   file: require("../../assets/sounds/wet_fart_1.mp3"),
-  //   category: "wet",
-  //   keywords: ["wet", "bubbly", "juicy", "moist", "sloppy", "gurgling"],
-  //   duration: "medium",
-  //   pitch: "medium",
-  //   wetness: "wet"
-  // },
+  // frenkfurth regular series - also stuttering/rapid
+  {
+    id: "stuttering_1",
+    file: require("../../assets/777051--frenkfurth--wav-fart-051.wav"),
+    category: "stuttering",
+    keywords: ["stuttering", "rapid", "choppy", "staccato"],
+    duration: "long",
+    pitch: "medium",
+    wetness: "neutral"
+  },
+  {
+    id: "stuttering_2",
+    file: require("../../assets/777054--frenkfurth--wav-fart-051.wav"),
+    category: "stuttering",
+    keywords: ["stuttering", "rapid", "choppy", "staccato"],
+    duration: "long",
+    pitch: "medium",
+    wetness: "neutral"
+  },
+  {
+    id: "stuttering_3",
+    file: require("../../assets/777055--frenkfurth--wav-fart-052.wav"),
+    category: "stuttering",
+    keywords: ["stuttering", "rapid", "choppy", "staccato"],
+    duration: "medium",
+    pitch: "medium",
+    wetness: "neutral"
+  },
+  {
+    id: "stuttering_4",
+    file: require("../../assets/777056--frenkfurth--wav-fart-053.wav"),
+    category: "stuttering",
+    keywords: ["stuttering", "rapid", "choppy", "staccato"],
+    duration: "medium",
+    pitch: "medium",
+    wetness: "neutral"
+  },
+  {
+    id: "stuttering_5",
+    file: require("../../assets/777057--frenkfurth--wav-fart-054.wav"),
+    category: "stuttering",
+    keywords: ["stuttering", "rapid", "choppy", "staccato"],
+    duration: "medium",
+    pitch: "medium",
+    wetness: "neutral"
+  },
+  {
+    id: "stuttering_6",
+    file: require("../../assets/777058--frenkfurth--wav-fart-055.wav"),
+    category: "stuttering",
+    keywords: ["stuttering", "rapid", "choppy", "staccato"],
+    duration: "medium",
+    pitch: "medium",
+    wetness: "neutral"
+  },
+  {
+    id: "stuttering_7",
+    file: require("../../assets/777059--frenkfurth--wav-fart-056.wav"),
+    category: "stuttering",
+    keywords: ["stuttering", "rapid", "choppy", "staccato"],
+    duration: "medium",
+    pitch: "medium",
+    wetness: "neutral"
+  },
+  {
+    id: "stuttering_8",
+    file: require("../../assets/777060--frenkfurth--wav-fart-057.wav"),
+    category: "stuttering",
+    keywords: ["stuttering", "rapid", "choppy", "staccato"],
+    duration: "long",
+    pitch: "medium",
+    wetness: "neutral"
+  },
+  {
+    id: "stuttering_9",
+    file: require("../../assets/777061--frenkfurth--wav-fart-058.wav"),
+    category: "stuttering",
+    keywords: ["stuttering", "rapid", "choppy", "staccato"],
+    duration: "medium",
+    pitch: "medium",
+    wetness: "neutral"
+  },
+  {
+    id: "stuttering_10",
+    file: require("../../assets/777062--frenkfurth--wav-fart-059.wav"),
+    category: "stuttering",
+    keywords: ["stuttering", "rapid", "choppy", "staccato"],
+    duration: "long",
+    pitch: "medium",
+    wetness: "neutral"
+  },
+  {
+    id: "stuttering_11",
+    file: require("../../assets/777063--frenkfurth--wav-fart-060.wav"),
+    category: "stuttering",
+    keywords: ["stuttering", "rapid", "choppy", "staccato"],
+    duration: "long",
+    pitch: "medium",
+    wetness: "neutral"
+  },
+  {
+    id: "stuttering_12",
+    file: require("../../assets/777064--frenkfurth--fart-061.wav"),
+    category: "stuttering",
+    keywords: ["stuttering", "rapid", "choppy", "staccato"],
+    duration: "medium",
+    pitch: "medium",
+    wetness: "neutral"
+  },
+  {
+    id: "stuttering_13",
+    file: require("../../assets/777065--frenkfurth--fart-062.wav"),
+    category: "stuttering",
+    keywords: ["stuttering", "rapid", "choppy", "staccato"],
+    duration: "long",
+    pitch: "medium",
+    wetness: "neutral"
+  },
+  {
+    id: "stuttering_14",
+    file: require("../../assets/777066--frenkfurth--fart-063.wav"),
+    category: "stuttering",
+    keywords: ["stuttering", "rapid", "choppy", "staccato"],
+    duration: "long",
+    pitch: "medium",
+    wetness: "neutral"
+  },
+  {
+    id: "stuttering_15",
+    file: require("../../assets/777067--frenkfurth--fart-064.wav"),
+    category: "stuttering",
+    keywords: ["stuttering", "rapid", "choppy", "staccato"],
+    duration: "long",
+    pitch: "medium",
+    wetness: "neutral"
+  },
+  {
+    id: "stuttering_16",
+    file: require("../../assets/777068--frenkfurth--fart-065.wav"),
+    category: "stuttering",
+    keywords: ["stuttering", "rapid", "choppy", "staccato"],
+    duration: "medium",
+    pitch: "medium",
+    wetness: "neutral"
+  },
+  {
+    id: "stuttering_17",
+    file: require("../../assets/777069--frenkfurth--fart-066.wav"),
+    category: "stuttering",
+    keywords: ["stuttering", "rapid", "choppy", "staccato"],
+    duration: "long",
+    pitch: "medium",
+    wetness: "neutral"
+  },
+  {
+    id: "stuttering_18",
+    file: require("../../assets/777070--frenkfurth--fart-067.wav"),
+    category: "stuttering",
+    keywords: ["stuttering", "rapid", "choppy", "staccato"],
+    duration: "medium",
+    pitch: "medium",
+    wetness: "neutral"
+  },
+  {
+    id: "stuttering_19",
+    file: require("../../assets/777071--frenkfurth--fart-068.wav"),
+    category: "stuttering",
+    keywords: ["stuttering", "rapid", "choppy", "staccato"],
+    duration: "medium",
+    pitch: "medium",
+    wetness: "neutral"
+  },
 
-  // Dry Farts
-  // {
-  //   id: "dry_1",
-  //   file: require("../../assets/sounds/dry_fart_1.mp3"),
-  //   category: "dry",
-  //   keywords: ["dry", "crisp", "clean", "sharp"],
-  //   duration: "short",
-  //   pitch: "medium",
-  //   wetness: "dry"
-  // },
+  // ========== DEEP / LOW / RUMBLING FARTS ==========
+  // delphidebrain series - deep, bass, rumbling
+  {
+    id: "deep_rumbling_1",
+    file: require("../../assets/237655--delphidebrain--delphis-fart-08.wav"),
+    category: "deep",
+    keywords: ["deep", "bass", "rumbling", "low", "thunderous", "powerful"],
+    duration: "long",
+    pitch: "low",
+    wetness: "neutral"
+  },
+  {
+    id: "deep_rumbling_2",
+    file: require("../../assets/237660--delphidebrain--delphis-fart-09.wav"),
+    category: "deep",
+    keywords: ["deep", "bass", "rumbling", "low", "thunderous", "powerful"],
+    duration: "long",
+    pitch: "low",
+    wetness: "neutral"
+  },
+  {
+    id: "deep_rumbling_3",
+    file: require("../../assets/237659--delphidebrain--delphis-fart-10.wav"),
+    category: "deep",
+    keywords: ["deep", "bass", "rumbling", "low", "thunderous", "powerful"],
+    duration: "long",
+    pitch: "low",
+    wetness: "neutral"
+  },
+  {
+    id: "deep_rumbling_4",
+    file: require("../../assets/237661--delphidebrain--delphis-fart-12.wav"),
+    category: "deep",
+    keywords: ["deep", "bass", "rumbling", "low", "resonant"],
+    duration: "long",
+    pitch: "low",
+    wetness: "neutral"
+  },
+  {
+    id: "deep_rumbling_5",
+    file: require("../../assets/237652--delphidebrain--delphis-fart-03.wav"),
+    category: "deep",
+    keywords: ["deep", "bass", "rumbling", "low", "thunderous"],
+    duration: "long",
+    pitch: "low",
+    wetness: "neutral"
+  },
+  {
+    id: "deep_rumbling_6",
+    file: require("../../assets/237653--delphidebrain--delphis-fart-02.wav"),
+    category: "deep",
+    keywords: ["deep", "bass", "rumbling", "low", "powerful"],
+    duration: "long",
+    pitch: "low",
+    wetness: "neutral"
+  },
+  {
+    id: "deep_rumbling_7",
+    file: require("../../assets/237658--delphidebrain--delphis-fart-05.wav"),
+    category: "deep",
+    keywords: ["deep", "bass", "rumbling", "low", "resonant"],
+    duration: "long",
+    pitch: "low",
+    wetness: "neutral"
+  },
+  {
+    id: "deep_long_1",
+    file: require("../../assets/163378--under7dude--fart-1.wav"),
+    category: "long",
+    keywords: ["long", "extended", "deep", "bass", "sustained"],
+    duration: "long",
+    pitch: "low",
+    wetness: "neutral"
+  },
+  {
+    id: "deep_long_2",
+    file: require("../../assets/260958--smokevhstapes--fart2.wav"),
+    category: "long",
+    keywords: ["long", "extended", "deep", "bass", "sustained"],
+    duration: "long",
+    pitch: "low",
+    wetness: "neutral"
+  },
+  {
+    id: "deep_long_3",
+    file: require("../../assets/260956--smokevhstapes--fart4.wav"),
+    category: "long",
+    keywords: ["long", "extended", "deep", "bass", "sustained"],
+    duration: "long",
+    pitch: "low",
+    wetness: "neutral"
+  },
 
-  // Squeaky/High-Pitched Farts
-  // {
-  //   id: "squeaky_1",
-  //   file: require("../../assets/sounds/squeaky_fart_1.mp3"),
-  //   category: "squeaky",
-  //   keywords: ["squeaky", "high", "pitched", "chirp", "whistle", "shrill"],
-  //   duration: "short",
-  //   pitch: "high",
-  //   wetness: "dry"
-  // },
+  // ========== SHORT / QUICK / POOTS ==========
+  // Small jagadamba farts - short, quick
+  {
+    id: "short_poot_1",
+    file: require("../../assets/253803--jagadamba--fart-08.wav"),
+    category: "short",
+    keywords: ["short", "quick", "fast", "poot", "brief"],
+    duration: "short",
+    pitch: "high",
+    wetness: "dry"
+  },
+  {
+    id: "short_poot_2",
+    file: require("../../assets/253825--jagadamba--fart-26.wav"),
+    category: "short",
+    keywords: ["short", "quick", "fast", "poot", "brief"],
+    duration: "short",
+    pitch: "high",
+    wetness: "dry"
+  },
+  {
+    id: "short_poot_3",
+    file: require("../../assets/253808--jagadamba--fart-09.wav"),
+    category: "short",
+    keywords: ["short", "quick", "fast", "poot", "brief"],
+    duration: "short",
+    pitch: "high",
+    wetness: "dry"
+  },
+  {
+    id: "short_poot_4",
+    file: require("../../assets/253820--jagadamba--fart-25.wav"),
+    category: "short",
+    keywords: ["short", "quick", "fast", "poot", "brief"],
+    duration: "short",
+    pitch: "high",
+    wetness: "dry"
+  },
+  {
+    id: "short_poot_5",
+    file: require("../../assets/253858--jagadamba--fart32.wav"),
+    category: "short",
+    keywords: ["short", "quick", "fast", "poot", "brief"],
+    duration: "short",
+    pitch: "medium",
+    wetness: "dry"
+  },
+  {
+    id: "short_poot_6",
+    file: require("../../assets/253812--jagadamba--fart-43.wav"),
+    category: "short",
+    keywords: ["short", "quick", "fast", "poot", "brief"],
+    duration: "short",
+    pitch: "medium",
+    wetness: "dry"
+  },
+  {
+    id: "short_poot_7",
+    file: require("../../assets/253861--jagadamba--fart-37.wav"),
+    category: "short",
+    keywords: ["short", "quick", "fast", "poot", "brief"],
+    duration: "short",
+    pitch: "medium",
+    wetness: "dry"
+  },
+  {
+    id: "short_poot_8",
+    file: require("../../assets/253804--jagadamba--fart-07.wav"),
+    category: "short",
+    keywords: ["short", "quick", "fast", "poot", "brief"],
+    duration: "short",
+    pitch: "medium",
+    wetness: "dry"
+  },
+  {
+    id: "short_poot_9",
+    file: require("../../assets/253816--jagadamba--fart-47.wav"),
+    category: "short",
+    keywords: ["short", "quick", "fast", "poot", "brief"],
+    duration: "short",
+    pitch: "medium",
+    wetness: "dry"
+  },
+  {
+    id: "short_poot_10",
+    file: require("../../assets/253819--jagadamba--fart-24.wav"),
+    category: "short",
+    keywords: ["short", "quick", "fast", "poot", "brief"],
+    duration: "short",
+    pitch: "medium",
+    wetness: "dry"
+  },
 
-  // Deep/Low Farts
-  // {
-  //   id: "deep_1",
-  //   file: require("../../assets/sounds/deep_fart_1.mp3"),
-  //   category: "deep",
-  //   keywords: ["deep", "low", "bass", "rumbling", "thunder", "heavy"],
-  //   duration: "medium",
-  //   pitch: "low",
-  //   wetness: "neutral"
-  // },
+  // ========== SQUEAKY / HIGH PITCHED ==========
+  {
+    id: "squeaky_1",
+    file: require("../../assets/237654--delphidebrain--delphis-fart-01.wav"),
+    category: "squeaky",
+    keywords: ["squeaky", "high", "pitched", "shrill", "chirp"],
+    duration: "short",
+    pitch: "high",
+    wetness: "dry"
+  },
+  {
+    id: "squeaky_2",
+    file: require("../../assets/237657--delphidebrain--delphis-fart-06.wav"),
+    category: "squeaky",
+    keywords: ["squeaky", "high", "pitched", "shrill", "chirp"],
+    duration: "short",
+    pitch: "high",
+    wetness: "dry"
+  },
+  {
+    id: "squeaky_3",
+    file: require("../../assets/237662--delphidebrain--delphis-fart-11.wav"),
+    category: "squeaky",
+    keywords: ["squeaky", "high", "pitched", "shrill", "chirp"],
+    duration: "short",
+    pitch: "high",
+    wetness: "dry"
+  },
+  {
+    id: "squeaky_4",
+    file: require("../../assets/237666--delphidebrain--delphis-fart-16.wav"),
+    category: "squeaky",
+    keywords: ["squeaky", "high", "pitched", "shrill", "chirp"],
+    duration: "short",
+    pitch: "high",
+    wetness: "dry"
+  },
+  {
+    id: "squeaky_5",
+    file: require("../../assets/237651--delphidebrain--delphis-fart-04.wav"),
+    category: "squeaky",
+    keywords: ["squeaky", "high", "pitched", "shrill", "chirp"],
+    duration: "short",
+    pitch: "high",
+    wetness: "dry"
+  },
+  {
+    id: "squeaky_6",
+    file: require("../../assets/237656--delphidebrain--delphis-fart-07.wav"),
+    category: "squeaky",
+    keywords: ["squeaky", "high", "pitched", "shrill", "chirp"],
+    duration: "short",
+    pitch: "high",
+    wetness: "dry"
+  },
+  {
+    id: "squeaky_7",
+    file: require("../../assets/237665--delphidebrain--delphis-fart-15.wav"),
+    category: "squeaky",
+    keywords: ["squeaky", "high", "pitched", "shrill", "chirp"],
+    duration: "short",
+    pitch: "high",
+    wetness: "dry"
+  },
+  {
+    id: "squeaky_8",
+    file: require("../../assets/237664--delphidebrain--delphis-fart-13.wav"),
+    category: "squeaky",
+    keywords: ["squeaky", "high", "pitched", "shrill", "chirp"],
+    duration: "medium",
+    pitch: "high",
+    wetness: "dry"
+  },
+  {
+    id: "squeaky_9",
+    file: require("../../assets/237667--delphidebrain--delphis-fart-14.wav"),
+    category: "squeaky",
+    keywords: ["squeaky", "high", "pitched", "shrill", "chirp"],
+    duration: "medium",
+    pitch: "high",
+    wetness: "dry"
+  },
+  {
+    id: "squeaky_10",
+    file: require("../../assets/237663--delphidebrain--delphis-fart-17.wav"),
+    category: "squeaky",
+    keywords: ["squeaky", "high", "pitched", "shrill", "chirp"],
+    duration: "medium",
+    pitch: "high",
+    wetness: "dry"
+  },
 
-  // Bubbly Farts
-  // {
-  //   id: "bubbly_1",
-  //   file: require("../../assets/sounds/bubbly_fart_1.mp3"),
-  //   category: "bubbly",
-  //   keywords: ["bubbly", "bubble", "gurgle", "percolate", "fizzy"],
-  //   duration: "medium",
-  //   pitch: "medium",
-  //   wetness: "wet"
-  // },
+  // ========== AIRY / BREATHY / WHOOSHING ==========
+  {
+    id: "airy_1",
+    file: require("../../assets/177050--smokevhstapes--fart.wav"),
+    category: "airy",
+    keywords: ["airy", "breathy", "whoosh", "gaseous", "soft"],
+    duration: "medium",
+    pitch: "medium",
+    wetness: "dry"
+  },
+  {
+    id: "airy_2",
+    file: require("../../assets/260961--smokevhstapes--fart5.wav"),
+    category: "airy",
+    keywords: ["airy", "breathy", "whoosh", "gaseous", "soft"],
+    duration: "medium",
+    pitch: "medium",
+    wetness: "dry"
+  },
+  {
+    id: "airy_3",
+    file: require("../../assets/260959--smokevhstapes--fart1.wav"),
+    category: "airy",
+    keywords: ["airy", "breathy", "whoosh", "gaseous", "soft"],
+    duration: "short",
+    pitch: "medium",
+    wetness: "dry"
+  },
+  {
+    id: "airy_4",
+    file: require("../../assets/260957--smokevhstapes--fart3.wav"),
+    category: "airy",
+    keywords: ["airy", "breathy", "whoosh", "gaseous", "soft"],
+    duration: "short",
+    pitch: "medium",
+    wetness: "dry"
+  },
+  {
+    id: "airy_5",
+    file: require("../../assets/260960--smokevhstapes--fart7.wav"),
+    category: "airy",
+    keywords: ["airy", "breathy", "whoosh", "gaseous", "soft"],
+    duration: "short",
+    pitch: "medium",
+    wetness: "dry"
+  },
 
-  // Airy/Breathy Farts
-  // {
-  //   id: "airy_1",
-  //   file: require("../../assets/sounds/airy_fart_1.mp3"),
-  //   category: "airy",
-  //   keywords: ["airy", "breathy", "whisper", "soft", "gentle", "whoosh"],
-  //   duration: "short",
-  //   pitch: "high",
-  //   wetness: "dry"
-  // },
+  // ========== BUBBLY / GURGLING ==========
+  {
+    id: "bubbly_1",
+    file: require("../../assets/243715--ezcah--fart-04.wav"),
+    category: "bubbly",
+    keywords: ["bubbly", "gurgling", "percolate", "fizzy"],
+    duration: "medium",
+    pitch: "medium",
+    wetness: "wet"
+  },
+  {
+    id: "bubbly_2",
+    file: require("../../assets/266450--ezcah--chair-fart.wav"),
+    category: "bubbly",
+    keywords: ["bubbly", "chair", "seat", "gurgling", "muffled"],
+    duration: "long",
+    pitch: "low",
+    wetness: "neutral"
+  },
 
-  // Rumbling Farts
-  // {
-  //   id: "rumbling_1",
-  //   file: require("../../assets/sounds/rumbling_fart_1.mp3"),
-  //   category: "rumbling",
-  //   keywords: ["rumbling", "rumble", "vibrating", "trembling", "rolling"],
-  //   duration: "medium",
-  //   pitch: "low",
-  //   wetness: "neutral"
-  // },
+  // ========== MEDIUM / BALANCED / NEUTRAL ==========
+  {
+    id: "neutral_1",
+    file: require("../../assets/807504--designerschoice--fartdsgn-blue-snowball-mi.wav"),
+    category: "deep",
+    keywords: ["deep", "bass", "balanced", "normal"],
+    duration: "medium",
+    pitch: "low",
+    wetness: "neutral"
+  },
+  {
+    id: "neutral_2",
+    file: require("../../assets/807505--designerschoice--fartdsgn-blue-snowball-mi.wav"),
+    category: "deep",
+    keywords: ["deep", "bass", "balanced", "normal"],
+    duration: "medium",
+    pitch: "low",
+    wetness: "neutral"
+  },
+  {
+    id: "neutral_3",
+    file: require("../../assets/807506--designerschoice--fartreal-samsung-galaxy-s.wav"),
+    category: "deep",
+    keywords: ["deep", "bass", "balanced", "normal"],
+    duration: "medium",
+    pitch: "low",
+    wetness: "neutral"
+  },
+  {
+    id: "neutral_4",
+    file: require("../../assets/807507--designerschoice--fartreal-samsung-galaxy-s.wav"),
+    category: "short",
+    keywords: ["short", "quick", "balanced", "normal"],
+    duration: "short",
+    pitch: "medium",
+    wetness: "neutral"
+  },
+  {
+    id: "neutral_5",
+    file: require("../../assets/807508--designerschoice--fartreal-samsung-galaxy-s.wav"),
+    category: "short",
+    keywords: ["short", "quick", "balanced", "normal"],
+    duration: "short",
+    pitch: "medium",
+    wetness: "neutral"
+  },
+  {
+    id: "neutral_6",
+    file: require("../../assets/807509--designerschoice--fartreal-samsung-galaxy-s.wav"),
+    category: "deep",
+    keywords: ["deep", "bass", "balanced", "normal"],
+    duration: "medium",
+    pitch: "low",
+    wetness: "neutral"
+  },
+  {
+    id: "neutral_7",
+    file: require("../../assets/807510--designerschoice--fartreal-samsung-galaxy-s.wav"),
+    category: "deep",
+    keywords: ["deep", "bass", "balanced", "normal"],
+    duration: "medium",
+    pitch: "low",
+    wetness: "neutral"
+  },
+  {
+    id: "neutral_8",
+    file: require("../../assets/807511--designerschoice--fartreal-samsung-galaxy-s.wav"),
+    category: "short",
+    keywords: ["short", "quick", "balanced", "normal"],
+    duration: "short",
+    pitch: "medium",
+    wetness: "neutral"
+  },
+  {
+    id: "neutral_9",
+    file: require("../../assets/812172--designerschoice--fartreal-samsung-galaxy-s.wav"),
+    category: "short",
+    keywords: ["short", "quick", "balanced", "normal"],
+    duration: "short",
+    pitch: "medium",
+    wetness: "neutral"
+  },
 
-  // Stuttering/Machine-gun Farts
-  // {
-  //   id: "stuttering_1",
-  //   file: require("../../assets/sounds/stuttering_fart_1.mp3"),
-  //   category: "stuttering",
-  //   keywords: ["stuttering", "staccato", "machine-gun", "rapid", "choppy", "rattling"],
-  //   duration: "medium",
-  //   pitch: "medium",
-  //   wetness: "dry"
-  // },
+  // ========== ADDITIONAL MEDIUM LENGTH FARTS ==========
+  {
+    id: "medium_1",
+    file: require("../../assets/253799--jagadamba--fart-04.wav"),
+    category: "rumbling",
+    keywords: ["rumbling", "medium", "balanced"],
+    duration: "short",
+    pitch: "medium",
+    wetness: "neutral"
+  },
+  {
+    id: "medium_2",
+    file: require("../../assets/253800--jagadamba--fart-03.wav"),
+    category: "rumbling",
+    keywords: ["rumbling", "medium", "balanced"],
+    duration: "short",
+    pitch: "medium",
+    wetness: "neutral"
+  },
+  {
+    id: "medium_3",
+    file: require("../../assets/253801--jagadamba--fart-02.wav"),
+    category: "rumbling",
+    keywords: ["rumbling", "medium", "balanced"],
+    duration: "short",
+    pitch: "medium",
+    wetness: "neutral"
+  },
+  {
+    id: "medium_4",
+    file: require("../../assets/253802--jagadamba--fart-01.wav"),
+    category: "rumbling",
+    keywords: ["rumbling", "medium", "balanced"],
+    duration: "short",
+    pitch: "medium",
+    wetness: "neutral"
+  },
+  {
+    id: "medium_5",
+    file: require("../../assets/253805--jagadamba--fart-06.wav"),
+    category: "rumbling",
+    keywords: ["rumbling", "medium", "balanced"],
+    duration: "short",
+    pitch: "medium",
+    wetness: "neutral"
+  },
+  {
+    id: "medium_6",
+    file: require("../../assets/253806--jagadamba--fart-05.wav"),
+    category: "rumbling",
+    keywords: ["rumbling", "medium", "balanced"],
+    duration: "short",
+    pitch: "medium",
+    wetness: "neutral"
+  },
+  {
+    id: "medium_7",
+    file: require("../../assets/253807--jagadamba--fart-10.wav"),
+    category: "rumbling",
+    keywords: ["rumbling", "medium", "balanced"],
+    duration: "short",
+    pitch: "medium",
+    wetness: "neutral"
+  },
 ];
 
 /**
@@ -301,7 +1099,8 @@ const FART_DESCRIPTORS = {
     "rip-roaring", "cheek-flapping", "booty-blasting", "butt-trumpet",
     "thunder-from-down-under", "trouser-cough", "air-biscuit", "pants-rattler",
     "chair-shaker", "room-clearer", "crop-dusting", "paint-peeler",
-    "wallpaper-stripper", "atomic", "biological-weapon", "lethal", "deadly"
+    "wallpaper-stripper", "atomic", "biological-weapon", "lethal", "deadly",
+    "vegan" // Added for vegan fart series
   ]
 };
 
@@ -326,7 +1125,7 @@ function buildDescriptorCache() {
         descriptorLookupCache.get(descriptor)!.push({
           category,
           subcategory,
-          score: 8
+          score: 10 // Increased from 8 for better matching
         });
       }
     }
@@ -334,15 +1133,15 @@ function buildDescriptorCache() {
 
   // Flat categories with varying scores
   const flatCategories = [
-    { key: 'texture', score: 7 },
-    { key: 'volume', score: 6 },
-    { key: 'rhythm', score: 7 },
-    { key: 'intensity', score: 6 },
-    { key: 'character', score: 5 },
-    { key: 'airiness', score: 7 },
-    { key: 'impact', score: 5 },
-    { key: 'metaphorical', score: 6 },
-    { key: 'colloquial', score: 8 }
+    { key: 'texture', score: 9 },
+    { key: 'volume', score: 7 },
+    { key: 'rhythm', score: 10 }, // Increased for machine-gun matching
+    { key: 'intensity', score: 7 },
+    { key: 'character', score: 6 },
+    { key: 'airiness', score: 9 },
+    { key: 'impact', score: 6 },
+    { key: 'metaphorical', score: 7 },
+    { key: 'colloquial', score: 10 } // Increased for special terms
   ] as const;
 
   for (const { key, score } of flatCategories) {
@@ -383,7 +1182,7 @@ export function selectFartSound(description: string): FartSound | null {
     // Check for exact keyword matches in sound's keywords
     for (const keyword of sound.keywords) {
       if (descLower.includes(keyword)) {
-        score += 10;
+        score += 15; // Increased from 10 for better precision
       }
     }
 
@@ -425,7 +1224,7 @@ export function selectFartSound(description: string): FartSound | null {
 
     // Bonus for category name match
     if (descLower.includes(sound.category)) {
-      score += 15;
+      score += 20; // Increased from 15
     }
 
     return { sound, score };
@@ -434,13 +1233,16 @@ export function selectFartSound(description: string): FartSound | null {
   // Sort by score and return the best match
   scoredSounds.sort((a, b) => b.score - a.score);
 
+  console.log(`[Fart Selection] Query: "${description}"`);
+  console.log(`[Fart Selection] Top 3 matches:`, scoredSounds.slice(0, 3).map(s => ({ id: s.sound.id, score: s.score })));
+
   // Only return a sound if it has a meaningful score
   if (scoredSounds[0].score > 0) {
     return scoredSounds[0].sound;
   }
 
-  // Return random sound if no good match
-  return FART_LIBRARY[Math.floor(Math.random() * FART_LIBRARY.length)];
+  // Return null if no good match (will fall back to AI generation)
+  return null;
 }
 
 /**

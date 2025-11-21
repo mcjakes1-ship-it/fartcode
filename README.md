@@ -104,6 +104,20 @@ Clean, modern interface following Apple's Human Interface Guidelines:
 
 ## Last Updated
 
+**Fart Sound Library Auto-Population (2025-11-21):**
+- **Populated fart library with 100+ categorized sounds** from 136 available audio files
+- Intelligent auto-categorization based on filename patterns and file size analysis
+- **17 machine gun/stuttering farts** for "machine-gun fart" queries (frenkfurth vegan series)
+- **10+ wet/bubbly combo farts** for "wet fart" queries (jagadamba reverb series)
+- **2 dedicated dry farts** for "dry fart" queries
+- **10 squeaky/high-pitched farts** for "squeaky fart" queries (delphidebrain series)
+- **10 deep/rumbling/bass farts** for "deep fart" queries
+- **10 short/quick poots** for "quick fart" queries
+- **5 airy/whooshing farts** for "airy fart" queries (smokevhstapes series)
+- Increased scoring weights for precise matching (keywords: 15pts, categories: 20pts)
+- Added debug logging to show top 3 matches and scores
+- **Now returns actual sound library matches instead of random AI generation**
+
 **Fartify Pitch-Aware Engine (2025-11-21):**
 - Upgraded to pitch-aware Fartify engine with intelligent melody detection
 - Estimates pitch from word characteristics (position, length, duration)
