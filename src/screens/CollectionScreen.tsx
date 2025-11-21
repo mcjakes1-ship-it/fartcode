@@ -56,8 +56,9 @@ export default function CollectionScreen() {
       const isAvailable = await Sharing.isAvailableAsync();
       if (isAvailable) {
         await Sharing.shareAsync(fart.audioUri, {
-          dialogTitle: `Share ${fart.name}`,
+          dialogTitle: `${fart.name} - made with fart ai`,
           mimeType: "audio/mpeg",
+          UTI: "public.audio",
         });
       }
     } catch (error) {
