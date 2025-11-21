@@ -230,7 +230,7 @@ export default function FartifyScreen() {
               <Text
                 style={{
                   fontSize: 32,
-                  fontWeight: "700",
+                  fontWeight: "800",
                   color: "#6B8E4E",
                   letterSpacing: 0.5,
                   textAlign: "center",
@@ -248,6 +248,7 @@ export default function FartifyScreen() {
                 lineHeight: 22,
                 opacity: 0.9,
                 paddingHorizontal: 20,
+                fontWeight: "700",
               }}
             >
               Record your voice and transform it into{"\n"}fart sounds with matching rhythm!
@@ -413,7 +414,7 @@ export default function FartifyScreen() {
                     fontSize: 14,
                     color: "#6B8E4E",
                     lineHeight: 20,
-                    fontWeight: "500",
+                    fontWeight: "700",
                   }}
                 >
                   Tap the microphone to start recording
@@ -428,7 +429,7 @@ export default function FartifyScreen() {
                     fontSize: 14,
                     color: "#6B8E4E",
                     lineHeight: 20,
-                    fontWeight: "500",
+                    fontWeight: "700",
                   }}
                 >
                   Speak, sing, or make sounds
@@ -443,7 +444,7 @@ export default function FartifyScreen() {
                     fontSize: 14,
                     color: "#6B8E4E",
                     lineHeight: 20,
-                    fontWeight: "500",
+                    fontWeight: "700",
                   }}
                 >
                   Tap stop when finished
@@ -458,7 +459,7 @@ export default function FartifyScreen() {
                     fontSize: 14,
                     color: "#6B8E4E",
                     lineHeight: 20,
-                    fontWeight: "500",
+                    fontWeight: "700",
                   }}
                 >
                   Hit Fartify to transform your audio
@@ -569,7 +570,7 @@ export default function FartifyScreen() {
               style={{
                 fontSize: 14,
                 textAlign: "center",
-                fontWeight: "600",
+                fontWeight: "700",
                 color: "#6B8E4E",
                 lineHeight: 21,
                 letterSpacing: 0.2,

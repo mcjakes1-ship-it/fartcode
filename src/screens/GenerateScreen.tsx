@@ -251,7 +251,7 @@ export default function GenerateScreen() {
                   style={{
                     fontSize: 15,
                     textAlign: "center",
-                    fontWeight: "700",
+                    fontWeight: "800",
                     color: "#6B8E4E",
                     letterSpacing: 0.3,
                     lineHeight: 22,
@@ -285,7 +285,7 @@ export default function GenerateScreen() {
                     <Text
                       style={{
                         fontSize: 15,
-                        fontWeight: "700",
+                        fontWeight: "800",
                         color: "#6B8E4E",
                         letterSpacing: 0.2,
                       }}
@@ -297,7 +297,7 @@ export default function GenerateScreen() {
                 <Text
                   style={{
                     fontSize: 13,
-                    fontWeight: "600",
+                    fontWeight: "700",
                     color: isOverLimit
                       ? "#DC2626"
                       : isNearLimit
@@ -347,7 +347,7 @@ export default function GenerateScreen() {
                   style={{
                     fontSize: 16,
                     color: "#6B8E4E",
-                    fontWeight: "500",
+                    fontWeight: "600",
                     lineHeight: 24,
                     textAlignVertical: "top",
                   }}
@@ -378,11 +378,11 @@ export default function GenerateScreen() {
               >
                 <Ionicons name="warning" size={22} color="#F59E0B" />
                 <View style={{ flex: 1, marginLeft: 12 }}>
-                  <Text style={{ fontSize: 14, color: "#6B8E4E", fontWeight: "500" }}>
+                  <Text style={{ fontSize: 14, color: "#6B8E4E", fontWeight: "700" }}>
                     {storageWarning}
                   </Text>
                   <Pressable onPress={clearStorageWarning} style={{ marginTop: 8 }}>
-                    <Text style={{ fontSize: 13, color: "#6B8E4E", fontWeight: "600" }}>
+                    <Text style={{ fontSize: 13, color: "#6B8E4E", fontWeight: "700" }}>
                       Dismiss
                     </Text>
                   </Pressable>
@@ -508,7 +508,7 @@ export default function GenerateScreen() {
                 style={{
                   fontSize: 14,
                   textAlign: "center",
-                  fontWeight: "600",
+                  fontWeight: "700",
                   color: "#6B8E4E",
                   lineHeight: 21,
                   letterSpacing: 0.2,
