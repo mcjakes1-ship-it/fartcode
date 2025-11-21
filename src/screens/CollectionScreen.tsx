@@ -90,24 +90,10 @@ export default function CollectionScreen() {
 
         {/* Header with Logo */}
         <View style={{ paddingHorizontal: 0, paddingVertical: 12, alignItems: "center" }}>
-          <View style={{ width: "100%", paddingHorizontal: 8, alignItems: "center", marginBottom: 10 }}>
+          <View style={{ width: "100%", paddingHorizontal: 8, alignItems: "center", marginBottom: 12 }}>
             <Image
               source={require("../../assets/image-1763688097.png")}
               style={{ width: "100%", height: 240 }}
-              resizeMode="contain"
-            />
-          </View>
-
-          {/* Mascot Watermark - positioned below banner */}
-          <View
-            style={{
-              alignItems: "center",
-              marginBottom: 12,
-            }}
-          >
-            <Image
-              source={require("../../assets/image-1763692052.png")}
-              style={{ width: 60, height: 60, opacity: 0.2 }}
               resizeMode="contain"
             />
           </View>
