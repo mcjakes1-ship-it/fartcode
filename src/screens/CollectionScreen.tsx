@@ -20,15 +20,31 @@ import * as Sharing from "expo-sharing";
 export default function CollectionScreen() {
   const insets = useSafeAreaInsets();
   const [editingFart, setEditingFart] = useState<FartSound | null>(null);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const farts = useFartStore((s) => s.farts);
+  const removeFart = useFartStore((s) => s.removeFart);
 
   const handlePlayFart = async (fart: FartSound) => {
     try {
+      setErrorMessage(null);
       await playSound(fart.audioUri, fart.effects);
-    } catch (error) {
+    } catch (error: any) {
       console.error("Error playing fart:", error);
+      const message = error?.message || "Failed to play sound";
+
+      // Show error message with option to delete corrupted fart
+      if (message.includes("corrupted") || message.includes("not found")) {
+        setErrorMessage(`${fart.name}: ${message}`);
+      } else {
+        setErrorMessage(`Failed to play ${fart.name}`);
+      }
     }
+  };
+
+  const handleDeleteCorrupted = async (fartId: string) => {
+    await removeFart(fartId);
+    setErrorMessage(null);
   };
 
   const handleEditFart = (fart: FartSound) => {
@@ -63,6 +79,19 @@ export default function CollectionScreen() {
             {farts.length} fart{farts.length !== 1 ? "s" : ""} saved
           </Text>
         </View>
+
+        {/* Error Message */}
+        {errorMessage ? (
+          <View className="mx-6 mt-4 bg-red-50 border border-red-200 rounded-xl p-4 flex-row items-start">
+            <Ionicons name="alert-circle" size={20} color="#EF4444" />
+            <View className="flex-1 ml-2">
+              <Text className="text-sm text-red-600">{errorMessage}</Text>
+              <Pressable onPress={() => setErrorMessage(null)} className="mt-2">
+                <Text className="text-xs text-red-700 font-semibold">Dismiss</Text>
+              </Pressable>
+            </View>
+          </View>
+        ) : null}
 
         {/* Collection Grid */}
         {farts.length === 0 ? (

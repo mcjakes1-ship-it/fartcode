@@ -1,4 +1,5 @@
 import { Audio } from "expo-av";
+import * as FileSystem from "expo-file-system";
 import type { AudioEffects } from "../state/fartStore";
 
 let currentSound: Audio.Sound | null = null;
@@ -17,6 +18,14 @@ export async function playSound(uri: string, effects?: AudioEffects) {
       return;
     }
     lastPlayTime = now;
+
+    // Validate that the audio file exists before trying to play it
+    if (uri.startsWith("file://")) {
+      const fileInfo = await FileSystem.getInfoAsync(uri);
+      if (!fileInfo.exists) {
+        throw new Error("Audio file not found. It may have been deleted.");
+      }
+    }
 
     // Stop any currently playing sounds to prevent memory buildup
     await stopSound();
@@ -47,9 +56,19 @@ export async function playSound(uri: string, effects?: AudioEffects) {
         }
       });
     }
-  } catch (error) {
-    console.error("Error playing sound:", error);
-    throw error;
+  } catch (error: any) {
+    // More user-friendly error messages
+    const errorMessage = error?.message || String(error);
+    if (errorMessage.includes("11800") || errorMessage.includes("17913")) {
+      console.error("Audio file is corrupted or invalid");
+      throw new Error("This audio file cannot be played. It may be corrupted.");
+    } else if (errorMessage.includes("not found")) {
+      console.error("Audio file not found");
+      throw new Error("Audio file not found. It may have been deleted.");
+    } else {
+      console.error("Error playing sound:", error);
+      throw error;
+    }
   }
 }
 
