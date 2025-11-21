@@ -9,6 +9,13 @@
 
 import * as FileSystem from "expo-file-system";
 import { Audio } from "expo-av";
+import { createClient } from "@supabase/supabase-js";
+
+// Initialize Supabase client
+const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL!;
+const supabaseAnonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY!;
+
+export const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
 // ===== TYPE DEFINITIONS =====
 
@@ -69,57 +76,44 @@ export interface FartifyOptions {
  * @returns Storage path (e.g., "user_inputs/recording-123456.wav")
  */
 export async function uploadRecordingToSupabase(fileUri: string): Promise<string> {
-  const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL;
-  const supabaseAnonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY;
-
-  if (!supabaseUrl || !supabaseAnonKey) {
-    throw new Error(
-      "Missing Supabase credentials. Please add EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_ANON_KEY to your .env file."
-    );
-  }
-
   const fileName = `recording-${Date.now()}.wav`;
-  const storagePath = `user_inputs/${fileName}`;
 
   try {
-    // Read file as base64 for upload
+    // Read file as base64 from local URI
     const fileBase64 = await FileSystem.readAsStringAsync(fileUri, {
       encoding: FileSystem.EncodingType.Base64,
     });
 
-    // Convert base64 to blob for upload
+    // Convert base64 to Uint8Array for upload
     const byteCharacters = atob(fileBase64);
     const byteNumbers = new Array(byteCharacters.length);
     for (let i = 0; i < byteCharacters.length; i++) {
       byteNumbers[i] = byteCharacters.charCodeAt(i);
     }
     const byteArray = new Uint8Array(byteNumbers);
+
+    // Create a Blob from the byte array
     const blob = new Blob([byteArray], { type: "audio/wav" });
 
-    const uploadUrl = `${supabaseUrl}/storage/v1/object/user_inputs/${fileName}`;
+    // Upload using Supabase SDK
+    const { data, error } = await supabase.storage
+      .from("user_inputs")
+      .upload(fileName, blob, {
+        contentType: "audio/wav",
+        upsert: false,
+      });
 
-    const response = await fetch(uploadUrl, {
-      method: "POST",
-      headers: {
-        "Authorization": `Bearer ${supabaseAnonKey}`,
-        "Content-Type": "audio/wav",
-      },
-      body: blob,
-    });
-
-    if (!response.ok) {
-      const errorText = await response.text();
-      throw new Error(`Upload failed (${response.status}): ${errorText}`);
+    if (error) {
+      console.error("Upload error:", error);
+      throw error;
     }
 
-    console.log(`Uploaded recording to: ${storagePath}`);
+    // data.path is the object key inside the bucket
+    const path = data?.path ?? fileName;
+    const fullPath = `user_inputs/${path}`;
 
-    // Return the full public URL instead of just the path
-    // This ensures the edge function can access it
-    const publicUrl = `${supabaseUrl}/storage/v1/object/public/${storagePath}`;
-    console.log(`Public URL: ${publicUrl}`);
-
-    return storagePath;
+    console.log(`Uploaded recording to: ${fullPath}`);
+    return fullPath;
   } catch (error) {
     console.error("Error uploading recording to Supabase:", error);
     throw error;
