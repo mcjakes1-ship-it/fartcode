@@ -79,7 +79,7 @@ export default function CollectionScreen() {
           <FlashList
             data={farts}
             renderItem={({ item: fart }) => (
-              <View style={{ width: '33.33%', paddingVertical: 12, alignItems: 'center', justifyContent: 'center' }}>
+              <View style={{ flex: 1, paddingVertical: 12, paddingHorizontal: 8, alignItems: 'center', justifyContent: 'center' }}>
                 {/* Main Fart Button */}
                 <Pressable
                   onPress={() => handlePlayFart(fart)}
@@ -134,6 +134,7 @@ export default function CollectionScreen() {
             numColumns={3}
             estimatedItemSize={160}
             contentContainerStyle={{
+              paddingHorizontal: 12,
               paddingTop: 16,
               paddingBottom: insets.bottom + 16,
             }}
