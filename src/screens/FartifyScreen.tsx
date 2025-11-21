@@ -214,8 +214,8 @@ export default function FartifyScreen() {
             <View
               style={{
                 backgroundColor: "rgba(255, 255, 255, 0.75)",
-                paddingVertical: 20,
-                paddingHorizontal: 32,
+                paddingVertical: 24,
+                paddingHorizontal: 20,
                 borderRadius: 24,
                 borderWidth: 1,
                 borderColor: "rgba(255, 255, 255, 0.9)",
@@ -225,13 +225,18 @@ export default function FartifyScreen() {
                 shadowRadius: 12,
                 elevation: 4,
                 marginBottom: 16,
+                width: "95%",
               }}
             >
-              <Image
-                source={require("../../assets/image-1763692642.png")}
-                style={{ width: 280, height: 100 }}
-                resizeMode="contain"
-              />
+              <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 12 }}>
+                <Text style={{ fontSize: 32 }}>🎤</Text>
+                <Image
+                  source={require("../../assets/image-1763692642.png")}
+                  style={{ width: 240, height: 80 }}
+                  resizeMode="contain"
+                />
+                <Text style={{ fontSize: 32 }}>💨</Text>
+              </View>
             </View>
 
             <Text
