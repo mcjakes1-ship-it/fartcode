@@ -317,7 +317,7 @@ export const playFartifiedSequence = async (
     console.log(`Playing ${result.sequence.length} farts over ${result.totalDuration}ms`);
 
     const startTime = Date.now();
-    const activeSounds: Audio.Sound[] = [];
+    const soundCleanupTasks: Promise<void>[] = [];
 
     // Play each fart at its precise time with exact duration
     for (let i = 0; i < result.sequence.length; i++) {
@@ -335,43 +335,34 @@ export const playFartifiedSequence = async (
         shouldPlay: true,
       });
 
-      activeSounds.push(sound);
+      // Create a cleanup task for this sound
+      const cleanupTask = new Promise<void>((resolve) => {
+        setTimeout(async () => {
+          try {
+            const status = await sound.getStatusAsync();
 
-      // Schedule this fart to stop at the exact duration
-      setTimeout(async () => {
-        try {
-          await sound.stopAsync();
-          await sound.unloadAsync();
+            // Only try to stop if the sound is still loaded and playing
+            if (status.isLoaded && status.isPlaying) {
+              await sound.stopAsync();
+            }
 
-          // Remove from active sounds
-          const index = activeSounds.indexOf(sound);
-          if (index > -1) {
-            activeSounds.splice(index, 1);
+            // Unload the sound
+            if (status.isLoaded) {
+              await sound.unloadAsync();
+            }
+          } catch (error) {
+            // Silently handle errors - sound might already be unloaded
+            console.log("Sound cleanup completed");
           }
-        } catch (error) {
-          console.error("Error stopping sound:", error);
-        }
-      }, item.duration);
+          resolve();
+        }, item.duration);
+      });
 
-      // Small gap between farts for clearer separation (10ms)
-      await new Promise((resolve) => setTimeout(resolve, 10));
+      soundCleanupTasks.push(cleanupTask);
     }
 
-    // Wait for all sounds to finish
-    const maxDuration = Math.max(...result.sequence.map(s => s.startTime + s.duration));
-    const remainingTime = maxDuration - (Date.now() - startTime);
-    if (remainingTime > 0) {
-      await new Promise((resolve) => setTimeout(resolve, remainingTime));
-    }
-
-    // Clean up any remaining sounds
-    for (const sound of activeSounds) {
-      try {
-        await sound.unloadAsync();
-      } catch (error) {
-        console.error("Error cleaning up sound:", error);
-      }
-    }
+    // Wait for all sounds to finish playing and cleanup
+    await Promise.all(soundCleanupTasks);
 
     console.log("Playback complete");
   } catch (error) {
