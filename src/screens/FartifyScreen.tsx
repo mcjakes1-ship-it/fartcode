@@ -7,6 +7,7 @@ import {
   Animated,
   Alert,
   Image,
+  ActivityIndicator,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
@@ -619,61 +620,32 @@ export default function FartifyScreen() {
             </Animated.View>
           )}
 
-          {/* Supabase Response Message */}
-          {supabaseMessage && (
+          {/* Processing Status */}
+          {isProcessing && (
             <View
               style={{
-                backgroundColor: "rgba(196, 165, 116, 0.2)",
+                backgroundColor: "rgba(196, 165, 116, 0.15)",
                 borderRadius: 16,
-                padding: 16,
+                padding: 20,
                 marginTop: 12,
                 marginBottom: 12,
                 borderWidth: 1,
-                borderColor: "rgba(196, 165, 116, 0.4)",
+                borderColor: "rgba(196, 165, 116, 0.3)",
+                alignItems: "center",
               }}
             >
-              <View
-                style={{
-                  flexDirection: "row",
-                  alignItems: "center",
-                  gap: 8,
-                  marginBottom: 8,
-                }}
-              >
-                <Ionicons name="server" size={20} color="#C4A574" />
-                <Text
-                  style={{
-                    fontSize: 14,
-                    fontWeight: "700",
-                    color: "#C4A574",
-                  }}
-                >
-                  Fart Sequencing Engine
-                </Text>
-              </View>
+              <ActivityIndicator size="large" color="#C4A574" />
               <Text
                 style={{
-                  fontSize: 13,
+                  fontSize: 15,
                   color: "#8B7355",
-                  lineHeight: 18,
                   fontWeight: "600",
-                  marginBottom: 8,
+                  marginTop: 12,
+                  textAlign: "center",
                 }}
               >
-                {supabaseMessage}
+                Analyzing audio, preparing fart synthesis...
               </Text>
-              {supabaseResponse?.eventCount !== undefined && (
-                <Text
-                  style={{
-                    fontSize: 12,
-                    color: "#8B7355",
-                    fontWeight: "700",
-                    opacity: 0.8,
-                  }}
-                >
-                  Events generated: {supabaseResponse.eventCount}
-                </Text>
-              )}
             </View>
           )}
 
