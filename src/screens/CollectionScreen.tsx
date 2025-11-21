@@ -72,7 +72,7 @@ export default function CollectionScreen() {
         <View className="border-b border-gray-200 items-center" style={{ paddingHorizontal: 0, paddingVertical: 16 }}>
           <View style={{ width: '100%', paddingHorizontal: 16, alignItems: 'center' }}>
             <Image
-              source={require("../../assets/japanese-art-logo.png")}
+              source={require("../../assets/image-1763688097.png")}
               style={{ width: '65%', height: 180 }}
               resizeMode="contain"
             />
