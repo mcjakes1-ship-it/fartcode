@@ -236,7 +236,11 @@ export default function CollectionScreen() {
             opacity: 0.15,
           }}
         >
-          <Text style={{ fontSize: 48 }}>💨</Text>
+          <Image
+            source={require("../../assets/image-1763597452.png")}
+            style={{ width: 70, height: 70 }}
+            resizeMode="contain"
+          />
         </View>
       </LinearGradient>
 

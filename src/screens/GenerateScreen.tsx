@@ -527,7 +527,11 @@ export default function GenerateScreen() {
                 opacity: 0.12,
               }}
             >
-              <Text style={{ fontSize: 56 }}>💨</Text>
+              <Image
+                source={require("../../assets/image-1763597452.png")}
+                style={{ width: 80, height: 80 }}
+                resizeMode="contain"
+              />
             </View>
           </View>
         </ScrollView>

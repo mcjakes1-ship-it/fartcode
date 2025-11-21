@@ -6,6 +6,7 @@ import {
   ScrollView,
   Animated,
   Alert,
+  Image,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
@@ -587,7 +588,11 @@ export default function FartifyScreen() {
               opacity: 0.12,
             }}
           >
-            <Text style={{ fontSize: 56 }}>💨</Text>
+            <Image
+              source={require("../../assets/image-1763597452.png")}
+              style={{ width: 80, height: 80 }}
+              resizeMode="contain"
+            />
           </View>
         </View>
       </ScrollView>
