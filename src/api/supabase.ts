@@ -79,39 +79,44 @@ export async function uploadRecordingToSupabase(fileUri: string): Promise<string
   const fileName = `recording-${Date.now()}.wav`;
 
   try {
-    // Read file as base64 from local URI
-    const fileBase64 = await FileSystem.readAsStringAsync(fileUri, {
-      encoding: FileSystem.EncodingType.Base64,
+    // Read file info to get the file size
+    const fileInfo = await FileSystem.getInfoAsync(fileUri);
+
+    if (!fileInfo.exists) {
+      throw new Error("Recording file does not exist");
+    }
+
+    // For React Native, we need to use FormData with the file URI directly
+    const formData = new FormData();
+
+    // Create a file object compatible with React Native
+    const file = {
+      uri: fileUri,
+      type: "audio/wav",
+      name: fileName,
+    };
+
+    formData.append("file", file as any);
+
+    // Use the Supabase Storage REST API directly since the SDK has blob issues
+    const uploadUrl = `${supabaseUrl}/storage/v1/object/user_inputs/${fileName}`;
+
+    const response = await fetch(uploadUrl, {
+      method: "POST",
+      headers: {
+        "Authorization": `Bearer ${supabaseAnonKey}`,
+        // Don't set Content-Type - let FormData set it with boundary
+      },
+      body: formData,
     });
 
-    // Convert base64 to Uint8Array for upload
-    const byteCharacters = atob(fileBase64);
-    const byteNumbers = new Array(byteCharacters.length);
-    for (let i = 0; i < byteCharacters.length; i++) {
-      byteNumbers[i] = byteCharacters.charCodeAt(i);
-    }
-    const byteArray = new Uint8Array(byteNumbers);
-
-    // Create a Blob from the byte array
-    const blob = new Blob([byteArray], { type: "audio/wav" });
-
-    // Upload using Supabase SDK
-    const { data, error } = await supabase.storage
-      .from("user_inputs")
-      .upload(fileName, blob, {
-        contentType: "audio/wav",
-        upsert: false,
-      });
-
-    if (error) {
-      console.error("Upload error:", error);
-      throw error;
+    if (!response.ok) {
+      const errorText = await response.text();
+      console.error("Upload response error:", errorText);
+      throw new Error(`Upload failed (${response.status}): ${errorText}`);
     }
 
-    // data.path is the object key inside the bucket
-    const path = data?.path ?? fileName;
-    const fullPath = `user_inputs/${path}`;
-
+    const fullPath = `user_inputs/${fileName}`;
     console.log(`Uploaded recording to: ${fullPath}`);
     return fullPath;
   } catch (error) {
