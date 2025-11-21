@@ -10,14 +10,23 @@
 interface HelloWorldRequest {
   description: string;
   intensity: string;
+  durationMs?: number;
+}
+
+interface FartEvent {
+  timeMs: number;
+  sample: string;
+  volume: number;
+  pitchShift: number;
 }
 
 interface HelloWorldResponse {
-  // Add the expected response structure here
+  message?: string;
+  eventCount?: number;
+  pattern?: FartEvent[];
   success?: boolean;
   data?: any;
   error?: string;
-  message?: string;
   [key: string]: any; // Allow any additional properties
 }
 
@@ -26,11 +35,13 @@ interface HelloWorldResponse {
  *
  * @param description - Text description input
  * @param intensity - Intensity level input
+ * @param durationMs - Optional duration in milliseconds (defaults to 5000)
  * @returns Promise with the function response
  */
 export async function callHelloWorld(
   description: string,
-  intensity: string
+  intensity: string,
+  durationMs: number = 5000
 ): Promise<HelloWorldResponse> {
   const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL;
   const supabaseAnonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY;
@@ -53,6 +64,7 @@ export async function callHelloWorld(
       body: JSON.stringify({
         description,
         intensity,
+        durationMs,
       }),
     });
 
@@ -68,6 +80,9 @@ export async function callHelloWorld(
     throw error;
   }
 }
+
+// Export the types for use in other files
+export type { HelloWorldResponse, FartEvent };
 
 /**
  * Generic Supabase Edge Function caller

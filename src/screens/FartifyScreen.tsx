@@ -17,6 +17,7 @@ import type { PitchAwareResult } from "../api/fartify-pitch-aware";
 import useFartStore from "../state/fartStore";
 import * as FileSystem from "expo-file-system";
 import { callHelloWorld } from "../api/supabase";
+import type { HelloWorldResponse, FartEvent } from "../api/supabase";
 
 export default function FartifyScreen() {
   const insets = useSafeAreaInsets();
@@ -32,6 +33,7 @@ export default function FartifyScreen() {
   const durationInterval = useRef<NodeJS.Timeout | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [supabaseMessage, setSupabaseMessage] = useState<string>("");
+  const [supabaseResponse, setSupabaseResponse] = useState<HelloWorldResponse | null>(null);
 
   const startRecording = async () => {
     try {
@@ -122,23 +124,37 @@ export default function FartifyScreen() {
 
     setIsProcessing(true);
     setSupabaseMessage("");
+    setSupabaseResponse(null);
 
     try {
-      // Call Supabase Edge Function
+      // First, transcribe the audio to get a description
+      console.log("Starting Pitch-Aware Fartify...");
+      const result = await fartifyAudioPitchAware(recordedUri);
+
+      const description = result.transcript || "fartify voice recording";
+      const durationMs = Math.round(result.totalDuration);
+
+      console.log(`Using description: "${description}"`);
+      console.log(`Duration: ${durationMs}ms`);
+
+      // Call Supabase Edge Function with the transcription
       console.log("Calling Supabase hello-world function...");
-      const supabaseResponse = await callHelloWorld(
-        "fartify voice recording",
-        "high"
+      const response = await callHelloWorld(
+        description,
+        "high",
+        durationMs
       );
-      console.log("Supabase response:", supabaseResponse);
+      console.log("Supabase response:", response);
+      console.log("Full pattern from engine:", response.pattern);
+
+      // Store the full response
+      setSupabaseResponse(response);
 
       // Extract and display message from response
-      const message = supabaseResponse?.message || JSON.stringify(supabaseResponse);
+      const message = response?.message || "No message returned";
       setSupabaseMessage(message);
       console.log("Displaying message:", message);
-
-      // Actually process the audio and generate fart sounds
-      const result = await fartifyAudioPitchAware(recordedUri);
+      console.log(`Event count: ${response?.eventCount || 0}`);
 
       setFartifiedResult(result);
 
@@ -177,6 +193,7 @@ export default function FartifyScreen() {
     setDuration(0);
     setIsPlaying(false);
     setSupabaseMessage("");
+    setSupabaseResponse(null);
   };
 
   const saveToFartLocker = async () => {
@@ -631,7 +648,7 @@ export default function FartifyScreen() {
                     color: "#C4A574",
                   }}
                 >
-                  Server Response
+                  Fart Sequencing Engine
                 </Text>
               </View>
               <Text
@@ -640,10 +657,23 @@ export default function FartifyScreen() {
                   color: "#8B7355",
                   lineHeight: 18,
                   fontWeight: "600",
+                  marginBottom: 8,
                 }}
               >
                 {supabaseMessage}
               </Text>
+              {supabaseResponse?.eventCount !== undefined && (
+                <Text
+                  style={{
+                    fontSize: 12,
+                    color: "#8B7355",
+                    fontWeight: "700",
+                    opacity: 0.8,
+                  }}
+                >
+                  Events generated: {supabaseResponse.eventCount}
+                </Text>
+              )}
             </View>
           )}
 
