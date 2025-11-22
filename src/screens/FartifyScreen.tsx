@@ -22,6 +22,33 @@ import {
 import useFartStore from "../state/fartStore";
 import * as FileSystem from "expo-file-system";
 
+// Recording options for 16-bit PCM WAV format (required by fartify-melodic)
+const recordingOptions: Audio.RecordingOptions = {
+  android: {
+    extension: ".wav",
+    outputFormat: Audio.AndroidOutputFormat.DEFAULT,
+    audioEncoder: Audio.AndroidAudioEncoder.DEFAULT,
+    sampleRate: 44100,
+    numberOfChannels: 1,
+    bitRate: 128000,
+  },
+  ios: {
+    extension: ".wav",
+    audioQuality: Audio.IOSAudioQuality.HIGH,
+    sampleRate: 44100,
+    numberOfChannels: 1,
+    bitRate: 128000,
+    linearPCMBitDepth: 16,
+    linearPCMIsBigEndian: false,
+    linearPCMIsFloat: false,
+    outputFormat: Audio.IOSOutputFormat.LINEARPCM,
+  },
+  web: {
+    mimeType: "audio/wav",
+    bitsPerSecond: 128000,
+  },
+};
+
 export default function FartifyScreen() {
   const insets = useSafeAreaInsets();
   const addFart = useFartStore((s) => s.addFart);
@@ -56,9 +83,9 @@ export default function FartifyScreen() {
         staysActiveInBackground: false,
       });
 
-      // Start recording
+      // Start recording with WAV format
       const { recording: newRecording } = await Audio.Recording.createAsync(
-        Audio.RecordingOptionsPresets.HIGH_QUALITY
+        recordingOptions
       );
 
       setRecording(newRecording);
