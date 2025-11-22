@@ -145,6 +145,17 @@ export default function FartifyScreen() {
       });
       console.log(`Received ${events.length} fart events`);
 
+      if (events.length === 0) {
+        Alert.alert(
+          "No Farts Generated 😅",
+          "The audio analysis didn't detect any notes to fartify. Try:\n\n• Recording for longer (3-5 seconds)\n• Speaking or singing louder\n• Making varied sounds with different pitches",
+          [{ text: "Try Again", style: "default" }]
+        );
+        setStatusMessage("No fart events detected in recording");
+        setIsProcessing(false);
+        return;
+      }
+
       setFartifiedEvents(events);
       setStatusMessage(`Generated ${events.length} fart notes!`);
 
