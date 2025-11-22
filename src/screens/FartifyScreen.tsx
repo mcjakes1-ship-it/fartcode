@@ -341,16 +341,17 @@ export default function FartifyScreen() {
           }}
         >
           {/* Header */}
-          <View style={{ alignItems: "center", marginBottom: 40 }}>
-            <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 0, marginBottom: 16, paddingHorizontal: 8 }}>
-              <Text style={{ fontSize: 32 }}>🎤</Text>
-              <Image
-                source={require("../../assets/image-1763692642.png")}
-                style={{ flex: 1, height: 180, maxWidth: 360 }}
-                resizeMode="contain"
-              />
-              <Text style={{ fontSize: 32 }}>💨</Text>
-            </View>
+          <View style={{ alignItems: "center", marginBottom: 32 }}>
+            {/* Large Fartify Logo */}
+            <Image
+              source={require("../../assets/image-1763772192.jpeg")}
+              style={{
+                width: "90%",
+                height: 140,
+                marginBottom: 20,
+              }}
+              resizeMode="contain"
+            />
 
             <Text
               style={{
@@ -368,7 +369,7 @@ export default function FartifyScreen() {
           </View>
 
           {/* Recording Button Area */}
-          <View style={{ alignItems: "center", marginBottom: 40 }}>
+          <View style={{ alignItems: "center", marginBottom: 32 }}>
             <Animated.View
               style={{
                 transform: [{ scale: isRecording ? recordingScale : 1 }],
@@ -485,7 +486,7 @@ export default function FartifyScreen() {
             style={{
               backgroundColor: "rgba(255, 255, 255, 0.7)",
               borderRadius: 20,
-              padding: 24,
+              padding: 20,
               borderWidth: 1,
               borderColor: "rgba(255, 255, 255, 0.9)",
               shadowColor: "#000",
@@ -493,7 +494,7 @@ export default function FartifyScreen() {
               shadowOpacity: 0.08,
               shadowRadius: 10,
               elevation: 3,
-              marginBottom: 20,
+              marginBottom: 24,
             }}
           >
             <View
