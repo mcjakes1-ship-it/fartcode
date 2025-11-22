@@ -73,55 +73,38 @@ export interface FartifyOptions {
 /**
  * Uploads a recording to Supabase Storage (FINAL REACT-NATIVE SAFE VERSION)
  *
- * @param fileUri - Local file URI from Expo FileSystem (e.g., file:///data/.../recording.wav)
+ * @param uri - Local file URI from Expo FileSystem (e.g., file:///data/.../recording.wav)
  * @returns Storage path (e.g., "user_inputs/recording-123456.wav")
  */
-export async function uploadRecordingToSupabase(fileUri: string): Promise<string> {
+export async function uploadRecordingToSupabase(uri: string): Promise<string> {
+  // uri is something like file:///... returned by Expo AV
   const fileName = `recording-${Date.now()}.wav`;
 
-  try {
-    // Read file as base64 (React Native cannot use Blob/ArrayBuffer)
-    const base64 = await FileSystem.readAsStringAsync(fileUri, {
-      encoding: FileSystem.EncodingType.Base64,
+  // Read the file using fetch and convert to ArrayBuffer
+  const response = await fetch(uri);
+  if (!response.ok) {
+    throw new Error("Could not read local recording");
+  }
+
+  const arrayBuffer = await response.arrayBuffer();
+
+  // Upload the ArrayBuffer directly to Supabase Storage
+  const { data, error } = await supabase.storage
+    .from("user_inputs")
+    .upload(fileName, arrayBuffer, {
+      contentType: "audio/wav",
+      upsert: false,
     });
 
-    // Upload using base64 — this ALWAYS works on React Native
-    const { data, error } = await supabase.storage
-      .from("user_inputs")
-      .upload(fileName, Buffer.from(base64, "base64"), {
-        contentType: "audio/wav",
-        upsert: false,
-      });
-
-    if (error) {
-      console.error("Upload error:", error);
-      throw error;
-    }
-
-    // Get a signed URL that expires in 10 minutes (for edge function to download)
-    const { data: signedUrlData, error: signedError } = await supabase.storage
-      .from("user_inputs")
-      .createSignedUrl(data.path, 600); // 600 seconds = 10 minutes
-
-    if (signedError) {
-      console.error("Error creating signed URL:", signedError);
-      // Fall back to path
-      const fullPath = `user_inputs/${data.path}`;
-      console.log(`Uploaded recording to: ${fullPath} (no signed URL)`);
-      return fullPath;
-    }
-
-    const signedUrl = signedUrlData.signedUrl;
-    console.log(`Created signed URL: ${signedUrl}`);
-
-    // Return just the path - edge function should handle authentication
-    const fullPath = `user_inputs/${data.path}`;
-    console.log(`Returning path: ${fullPath}`);
-    return fullPath;
-  } catch (error) {
-    console.error("Error uploading recording to Supabase:", error);
+  if (error) {
+    console.error("Supabase upload error:", error);
     throw error;
   }
+
+  // IMPORTANT: return the storage path in the format fartify-melodic expects
+  const fullPath = `user_inputs/${data.path}`;
+  console.log(`Successfully uploaded to: ${fullPath}`);
+  return fullPath;
 }
 
 /**
