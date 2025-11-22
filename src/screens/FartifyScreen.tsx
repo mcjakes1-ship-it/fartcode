@@ -173,9 +173,17 @@ export default function FartifyScreen() {
       console.log(`Received ${events.length} fart events`);
 
       if (events.length === 0) {
+        // Get file info for debugging
+        const fileInfo = await FileSystem.getInfoAsync(recordedUri);
+        const fileSizeKB = fileInfo.exists && 'size' in fileInfo
+          ? Math.round(fileInfo.size / 1024)
+          : 'unknown';
+
+        console.warn(`Recording details: ${fileSizeKB}KB, ${duration.toFixed(1)}s`);
+
         Alert.alert(
           "No Farts Generated 😅",
-          "The audio analysis didn't detect any notes to fartify. Try:\n\n• Recording for longer (3-5 seconds)\n• Speaking or singing louder\n• Making varied sounds with different pitches",
+          `The edge function couldn't detect any musical notes in your ${duration.toFixed(1)}s recording (${fileSizeKB}KB).\n\nTips:\n• Speak VERY LOUDLY and clearly\n• Sing a melody like "Happy Birthday"\n• Vary your pitch (go high and low)\n• Hold your phone closer to your mouth`,
           [{ text: "Try Again", style: "default" }]
         );
         setStatusMessage("No fart events detected in recording");
