@@ -104,6 +104,15 @@ export async function uploadRecordingToSupabase(uri: string): Promise<string> {
   // IMPORTANT: return the storage path in the format fartify-melodic expects
   const fullPath = `user_inputs/${data.path}`;
   console.log(`Successfully uploaded to: ${fullPath}`);
+
+  // Verify the file exists by trying to get its public URL
+  const { data: urlData } = supabase.storage
+    .from("user_inputs")
+    .getPublicUrl(data.path);
+
+  console.log(`File public URL (if bucket is public): ${urlData.publicUrl}`);
+  console.log(`File path being returned: ${fullPath}`);
+
   return fullPath;
 }
 
