@@ -10,7 +10,6 @@
 import * as FileSystem from "expo-file-system";
 import { Audio } from "expo-av";
 import { createClient } from "@supabase/supabase-js";
-import { Buffer } from "buffer";
 
 // Initialize Supabase client
 const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL!;
@@ -101,9 +100,8 @@ export async function uploadRecordingToSupabase(uri: string): Promise<string> {
     throw error;
   }
 
-  // IMPORTANT: return the storage path in the format fartify-melodic expects
-  const fullPath = `user_inputs/${data.path}`;
-  console.log(`Successfully uploaded to: ${fullPath}`);
+  // Return just the filename - the edge function will prepend "user_inputs/"
+  console.log(`Successfully uploaded to: ${data.path}`);
 
   // Verify the file exists by trying to get its public URL
   const { data: urlData } = supabase.storage
@@ -111,9 +109,9 @@ export async function uploadRecordingToSupabase(uri: string): Promise<string> {
     .getPublicUrl(data.path);
 
   console.log(`File public URL (if bucket is public): ${urlData.publicUrl}`);
-  console.log(`File path being returned: ${fullPath}`);
+  console.log(`File path being returned: ${data.path}`);
 
-  return fullPath;
+  return data.path;
 }
 
 /**
