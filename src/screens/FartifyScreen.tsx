@@ -344,7 +344,7 @@ export default function FartifyScreen() {
           <View style={{ alignItems: "center", marginBottom: 24 }}>
             {/* Large Fartify Logo */}
             <Image
-              source={require("../../assets/image-1763775580.jpeg")}
+              source={require("../../assets/image-1764279939.png")}
               style={{
                 width: "95%",
                 height: undefined,
