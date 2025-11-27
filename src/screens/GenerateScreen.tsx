@@ -26,6 +26,11 @@ import {
 import { selectFartByDescription } from "../api/fart-database";
 import { Audio } from "expo-av";
 import * as FileSystem from "expo-file-system";
+import {
+  createFartComposition,
+  playFartComposition,
+  renderCompositionToFile,
+} from "../api/fart-composition";
 
 // Example descriptions for placeholder rotation
 const EXAMPLE_DESCRIPTIONS = [
@@ -109,27 +114,35 @@ export default function GenerateScreen() {
 
     try {
       let audioUri: string;
+      let isComposition = false;
 
-      // PRIORITY 1: Try pitch-based fart database with keywords (best for bass/frequency matching)
-      const databaseMatch = selectFartByDescription(description);
-      if (databaseMatch) {
-        // Use database sound - copy to permanent storage
-        audioUri = await copyAssetToPermanentStorage(databaseMatch);
-      }
-      // PRIORITY 2: Try library sound (more descriptive matching)
-      else if (hasLibrarySounds()) {
-        const selectedSound = selectFartSound(description);
-        if (selectedSound) {
-          // Use library sound - copy to permanent storage
-          const soundAsset = getFartSoundUri(selectedSound);
-          audioUri = await copyAssetToPermanentStorage(soundAsset);
+      // PRIORITY 1: Try AI-powered fart composition for complex descriptions
+      // Check if description suggests multiple farts (contains words like "with", "then", "ending", etc.)
+      const compositionKeywords = ["with", "then", "ending", "followed by", "and", "plus"];
+      const shouldTryComposition = compositionKeywords.some(keyword =>
+        description.toLowerCase().includes(keyword)
+      ) || description.split(" ").length > 5; // Or if description is detailed (>5 words)
+
+      if (shouldTryComposition) {
+        console.log("[Generate] Attempting AI composition for complex description");
+        const composition = await createFartComposition(description);
+
+        if (composition && composition.events.length > 1) {
+          // Multi-fart composition created!
+          console.log(`[Generate] Using composition with ${composition.events.length} farts`);
+          audioUri = await renderCompositionToFile(composition);
+          isComposition = true;
+
+          // Play the composition
+          await playFartComposition(composition);
         } else {
-          // Fall back to AI generation
-          audioUri = await generateWithAI(description);
+          // Composition failed or returned single fart, fall through to simple matching
+          console.log("[Generate] Composition not suitable, falling back to simple matching");
+          audioUri = await selectSimpleFart(description);
         }
       } else {
-        // No library sounds, use AI generation
-        audioUri = await generateWithAI(description);
+        // Simple description, use direct matching
+        audioUri = await selectSimpleFart(description);
       }
 
       // Create fart object
@@ -150,8 +163,10 @@ export default function GenerateScreen() {
       // Save to store
       addFart(newFart);
 
-      // Play the generated sound
-      await playSound(audioUri);
+      // Play the generated sound (only if not composition, as composition already played)
+      if (!isComposition) {
+        await playSound(audioUri);
+      }
 
       // Clear input
       setDescription("");
@@ -167,6 +182,29 @@ export default function GenerateScreen() {
     } finally {
       setIsGenerating(false);
     }
+  };
+
+  // Helper function to select a simple (single) fart from database/library/AI
+  const selectSimpleFart = async (desc: string): Promise<string> => {
+    // Try pitch-based fart database with keywords (best for bass/frequency matching)
+    const databaseMatch = selectFartByDescription(desc);
+    if (databaseMatch) {
+      // Use database sound - copy to permanent storage
+      return await copyAssetToPermanentStorage(databaseMatch);
+    }
+
+    // Try library sound (more descriptive matching)
+    if (hasLibrarySounds()) {
+      const selectedSound = selectFartSound(desc);
+      if (selectedSound) {
+        // Use library sound - copy to permanent storage
+        const soundAsset = getFartSoundUri(selectedSound);
+        return await copyAssetToPermanentStorage(soundAsset);
+      }
+    }
+
+    // Fall back to AI generation
+    return await generateWithAI(desc);
   };
 
   // Helper function to copy asset (require() object) to permanent storage

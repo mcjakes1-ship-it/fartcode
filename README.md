@@ -28,9 +28,16 @@ A modern, AI-powered mobile app that generates custom fart sounds from text desc
 - Sounds are saved as MP3 files
 
 ### 🧠 Smart Sound Selection System
-The app features a two-tier intelligent sound matching system:
+The app features a three-tier intelligent sound matching system:
 
-#### Tier 1: Frequency-Based Database (35 sounds)
+#### Tier 1: AI-Powered Composition (171 sounds)
+For complex descriptions with multiple characteristics, GPT-4o-mini analyzes the description and creates sequences or layers of farts:
+- **Sequential**: "bubbly fart followed by squeaky ending" → Plays bubbly fart (0-1.2s), then squeaky fart (1.1-1.5s)
+- **Layered**: "deep bass with airy whoosh" → Plays bass fart + overlapping airy fart at reduced volume
+- **Smart Detection**: Automatically triggered by keywords ("with", "then", "ending") or detailed descriptions (>5 words)
+- Uses 1-4 farts from the full catalog with precise timing, volume, and pitch control
+
+#### Tier 2: Frequency-Based Database (35 sounds)
 Pitch-categorized fart sounds with keyword matching for precise frequency and length control:
 
 **Frequency Categories:**
@@ -47,7 +54,7 @@ Pitch-categorized fart sounds with keyword matching for precise frequency and le
 - **Medium (400-650ms)**: Normal length - keywords: `medium`, `normal`, `standard`
 - **Long (> 650ms)**: Extended farts - keywords: `long`, `extended`, `prolonged`, `sustained`
 
-#### Tier 2: Descriptive Library (136 sounds)
+#### Tier 3: Descriptive Library (136 sounds)
 200+ descriptive adjectives organized into 12 categories for texture/character matching:
 - **Duration**: brief, fleeting, prolonged, eternal, marathon, etc.
 - **Pitch**: squeaky, shrill, bass, rumbling, soprano, baritone, etc.
@@ -63,12 +70,12 @@ Pitch-categorized fart sounds with keyword matching for precise frequency and le
 - **Colloquial**: rip-roaring, butt-trumpet, room-clearer, paint-peeler, etc.
 
 **Examples:**
-- "basey fart" → Matches Very Low frequency (80-150 Hz) bass sounds
-- "deep rumbling fart" → Matches Low frequency (150-200 Hz) with rumble characteristics
-- "long bass fart" → Matches Very Low frequency (80-150 Hz) with > 650ms duration
-- "short high pitched squeaky" → Matches High/Very High frequency with < 400ms duration
-- "quick mid range" → Matches Mid frequency with short duration
-- "machine gun stuttering" → Falls back to descriptive library for texture matching
+- "A long bubbly fart with a squeaky ending" → **AI Composition**: Plays wet bubbly fart (1.2s) + squeaky fart (0.4s)
+- "Short explosive fart with deep bass rumble" → **AI Composition**: Layers explosive fart + bass rumble simultaneously
+- "basey fart" → **Database Match**: Very Low frequency (80-150 Hz) bass sound
+- "deep rumbling fart" → **Database Match**: Low frequency (150-200 Hz) with rumble characteristics
+- "long bass fart" → **Database Match**: Very Low frequency with > 650ms duration
+- "machine gun stuttering" → **Library Match**: Texture matching from descriptive library
 
 ## Tech Stack
 
@@ -92,12 +99,13 @@ src/
 ├── api/
 │   ├── sound-generation.ts       # ElevenLabs API integration
 │   ├── fart-database.ts          # Frequency-based sound database (35 sounds)
+│   ├── fart-composition.ts       # AI-powered multi-fart composition system
 │   ├── fartify-audio-flagship.ts # Audio-to-fart conversion engine
 │   └── transcribe-audio-enhanced.ts # Audio transcription with timestamps
 ├── navigation/
 │   └── RootNavigator.tsx         # Bottom tab navigation
 ├── screens/
-│   ├── GenerateScreen.tsx        # Main generation screen with smart matching
+│   ├── GenerateScreen.tsx        # Main generation screen with AI composition
 │   └── CollectionScreen.tsx      # Collection grid + edit modal
 ├── state/
 │   └── fartStore.ts             # Zustand store for farts
@@ -134,6 +142,15 @@ Clean, modern interface following Apple's Human Interface Guidelines:
 - Sharing uses native iOS/Android share sheet
 
 ## Last Updated
+
+**AI-Powered Fart Composition (2025-11-27):**
+- Implemented AI composition system that creates sequences/layers of multiple farts
+- Analyzes complex descriptions and assembles matching fart sounds from the 171-sound catalog
+- Handles sequential farts (e.g., "bubbly fart followed by squeaky ending")
+- Supports overlapping/layered farts (e.g., "deep bass with airy whoosh")
+- Uses GPT-4o-mini to intelligently parse descriptions and select appropriate farts
+- Automatically detects when to use composition vs single fart matching
+- Plays 1-4 farts with precise timing, volume, and pitch control
 
 **Audio Playback Bug Fix (2025-11-27):**
 - Fixed "Audio file not found" error when playing saved database/library sounds from collection
