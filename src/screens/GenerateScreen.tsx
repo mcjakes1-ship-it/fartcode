@@ -284,7 +284,7 @@ export default function GenerateScreen() {
           >
             {/* Header with Logo - More Spacing */}
             <View style={{ alignItems: "center", marginBottom: 40 }}>
-              <View style={{ width: 360, height: 260, overflow: "hidden", alignItems: "center", justifyContent: "center" }}>
+              <View style={{ width: 360, height: 300, overflow: "hidden", alignItems: "center", justifyContent: "center" }}>
                 <Image
                   source={require("../../assets/image-1763523805.png")}
                   style={{ width: 420, height: 380, marginLeft: -5 }}

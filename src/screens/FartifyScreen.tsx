@@ -342,14 +342,14 @@ export default function FartifyScreen() {
           }}
         >
           {/* Header with Logo */}
-          <View style={{ alignItems: "center", marginBottom: 48 }}>
+          <View style={{ alignItems: "center", marginBottom: 32 }}>
             <Image
               source={require("../../assets/image-1764279939.png")}
               style={{
                 width: "95%",
                 height: undefined,
                 aspectRatio: 16 / 9,
-                marginBottom: 20,
+                marginBottom: 12,
               }}
               resizeMode="contain"
             />
