@@ -9,6 +9,7 @@ import {
   Alert,
   Image,
   Animated,
+  ActivityIndicator,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
@@ -24,6 +25,7 @@ export default function CollectionScreen() {
   const insets = useSafeAreaInsets();
   const [editingFart, setEditingFart] = useState<FartSound | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [isCleaningUp, setIsCleaningUp] = useState(false);
 
   const farts = useFartStore((s) => s.farts);
   const removeFart = useFartStore((s) => s.removeFart);
@@ -86,6 +88,43 @@ export default function CollectionScreen() {
     } catch (error) {
       console.error("Error sharing fart:", error);
       setErrorMessage(`Failed to share ${fart.name}. The file may be corrupted or inaccessible.`);
+    }
+  };
+
+  const handleCleanupCorruptedFarts = async () => {
+    setIsCleaningUp(true);
+    setErrorMessage(null);
+
+    try {
+      const corruptedFarts: string[] = [];
+
+      // Check each fart to see if its file exists
+      for (const fart of farts) {
+        try {
+          const fileInfo = await FileSystem.getInfoAsync(fart.audioUri);
+          if (!fileInfo.exists) {
+            corruptedFarts.push(fart.id);
+          }
+        } catch (error) {
+          // If we can't check the file, assume it's corrupted
+          corruptedFarts.push(fart.id);
+        }
+      }
+
+      if (corruptedFarts.length === 0) {
+        setErrorMessage("All farts are healthy! No corrupted files found.");
+      } else {
+        // Delete all corrupted farts
+        for (const fartId of corruptedFarts) {
+          await removeFart(fartId);
+        }
+        setErrorMessage(`Cleaned up ${corruptedFarts.length} corrupted fart${corruptedFarts.length !== 1 ? "s" : ""}. Your collection is now fresh!`);
+      }
+    } catch (error) {
+      console.error("Error cleaning up farts:", error);
+      setErrorMessage("Failed to clean up corrupted farts. Please try again.");
+    } finally {
+      setIsCleaningUp(false);
     }
   };
 
@@ -165,20 +204,67 @@ export default function CollectionScreen() {
           </View>
         </View>
 
-        {/* Error Message */}
+        {/* Cleanup Button */}
+        {farts.length > 0 && (
+          <View style={{ paddingHorizontal: 24, marginTop: 16 }}>
+            <Pressable
+              onPress={handleCleanupCorruptedFarts}
+              disabled={isCleaningUp}
+              style={{
+                backgroundColor: isCleaningUp ? "rgba(209, 213, 219, 0.7)" : "rgba(239, 68, 68, 0.1)",
+                paddingVertical: 14,
+                paddingHorizontal: 24,
+                borderRadius: 20,
+                borderWidth: 1.5,
+                borderColor: isCleaningUp ? "rgba(229, 231, 235, 0.8)" : "rgba(239, 68, 68, 0.25)",
+                flexDirection: "row",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: 10,
+                shadowColor: "#000",
+                shadowOffset: { width: 0, height: 4 },
+                shadowOpacity: 0.05,
+                shadowRadius: 8,
+                elevation: 2,
+              }}
+            >
+              {isCleaningUp ? (
+                <>
+                  <ActivityIndicator size="small" color="#9CA3AF" />
+                  <Text style={{ fontSize: 14, fontWeight: "700", color: "#9CA3AF" }}>
+                    Scanning...
+                  </Text>
+                </>
+              ) : (
+                <>
+                  <Ionicons name="trash-outline" size={18} color="#DC2626" />
+                  <Text style={{ fontSize: 14, fontWeight: "700", color: "#DC2626" }}>
+                    Clean Up Corrupted Farts
+                  </Text>
+                </>
+              )}
+            </Pressable>
+          </View>
+        )}
+
+        {/* Error/Success Message */}
         {errorMessage ? (
           <View
             style={{
               marginHorizontal: 24,
               marginTop: 20,
-              backgroundColor: "rgba(254, 242, 242, 0.9)",
+              backgroundColor: errorMessage.includes("healthy") || errorMessage.includes("Cleaned up")
+                ? "rgba(240, 253, 244, 0.9)"
+                : "rgba(254, 242, 242, 0.9)",
               borderWidth: 1.5,
-              borderColor: "rgba(252, 165, 165, 0.4)",
+              borderColor: errorMessage.includes("healthy") || errorMessage.includes("Cleaned up")
+                ? "rgba(134, 239, 172, 0.4)"
+                : "rgba(252, 165, 165, 0.4)",
               borderRadius: 24,
               padding: 20,
               flexDirection: "row",
               alignItems: "flex-start",
-              shadowColor: "#EF4444",
+              shadowColor: errorMessage.includes("healthy") || errorMessage.includes("Cleaned up") ? "#10B981" : "#EF4444",
               shadowOffset: { width: 0, height: 6 },
               shadowOpacity: 0.12,
               shadowRadius: 14,
@@ -190,19 +276,38 @@ export default function CollectionScreen() {
                 width: 36,
                 height: 36,
                 borderRadius: 18,
-                backgroundColor: "rgba(239, 68, 68, 0.15)",
+                backgroundColor: errorMessage.includes("healthy") || errorMessage.includes("Cleaned up")
+                  ? "rgba(16, 185, 129, 0.15)"
+                  : "rgba(239, 68, 68, 0.15)",
                 alignItems: "center",
                 justifyContent: "center",
               }}
             >
-              <Ionicons name="alert-circle" size={20} color="#EF4444" />
+              <Ionicons
+                name={errorMessage.includes("healthy") || errorMessage.includes("Cleaned up") ? "checkmark-circle" : "alert-circle"}
+                size={20}
+                color={errorMessage.includes("healthy") || errorMessage.includes("Cleaned up") ? "#10B981" : "#EF4444"}
+              />
             </View>
             <View style={{ flex: 1, marginLeft: 14 }}>
-              <Text style={{ fontSize: 14, color: "#991B1B", fontWeight: "600", lineHeight: 20 }}>
+              <Text
+                style={{
+                  fontSize: 14,
+                  color: errorMessage.includes("healthy") || errorMessage.includes("Cleaned up") ? "#065F46" : "#991B1B",
+                  fontWeight: "600",
+                  lineHeight: 20
+                }}
+              >
                 {errorMessage}
               </Text>
               <Pressable onPress={() => setErrorMessage(null)} style={{ marginTop: 10 }}>
-                <Text style={{ fontSize: 13, color: "#EF4444", fontWeight: "800" }}>
+                <Text
+                  style={{
+                    fontSize: 13,
+                    color: errorMessage.includes("healthy") || errorMessage.includes("Cleaned up") ? "#10B981" : "#EF4444",
+                    fontWeight: "800"
+                  }}
+                >
                   Dismiss
                 </Text>
               </Pressable>

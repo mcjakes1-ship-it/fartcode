@@ -142,6 +142,7 @@ Clean, modern interface following Apple's Human Interface Guidelines:
 - Database and library sounds are now copied to FileSystem.documentDirectory when saved to collection
 - All saved farts now use persistent file paths that survive app restarts
 - Added file existence validation before sharing with helpful error messages
+- Added "Clean Up Corrupted Farts" button to automatically detect and remove farts with missing/invalid audio files
 
 **Fartify-Melodic Integration (2025-11-21):**
 - **Upgraded to Supabase fartify-melodic edge function** for advanced audio processing
