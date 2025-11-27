@@ -279,10 +279,10 @@ export default function FartifyScreen() {
 
   const handleButtonPressIn = () => {
     Animated.spring(buttonScale, {
-      toValue: 0.92,
+      toValue: 0.95,
       useNativeDriver: true,
-      tension: 150,
-      friction: 8,
+      tension: 180,
+      friction: 10,
     }).start();
   };
 
@@ -290,19 +290,19 @@ export default function FartifyScreen() {
     Animated.spring(buttonScale, {
       toValue: 1,
       useNativeDriver: true,
-      tension: 150,
-      friction: 8,
+      tension: 180,
+      friction: 10,
     }).start();
   };
 
   const recordingScale = recordingAnimation.interpolate({
     inputRange: [0, 1],
-    outputRange: [1, 1.15],
+    outputRange: [1, 1.08],
   });
 
   const recordingOpacity = recordingAnimation.interpolate({
     inputRange: [0, 1],
-    outputRange: [0.5, 1],
+    outputRange: [0.6, 1],
   });
 
   return (
@@ -314,19 +314,20 @@ export default function FartifyScreen() {
     >
       <ScrollView
         style={{ flex: 1 }}
-        contentContainerStyle={{ flexGrow: 1 }}
+        contentContainerStyle={{ flexGrow: 1, paddingBottom: 40 }}
+        showsVerticalScrollIndicator={false}
       >
-        {/* Radial Spotlight */}
+        {/* Soft Radial Glow */}
         <View
           style={{
             position: "absolute",
-            top: insets.top + 100,
+            top: insets.top + 120,
             left: "50%",
-            width: 350,
-            height: 350,
-            marginLeft: -175,
-            borderRadius: 175,
-            backgroundColor: "rgba(255, 243, 122, 0.25)",
+            width: 420,
+            height: 420,
+            marginLeft: -210,
+            borderRadius: 210,
+            backgroundColor: "rgba(255, 243, 122, 0.18)",
             opacity: 0.7,
           }}
         />
@@ -334,43 +335,75 @@ export default function FartifyScreen() {
         <View
           style={{
             flex: 1,
-            paddingHorizontal: 20,
+            paddingHorizontal: 24,
             justifyContent: "center",
-            paddingTop: insets.top + 40,
-            paddingBottom: insets.bottom + 40,
+            paddingTop: insets.top + 30,
+            paddingBottom: insets.bottom + 30,
           }}
         >
-          {/* Header */}
-          <View style={{ alignItems: "center", marginBottom: 24 }}>
-            {/* Large Fartify Logo */}
+          {/* Header with Logo */}
+          <View style={{ alignItems: "center", marginBottom: 48 }}>
             <Image
               source={require("../../assets/image-1764279939.png")}
               style={{
                 width: "95%",
                 height: undefined,
                 aspectRatio: 16 / 9,
-                marginBottom: 16,
+                marginBottom: 20,
               }}
               resizeMode="contain"
             />
 
-            <Text
+            {/* Glassmorphism Tagline */}
+            <View
               style={{
-                fontSize: 15,
-                color: "#6B8E4E",
-                textAlign: "center",
-                lineHeight: 22,
-                opacity: 0.9,
-                paddingHorizontal: 20,
-                fontWeight: "700",
+                backgroundColor: "rgba(255, 255, 255, 0.65)",
+                paddingVertical: 14,
+                paddingHorizontal: 28,
+                borderRadius: 24,
+                borderWidth: 1.5,
+                borderColor: "rgba(255, 255, 255, 0.8)",
+                shadowColor: "#000",
+                shadowOffset: { width: 0, height: 8 },
+                shadowOpacity: 0.06,
+                shadowRadius: 16,
+                elevation: 6,
               }}
             >
-              Record your voice and transform it into{"\n"}fart sounds with matching rhythm!
-            </Text>
+              <Text
+                style={{
+                  fontSize: 15,
+                  color: "#6B8E4E",
+                  textAlign: "center",
+                  lineHeight: 23,
+                  fontWeight: "800",
+                  letterSpacing: 0.4,
+                }}
+              >
+                Record your voice and transform it into{"\n"}fart sounds with matching rhythm!
+              </Text>
+            </View>
           </View>
 
-          {/* Recording Button Area */}
-          <View style={{ alignItems: "center", marginBottom: 32 }}>
+          {/* Microphone Button - Enlarged with Glowing Circle */}
+          <View style={{ alignItems: "center", marginBottom: 50, marginTop: 20 }}>
+            {/* Outer Glow Ring */}
+            <View
+              style={{
+                position: "absolute",
+                width: 260,
+                height: 260,
+                borderRadius: 130,
+                backgroundColor: isRecording
+                  ? "rgba(239, 68, 68, 0.08)"
+                  : "rgba(107, 142, 78, 0.08)",
+                shadowColor: isRecording ? "#EF4444" : "#6B8E4E",
+                shadowOffset: { width: 0, height: 0 },
+                shadowOpacity: 0.15,
+                shadowRadius: 30,
+              }}
+            />
+
             <Animated.View
               style={{
                 transform: [{ scale: isRecording ? recordingScale : 1 }],
@@ -383,38 +416,38 @@ export default function FartifyScreen() {
                 onPressOut={handleButtonPressOut}
                 disabled={isProcessing}
                 style={{
-                  width: 180,
-                  height: 180,
-                  borderRadius: 90,
+                  width: 200,
+                  height: 200,
+                  borderRadius: 100,
                   backgroundColor: isRecording ? "#EF4444" : "#6B8E4E",
                   alignItems: "center",
                   justifyContent: "center",
-                  borderWidth: 4,
-                  borderColor: "rgba(255, 255, 255, 0.4)",
+                  borderWidth: 5,
+                  borderColor: "rgba(255, 255, 255, 0.35)",
                   shadowColor: isRecording ? "#EF4444" : "#6B8E4E",
-                  shadowOffset: { width: 0, height: 8 },
-                  shadowOpacity: 0.3,
-                  shadowRadius: 20,
+                  shadowOffset: { width: 0, height: 12 },
+                  shadowOpacity: 0.35,
+                  shadowRadius: 24,
                   elevation: 12,
                   overflow: "hidden",
                 }}
               >
-                {/* Inner Glow */}
+                {/* Glossy Top Highlight */}
                 <View
                   style={{
                     position: "absolute",
                     top: 0,
                     left: 0,
                     right: 0,
-                    height: "50%",
-                    backgroundColor: "rgba(255, 255, 255, 0.2)",
-                    borderRadius: 90,
+                    height: "45%",
+                    backgroundColor: "rgba(255, 255, 255, 0.22)",
+                    borderRadius: 100,
                   }}
                 />
 
                 <Ionicons
                   name={isRecording ? "stop" : "mic"}
-                  size={80}
+                  size={90}
                   color="#FFF"
                 />
               </Pressable>
@@ -424,24 +457,24 @@ export default function FartifyScreen() {
             {(isRecording || recordedUri) && (
               <View
                 style={{
-                  marginTop: 24,
+                  marginTop: 28,
                   backgroundColor: "rgba(255, 255, 255, 0.8)",
-                  paddingVertical: 12,
-                  paddingHorizontal: 24,
-                  borderRadius: 16,
-                  borderWidth: 1,
+                  paddingVertical: 14,
+                  paddingHorizontal: 28,
+                  borderRadius: 20,
+                  borderWidth: 1.5,
                   borderColor: "rgba(255, 255, 255, 0.9)",
                   shadowColor: "#000",
-                  shadowOffset: { width: 0, height: 2 },
+                  shadowOffset: { width: 0, height: 4 },
                   shadowOpacity: 0.06,
-                  shadowRadius: 8,
-                  elevation: 3,
+                  shadowRadius: 10,
+                  elevation: 4,
                 }}
               >
                 <Text
                   style={{
-                    fontSize: 24,
-                    fontWeight: "700",
+                    fontSize: 26,
+                    fontWeight: "800",
                     color: isRecording ? "#EF4444" : "#6B8E4E",
                     letterSpacing: 2,
                   }}
@@ -451,14 +484,18 @@ export default function FartifyScreen() {
               </View>
             )}
 
-            {/* Recording Status */}
+            {/* Recording Indicator */}
             {isRecording && (
               <View
                 style={{
-                  marginTop: 16,
+                  marginTop: 18,
                   flexDirection: "row",
                   alignItems: "center",
-                  gap: 8,
+                  gap: 10,
+                  backgroundColor: "rgba(239, 68, 68, 0.1)",
+                  paddingHorizontal: 18,
+                  paddingVertical: 10,
+                  borderRadius: 20,
                 }}
               >
                 <View
@@ -472,7 +509,7 @@ export default function FartifyScreen() {
                 <Text
                   style={{
                     fontSize: 16,
-                    fontWeight: "600",
+                    fontWeight: "700",
                     color: "#EF4444",
                   }}
                 >
@@ -482,109 +519,144 @@ export default function FartifyScreen() {
             )}
           </View>
 
-          {/* Instructions Card */}
-          <View
-            style={{
-              backgroundColor: "rgba(255, 255, 255, 0.7)",
-              borderRadius: 20,
-              padding: 20,
-              borderWidth: 1,
-              borderColor: "rgba(255, 255, 255, 0.9)",
-              shadowColor: "#000",
-              shadowOffset: { width: 0, height: 4 },
-              shadowOpacity: 0.08,
-              shadowRadius: 10,
-              elevation: 3,
-              marginBottom: 24,
-            }}
-          >
+          {/* 3-Step Instructions - Simplified Cards */}
+          <View style={{ marginBottom: 32, gap: 12 }}>
+            {/* Step 1 */}
             <View
               style={{
+                backgroundColor: "rgba(255, 255, 255, 0.7)",
+                paddingVertical: 16,
+                paddingHorizontal: 20,
+                borderRadius: 20,
+                borderWidth: 1,
+                borderColor: "rgba(255, 255, 255, 0.85)",
+                shadowColor: "#000",
+                shadowOffset: { width: 0, height: 4 },
+                shadowOpacity: 0.05,
+                shadowRadius: 8,
+                elevation: 3,
                 flexDirection: "row",
                 alignItems: "center",
-                justifyContent: "center",
-                gap: 8,
-                marginBottom: 16,
+                gap: 16,
               }}
             >
-              <Ionicons name="information-circle" size={24} color="#6B8E4E" />
-              <Text
+              <View
                 style={{
-                  fontSize: 18,
-                  fontWeight: "700",
-                  color: "#6B8E4E",
+                  width: 44,
+                  height: 44,
+                  borderRadius: 22,
+                  backgroundColor: "rgba(107, 142, 78, 0.15)",
+                  alignItems: "center",
+                  justifyContent: "center",
                 }}
               >
-                How it works
+                <Text style={{ fontSize: 22, fontWeight: "800", color: "#6B8E4E" }}>1</Text>
+              </View>
+              <Text
+                style={{
+                  flex: 1,
+                  fontSize: 15,
+                  color: "#6B8E4E",
+                  fontWeight: "700",
+                  lineHeight: 21,
+                }}
+              >
+                Tap the microphone to record
               </Text>
             </View>
 
-            <View style={{ gap: 12 }}>
-              <View style={{ flexDirection: "row", gap: 12 }}>
-                <Text style={{ fontSize: 20, color: "#6B8E4E" }}>1️⃣</Text>
-                <Text
-                  style={{
-                    flex: 1,
-                    fontSize: 14,
-                    color: "#6B8E4E",
-                    lineHeight: 20,
-                    fontWeight: "700",
-                  }}
-                >
-                  Tap the microphone to start recording
-                </Text>
+            {/* Step 2 */}
+            <View
+              style={{
+                backgroundColor: "rgba(255, 255, 255, 0.7)",
+                paddingVertical: 16,
+                paddingHorizontal: 20,
+                borderRadius: 20,
+                borderWidth: 1,
+                borderColor: "rgba(255, 255, 255, 0.85)",
+                shadowColor: "#000",
+                shadowOffset: { width: 0, height: 4 },
+                shadowOpacity: 0.05,
+                shadowRadius: 8,
+                elevation: 3,
+                flexDirection: "row",
+                alignItems: "center",
+                gap: 16,
+              }}
+            >
+              <View
+                style={{
+                  width: 44,
+                  height: 44,
+                  borderRadius: 22,
+                  backgroundColor: "rgba(107, 142, 78, 0.15)",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <Text style={{ fontSize: 22, fontWeight: "800", color: "#6B8E4E" }}>2</Text>
               </View>
+              <Text
+                style={{
+                  flex: 1,
+                  fontSize: 15,
+                  color: "#6B8E4E",
+                  fontWeight: "700",
+                  lineHeight: 21,
+                }}
+              >
+                Speak, sing, or make sounds
+              </Text>
+            </View>
 
-              <View style={{ flexDirection: "row", gap: 12 }}>
-                <Text style={{ fontSize: 20, color: "#6B8E4E" }}>2️⃣</Text>
-                <Text
-                  style={{
-                    flex: 1,
-                    fontSize: 14,
-                    color: "#6B8E4E",
-                    lineHeight: 20,
-                    fontWeight: "700",
-                  }}
-                >
-                  Speak, sing, or make sounds
-                </Text>
+            {/* Step 3 */}
+            <View
+              style={{
+                backgroundColor: "rgba(255, 255, 255, 0.7)",
+                paddingVertical: 16,
+                paddingHorizontal: 20,
+                borderRadius: 20,
+                borderWidth: 1,
+                borderColor: "rgba(255, 255, 255, 0.85)",
+                shadowColor: "#000",
+                shadowOffset: { width: 0, height: 4 },
+                shadowOpacity: 0.05,
+                shadowRadius: 8,
+                elevation: 3,
+                flexDirection: "row",
+                alignItems: "center",
+                gap: 16,
+              }}
+            >
+              <View
+                style={{
+                  width: 44,
+                  height: 44,
+                  borderRadius: 22,
+                  backgroundColor: "rgba(107, 142, 78, 0.15)",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <Text style={{ fontSize: 22, fontWeight: "800", color: "#6B8E4E" }}>3</Text>
               </View>
-
-              <View style={{ flexDirection: "row", gap: 12 }}>
-                <Text style={{ fontSize: 20, color: "#6B8E4E" }}>3️⃣</Text>
-                <Text
-                  style={{
-                    flex: 1,
-                    fontSize: 14,
-                    color: "#6B8E4E",
-                    lineHeight: 20,
-                    fontWeight: "700",
-                  }}
-                >
-                  Tap stop when finished
-                </Text>
-              </View>
-
-              <View style={{ flexDirection: "row", gap: 12 }}>
-                <Text style={{ fontSize: 20, color: "#6B8E4E" }}>4️⃣</Text>
-                <Text
-                  style={{
-                    flex: 1,
-                    fontSize: 14,
-                    color: "#6B8E4E",
-                    lineHeight: 20,
-                    fontWeight: "700",
-                  }}
-                >
-                  Hit Fartify to transform your audio
-                </Text>
-              </View>
+              <Text
+                style={{
+                  flex: 1,
+                  fontSize: 15,
+                  color: "#6B8E4E",
+                  fontWeight: "700",
+                  lineHeight: 21,
+                }}
+              >
+                Hit Fartify to transform your audio
+              </Text>
             </View>
           </View>
 
           {/* Fartify Button */}
           {recordedUri && !isRecording && !fartifiedEvents && (
-            <Animated.View style={{ transform: [{ scale: buttonScale }] }}>
+            <Animated.View style={{ transform: [{ scale: buttonScale }], marginBottom: 28 }}>
               <Pressable
                 onPress={processFartify}
                 onPressIn={handleButtonPressIn}
@@ -592,21 +664,21 @@ export default function FartifyScreen() {
                 disabled={isProcessing}
                 style={{
                   backgroundColor: isProcessing
-                    ? "rgba(209, 213, 219, 0.8)"
+                    ? "rgba(209, 213, 219, 0.7)"
                     : "#C4A574",
-                  paddingVertical: 18,
-                  borderRadius: 20,
+                  paddingVertical: 20,
+                  borderRadius: 28,
                   alignItems: "center",
                   justifyContent: "center",
                   borderWidth: 2,
                   borderColor: isProcessing
-                    ? "rgba(229, 231, 235, 0.9)"
-                    : "rgba(255, 255, 255, 0.3)",
+                    ? "rgba(229, 231, 235, 0.8)"
+                    : "rgba(255, 255, 255, 0.35)",
                   shadowColor: isProcessing ? "#000" : "#C4A574",
-                  shadowOffset: { width: 0, height: 6 },
-                  shadowOpacity: isProcessing ? 0.08 : 0.3,
-                  shadowRadius: 12,
-                  elevation: 6,
+                  shadowOffset: { width: 0, height: 10 },
+                  shadowOpacity: isProcessing ? 0.06 : 0.3,
+                  shadowRadius: 16,
+                  elevation: 8,
                   overflow: "hidden",
                 }}
               >
@@ -617,9 +689,9 @@ export default function FartifyScreen() {
                       top: 0,
                       left: 0,
                       right: 0,
-                      height: "50%",
-                      backgroundColor: "rgba(255, 255, 255, 0.2)",
-                      borderRadius: 20,
+                      height: "45%",
+                      backgroundColor: "rgba(255, 255, 255, 0.25)",
+                      borderRadius: 28,
                     }}
                   />
                 )}
@@ -628,24 +700,49 @@ export default function FartifyScreen() {
                   style={{
                     flexDirection: "row",
                     alignItems: "center",
-                    gap: 10,
+                    gap: 12,
                   }}
                 >
-                  <Ionicons
-                    name="musical-notes"
-                    size={24}
-                    color={isProcessing ? "#9CA3AF" : "#FFF"}
-                  />
-                  <Text
-                    style={{
-                      color: isProcessing ? "#9CA3AF" : "#FFF",
-                      fontSize: 17,
-                      fontWeight: "700",
-                      letterSpacing: 0.3,
-                    }}
-                  >
-                    {isProcessing ? "Processing..." : "Fartify! 💨"}
-                  </Text>
+                  {isProcessing ? (
+                    <>
+                      <ActivityIndicator color="#FFF" size="small" />
+                      <Text
+                        style={{
+                          color: "#FFF",
+                          fontSize: 17,
+                          fontWeight: "800",
+                          letterSpacing: 0.4,
+                        }}
+                      >
+                        Processing...
+                      </Text>
+                    </>
+                  ) : (
+                    <>
+                      <View
+                        style={{
+                          width: 36,
+                          height: 36,
+                          borderRadius: 18,
+                          backgroundColor: "rgba(255, 255, 255, 0.2)",
+                          alignItems: "center",
+                          justifyContent: "center",
+                        }}
+                      >
+                        <Ionicons name="musical-notes" size={20} color="#FFF" />
+                      </View>
+                      <Text
+                        style={{
+                          color: "#FFF",
+                          fontSize: 17,
+                          fontWeight: "800",
+                          letterSpacing: 0.4,
+                        }}
+                      >
+                        Fartify! 💨
+                      </Text>
+                    </>
+                  )}
                 </View>
               </Pressable>
             </Animated.View>
@@ -655,13 +752,12 @@ export default function FartifyScreen() {
           {isProcessing && (
             <View
               style={{
-                backgroundColor: "rgba(196, 165, 116, 0.15)",
-                borderRadius: 16,
-                padding: 20,
-                marginTop: 12,
-                marginBottom: 12,
-                borderWidth: 1,
-                borderColor: "rgba(196, 165, 116, 0.3)",
+                backgroundColor: "rgba(196, 165, 116, 0.12)",
+                borderRadius: 24,
+                padding: 24,
+                marginBottom: 20,
+                borderWidth: 1.5,
+                borderColor: "rgba(196, 165, 116, 0.25)",
                 alignItems: "center",
               }}
             >
@@ -670,9 +766,10 @@ export default function FartifyScreen() {
                 style={{
                   fontSize: 15,
                   color: "#8B7355",
-                  fontWeight: "600",
-                  marginTop: 12,
+                  fontWeight: "700",
+                  marginTop: 14,
                   textAlign: "center",
+                  lineHeight: 22,
                 }}
               >
                 Analyzing audio, preparing fart synthesis...
@@ -682,14 +779,14 @@ export default function FartifyScreen() {
 
           {/* Result Playback Controls */}
           {fartifiedEvents && (
-            <View style={{ gap: 12 }}>
+            <View style={{ gap: 14 }}>
               <View
                 style={{
-                  backgroundColor: "rgba(107, 142, 78, 0.15)",
-                  borderRadius: 20,
-                  padding: 20,
-                  borderWidth: 2,
-                  borderColor: "rgba(107, 142, 78, 0.3)",
+                  backgroundColor: "rgba(107, 142, 78, 0.12)",
+                  borderRadius: 24,
+                  padding: 24,
+                  borderWidth: 1.5,
+                  borderColor: "rgba(107, 142, 78, 0.25)",
                 }}
               >
                 <View
@@ -697,15 +794,26 @@ export default function FartifyScreen() {
                     flexDirection: "row",
                     alignItems: "center",
                     justifyContent: "center",
-                    gap: 8,
+                    gap: 10,
                     marginBottom: 12,
                   }}
                 >
-                  <Ionicons name="checkmark-circle" size={28} color="#6B8E4E" />
+                  <View
+                    style={{
+                      width: 32,
+                      height: 32,
+                      borderRadius: 16,
+                      backgroundColor: "rgba(107, 142, 78, 0.2)",
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  >
+                    <Ionicons name="checkmark-circle" size={20} color="#6B8E4E" />
+                  </View>
                   <Text
                     style={{
                       fontSize: 18,
-                      fontWeight: "700",
+                      fontWeight: "800",
                       color: "#6B8E4E",
                     }}
                   >
@@ -714,29 +822,15 @@ export default function FartifyScreen() {
                 </View>
                 <Text
                   style={{
-                    fontSize: 13,
+                    fontSize: 14,
                     color: "#6B8E4E",
                     textAlign: "center",
-                    fontWeight: "600",
+                    fontWeight: "700",
                     opacity: 0.8,
-                    marginBottom: 8,
                   }}
                 >
                   {fartifiedEvents.length} fart notes generated
                 </Text>
-                {statusMessage && (
-                  <Text
-                    style={{
-                      fontSize: 11,
-                      color: "#6B8E4E",
-                      textAlign: "center",
-                      fontWeight: "600",
-                      opacity: 0.6,
-                    }}
-                  >
-                    {statusMessage}
-                  </Text>
-                )}
               </View>
 
               <Animated.View style={{ transform: [{ scale: buttonScale }] }}>
@@ -747,33 +841,56 @@ export default function FartifyScreen() {
                   disabled={isPlaying}
                   style={{
                     backgroundColor: isPlaying ? "rgba(107, 142, 78, 0.6)" : "#6B8E4E",
-                    paddingVertical: 18,
-                    borderRadius: 20,
+                    paddingVertical: 20,
+                    borderRadius: 28,
                     alignItems: "center",
                     justifyContent: "center",
                     borderWidth: 2,
-                    borderColor: "rgba(255, 255, 255, 0.3)",
+                    borderColor: "rgba(255, 255, 255, 0.35)",
                     shadowColor: "#6B8E4E",
-                    shadowOffset: { width: 0, height: 6 },
+                    shadowOffset: { width: 0, height: 10 },
                     shadowOpacity: 0.3,
-                    shadowRadius: 12,
-                    elevation: 6,
+                    shadowRadius: 16,
+                    elevation: 8,
+                    overflow: "hidden",
                   }}
                 >
                   <View
                     style={{
+                      position: "absolute",
+                      top: 0,
+                      left: 0,
+                      right: 0,
+                      height: "45%",
+                      backgroundColor: "rgba(255, 255, 255, 0.2)",
+                      borderRadius: 28,
+                    }}
+                  />
+                  <View
+                    style={{
                       flexDirection: "row",
                       alignItems: "center",
-                      gap: 10,
+                      gap: 12,
                     }}
                   >
-                    <Ionicons name="play" size={24} color="#FFF" />
+                    <View
+                      style={{
+                        width: 36,
+                        height: 36,
+                        borderRadius: 18,
+                        backgroundColor: "rgba(255, 255, 255, 0.2)",
+                        alignItems: "center",
+                        justifyContent: "center",
+                      }}
+                    >
+                      <Ionicons name="play" size={20} color="#FFF" />
+                    </View>
                     <Text
                       style={{
                         color: "#FFF",
                         fontSize: 17,
-                        fontWeight: "700",
-                        letterSpacing: 0.3,
+                        fontWeight: "800",
+                        letterSpacing: 0.4,
                       }}
                     >
                       {isPlaying ? "Playing..." : "Play Fartified Audio"}
@@ -789,24 +906,36 @@ export default function FartifyScreen() {
                   onPressOut={handleButtonPressOut}
                   style={{
                     backgroundColor: "#C4A574",
-                    paddingVertical: 16,
-                    borderRadius: 20,
+                    paddingVertical: 18,
+                    borderRadius: 26,
                     alignItems: "center",
                     justifyContent: "center",
                     borderWidth: 2,
-                    borderColor: "rgba(255, 255, 255, 0.3)",
+                    borderColor: "rgba(255, 255, 255, 0.35)",
                     shadowColor: "#C4A574",
-                    shadowOffset: { width: 0, height: 4 },
+                    shadowOffset: { width: 0, height: 8 },
                     shadowOpacity: 0.25,
-                    shadowRadius: 10,
-                    elevation: 5,
+                    shadowRadius: 14,
+                    elevation: 6,
+                    overflow: "hidden",
                   }}
                 >
                   <View
                     style={{
+                      position: "absolute",
+                      top: 0,
+                      left: 0,
+                      right: 0,
+                      height: "45%",
+                      backgroundColor: "rgba(255, 255, 255, 0.2)",
+                      borderRadius: 26,
+                    }}
+                  />
+                  <View
+                    style={{
                       flexDirection: "row",
                       alignItems: "center",
-                      gap: 8,
+                      gap: 10,
                     }}
                   >
                     <Ionicons name="save" size={22} color="#FFF" />
@@ -814,7 +943,8 @@ export default function FartifyScreen() {
                       style={{
                         color: "#FFF",
                         fontSize: 16,
-                        fontWeight: "700",
+                        fontWeight: "800",
+                        letterSpacing: 0.3,
                       }}
                     >
                       Save to Fart Locker
@@ -830,19 +960,24 @@ export default function FartifyScreen() {
                   onPressOut={handleButtonPressOut}
                   style={{
                     backgroundColor: "rgba(255, 255, 255, 0.7)",
-                    paddingVertical: 14,
-                    borderRadius: 20,
+                    paddingVertical: 16,
+                    borderRadius: 24,
                     alignItems: "center",
                     justifyContent: "center",
-                    borderWidth: 1,
+                    borderWidth: 1.5,
                     borderColor: "rgba(107, 142, 78, 0.3)",
+                    shadowColor: "#000",
+                    shadowOffset: { width: 0, height: 4 },
+                    shadowOpacity: 0.05,
+                    shadowRadius: 8,
+                    elevation: 3,
                   }}
                 >
                   <View
                     style={{
                       flexDirection: "row",
                       alignItems: "center",
-                      gap: 8,
+                      gap: 10,
                     }}
                   >
                     <Ionicons name="refresh" size={20} color="#6B8E4E" />
@@ -850,7 +985,7 @@ export default function FartifyScreen() {
                       style={{
                         color: "#6B8E4E",
                         fontSize: 15,
-                        fontWeight: "700",
+                        fontWeight: "800",
                       }}
                     >
                       Record Again
@@ -864,17 +999,17 @@ export default function FartifyScreen() {
           {/* Tips Card */}
           <View
             style={{
-              marginTop: 24,
-              backgroundColor: "rgba(255, 255, 255, 0.65)",
-              borderRadius: 20,
-              padding: 18,
-              borderWidth: 1,
-              borderColor: "rgba(255, 255, 255, 0.9)",
+              marginTop: 32,
+              backgroundColor: "rgba(255, 255, 255, 0.6)",
+              borderRadius: 26,
+              padding: 24,
+              borderWidth: 1.5,
+              borderColor: "rgba(255, 255, 255, 0.8)",
               shadowColor: "#000",
-              shadowOffset: { width: 0, height: 4 },
-              shadowOpacity: 0.06,
-              shadowRadius: 10,
-              elevation: 2,
+              shadowOffset: { width: 0, height: 8 },
+              shadowOpacity: 0.05,
+              shadowRadius: 14,
+              elevation: 4,
             }}
           >
             <View
@@ -882,13 +1017,46 @@ export default function FartifyScreen() {
                 flexDirection: "row",
                 alignItems: "center",
                 justifyContent: "center",
-                gap: 8,
-                marginBottom: 8,
+                gap: 10,
+                marginBottom: 12,
               }}
             >
-              <Ionicons name="sparkles" size={16} color="#6B8E4E" />
-              <Ionicons name="sparkles" size={20} color="#8BAC6B" />
-              <Ionicons name="sparkles" size={16} color="#6B8E4E" />
+              <View
+                style={{
+                  width: 28,
+                  height: 28,
+                  borderRadius: 14,
+                  backgroundColor: "rgba(139, 172, 107, 0.15)",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <Ionicons name="sparkles" size={14} color="#8BAC6B" />
+              </View>
+              <View
+                style={{
+                  width: 32,
+                  height: 32,
+                  borderRadius: 16,
+                  backgroundColor: "rgba(107, 142, 78, 0.2)",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <Ionicons name="sparkles" size={16} color="#6B8E4E" />
+              </View>
+              <View
+                style={{
+                  width: 28,
+                  height: 28,
+                  borderRadius: 14,
+                  backgroundColor: "rgba(139, 172, 107, 0.15)",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <Ionicons name="sparkles" size={14} color="#8BAC6B" />
+              </View>
             </View>
             <Text
               style={{
@@ -896,8 +1064,8 @@ export default function FartifyScreen() {
                 textAlign: "center",
                 fontWeight: "700",
                 color: "#6B8E4E",
-                lineHeight: 21,
-                letterSpacing: 0.2,
+                lineHeight: 22,
+                letterSpacing: 0.3,
               }}
             >
               Pro tip: Try singing a melody or{"\n"}speaking in different rhythms for hilarious results!
@@ -910,12 +1078,12 @@ export default function FartifyScreen() {
               position: "absolute",
               bottom: 20,
               right: 20,
-              opacity: 0.15,
+              opacity: 0.12,
             }}
           >
             <Image
               source={require("../../assets/image-1763692052.png")}
-              style={{ width: 80, height: 80 }}
+              style={{ width: 90, height: 90 }}
               resizeMode="contain"
             />
           </View>
