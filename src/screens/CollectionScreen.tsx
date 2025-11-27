@@ -87,24 +87,24 @@ export default function CollectionScreen() {
         end={{ x: 0.5, y: 1 }}
         style={{ flex: 1, paddingTop: insets.top }}
       >
-        {/* Radial Spotlight Behind Logo */}
+        {/* Soft Radial Glow */}
         <View
           style={{
             position: "absolute",
-            top: insets.top + 40,
+            top: insets.top + 60,
             left: "50%",
-            width: 300,
-            height: 300,
-            marginLeft: -150,
-            borderRadius: 150,
-            backgroundColor: "rgba(255, 243, 122, 0.3)",
+            width: 350,
+            height: 350,
+            marginLeft: -175,
+            borderRadius: 175,
+            backgroundColor: "rgba(255, 243, 122, 0.2)",
             opacity: 0.6,
           }}
         />
 
         {/* Header with Logo */}
-        <View style={{ paddingHorizontal: 0, paddingVertical: 12, alignItems: "center" }}>
-          <View style={{ width: "100%", paddingHorizontal: 16, alignItems: "center", marginBottom: 20 }}>
+        <View style={{ paddingHorizontal: 0, paddingVertical: 16, alignItems: "center" }}>
+          <View style={{ width: "100%", paddingHorizontal: 20, alignItems: "center", marginBottom: 24 }}>
             <Image
               source={require("../../assets/image-1764280803.png")}
               style={{ width: "95%", height: 240 }}
@@ -112,30 +112,41 @@ export default function CollectionScreen() {
             />
           </View>
 
-          {/* Glassy Stats Card */}
+          {/* Modern Glassmorphism Stats Card */}
           <View
             style={{
-              backgroundColor: "rgba(255, 255, 255, 0.7)",
-              paddingVertical: 10,
-              paddingHorizontal: 24,
-              borderRadius: 20,
-              borderWidth: 1,
-              borderColor: "rgba(255, 255, 255, 0.9)",
+              backgroundColor: "rgba(255, 255, 255, 0.65)",
+              paddingVertical: 14,
+              paddingHorizontal: 28,
+              borderRadius: 24,
+              borderWidth: 1.5,
+              borderColor: "rgba(255, 255, 255, 0.8)",
               shadowColor: "#000",
-              shadowOffset: { width: 0, height: 4 },
-              shadowOpacity: 0.08,
-              shadowRadius: 12,
-              elevation: 4,
+              shadowOffset: { width: 0, height: 8 },
+              shadowOpacity: 0.06,
+              shadowRadius: 16,
+              elevation: 6,
             }}
           >
-            <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-              <Ionicons name="cube-outline" size={18} color="#6B8E4E" />
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
+              <View
+                style={{
+                  width: 32,
+                  height: 32,
+                  borderRadius: 16,
+                  backgroundColor: "rgba(107, 142, 78, 0.15)",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <Ionicons name="cube-outline" size={18} color="#6B8E4E" />
+              </View>
               <Text
                 style={{
                   fontSize: 15,
-                  fontWeight: "600",
+                  fontWeight: "800",
                   color: "#6B8E4E",
-                  letterSpacing: 0.3,
+                  letterSpacing: 0.4,
                 }}
               >
                 {farts.length} fart{farts.length !== 1 ? "s" : ""} saved
@@ -148,29 +159,40 @@ export default function CollectionScreen() {
         {errorMessage ? (
           <View
             style={{
-              marginHorizontal: 20,
-              marginTop: 16,
-              backgroundColor: "rgba(254, 242, 242, 0.95)",
-              borderWidth: 1,
-              borderColor: "rgba(252, 165, 165, 0.5)",
-              borderRadius: 18,
-              padding: 16,
+              marginHorizontal: 24,
+              marginTop: 20,
+              backgroundColor: "rgba(254, 242, 242, 0.9)",
+              borderWidth: 1.5,
+              borderColor: "rgba(252, 165, 165, 0.4)",
+              borderRadius: 24,
+              padding: 20,
               flexDirection: "row",
               alignItems: "flex-start",
               shadowColor: "#EF4444",
-              shadowOffset: { width: 0, height: 4 },
-              shadowOpacity: 0.15,
-              shadowRadius: 10,
+              shadowOffset: { width: 0, height: 6 },
+              shadowOpacity: 0.12,
+              shadowRadius: 14,
               elevation: 4,
             }}
           >
-            <Ionicons name="alert-circle" size={22} color="#EF4444" />
-            <View style={{ flex: 1, marginLeft: 12 }}>
-              <Text style={{ fontSize: 14, color: "#DC2626", fontWeight: "500" }}>
+            <View
+              style={{
+                width: 36,
+                height: 36,
+                borderRadius: 18,
+                backgroundColor: "rgba(239, 68, 68, 0.15)",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              <Ionicons name="alert-circle" size={20} color="#EF4444" />
+            </View>
+            <View style={{ flex: 1, marginLeft: 14 }}>
+              <Text style={{ fontSize: 14, color: "#991B1B", fontWeight: "600", lineHeight: 20 }}>
                 {errorMessage}
               </Text>
-              <Pressable onPress={() => setErrorMessage(null)} style={{ marginTop: 8 }}>
-                <Text style={{ fontSize: 13, color: "#B91C1C", fontWeight: "600" }}>
+              <Pressable onPress={() => setErrorMessage(null)} style={{ marginTop: 10 }}>
+                <Text style={{ fontSize: 13, color: "#EF4444", fontWeight: "800" }}>
                   Dismiss
                 </Text>
               </Pressable>
@@ -180,29 +202,29 @@ export default function CollectionScreen() {
 
         {/* Collection Grid */}
         {farts.length === 0 ? (
-          <View style={{ flex: 1, alignItems: "center", justifyContent: "center", paddingVertical: 60 }}>
+          <View style={{ flex: 1, alignItems: "center", justifyContent: "center", paddingVertical: 60, paddingHorizontal: 40 }}>
             <View
               style={{
                 backgroundColor: "rgba(255, 255, 255, 0.6)",
                 borderRadius: 32,
-                padding: 40,
+                padding: 48,
                 alignItems: "center",
-                borderWidth: 1,
-                borderColor: "rgba(255, 255, 255, 0.9)",
+                borderWidth: 1.5,
+                borderColor: "rgba(255, 255, 255, 0.85)",
                 shadowColor: "#000",
-                shadowOffset: { width: 0, height: 8 },
+                shadowOffset: { width: 0, height: 12 },
                 shadowOpacity: 0.08,
-                shadowRadius: 16,
-                elevation: 6,
+                shadowRadius: 20,
+                elevation: 8,
               }}
             >
-              <Text style={{ fontSize: 72, marginBottom: 16 }}>💨</Text>
+              <Text style={{ fontSize: 72, marginBottom: 20 }}>💨</Text>
               <Text
                 style={{
                   fontSize: 22,
-                  fontWeight: "700",
+                  fontWeight: "800",
                   color: "#6B8E4E",
-                  marginBottom: 8,
+                  marginBottom: 10,
                   letterSpacing: 0.5,
                 }}
               >
@@ -213,16 +235,50 @@ export default function CollectionScreen() {
                   fontSize: 15,
                   color: "#6B8E4E",
                   textAlign: "center",
-                  lineHeight: 22,
+                  lineHeight: 24,
                   opacity: 0.8,
+                  fontWeight: "600",
                 }}
               >
                 Generate your first fart sound{"\n"}to start your collection
               </Text>
-              <View style={{ marginTop: 12, flexDirection: "row", gap: 6 }}>
-                <Ionicons name="sparkles" size={16} color="#6B8E4E" />
-                <Ionicons name="sparkles" size={20} color="#8BAC6B" />
-                <Ionicons name="sparkles" size={16} color="#6B8E4E" />
+              <View style={{ marginTop: 16, flexDirection: "row", gap: 10 }}>
+                <View
+                  style={{
+                    width: 28,
+                    height: 28,
+                    borderRadius: 14,
+                    backgroundColor: "rgba(139, 172, 107, 0.15)",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <Ionicons name="sparkles" size={14} color="#8BAC6B" />
+                </View>
+                <View
+                  style={{
+                    width: 32,
+                    height: 32,
+                    borderRadius: 16,
+                    backgroundColor: "rgba(107, 142, 78, 0.2)",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <Ionicons name="sparkles" size={16} color="#6B8E4E" />
+                </View>
+                <View
+                  style={{
+                    width: 28,
+                    height: 28,
+                    borderRadius: 14,
+                    backgroundColor: "rgba(139, 172, 107, 0.15)",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <Ionicons name="sparkles" size={14} color="#8BAC6B" />
+                </View>
               </View>
             </View>
           </View>
@@ -232,11 +288,11 @@ export default function CollectionScreen() {
             renderItem={({ item: fart }) => <FartCard fart={fart} onPlay={handlePlayFart} onEdit={handleEditFart} onShare={handleShareFart} />}
             keyExtractor={(item) => item.id}
             numColumns={3}
-            estimatedItemSize={220}
+            estimatedItemSize={240}
             contentContainerStyle={{
-              paddingHorizontal: 16,
-              paddingTop: 20,
-              paddingBottom: insets.bottom + 20,
+              paddingHorizontal: 20,
+              paddingTop: 28,
+              paddingBottom: insets.bottom + 28,
             }}
           />
         )}
@@ -250,7 +306,7 @@ export default function CollectionScreen() {
   );
 }
 
-// Fart Card Component with Microinteractions
+// Fart Card Component with Enhanced Microinteractions
 function FartCard({
   fart,
   onPlay,
@@ -266,10 +322,10 @@ function FartCard({
 
   const handlePressIn = () => {
     Animated.spring(scaleAnim, {
-      toValue: 0.92,
+      toValue: 0.94,
       useNativeDriver: true,
-      tension: 150,
-      friction: 8,
+      tension: 180,
+      friction: 10,
     }).start();
   };
 
@@ -277,8 +333,8 @@ function FartCard({
     Animated.spring(scaleAnim, {
       toValue: 1,
       useNativeDriver: true,
-      tension: 150,
-      friction: 8,
+      tension: 180,
+      friction: 10,
     }).start();
   };
 
@@ -286,14 +342,14 @@ function FartCard({
     <View
       style={{
         flex: 1,
-        paddingVertical: 20,
+        paddingVertical: 12,
         paddingHorizontal: 6,
         alignItems: "center",
         justifyContent: "flex-start",
       }}
     >
       <Animated.View style={{ transform: [{ scale: scaleAnim }], width: "100%" }}>
-        {/* Main Fart Button - Glassy Gel Style */}
+        {/* Main Fart Button - Modern Glass Card */}
         <View style={{ alignItems: "center" }}>
           <Pressable
             onPress={() => onPlay(fart)}
@@ -301,35 +357,35 @@ function FartCard({
             onPressIn={handlePressIn}
             onPressOut={handlePressOut}
             style={{
-              width: 100,
-              height: 100,
-              borderRadius: 22,
+              width: 110,
+              height: 110,
+              borderRadius: 26,
               alignItems: "center",
               justifyContent: "center",
               backgroundColor: fart.color,
               borderWidth: 2,
-              borderColor: "rgba(255, 255, 255, 0.4)",
+              borderColor: "rgba(255, 255, 255, 0.35)",
               shadowColor: "#000",
-              shadowOffset: { width: 0, height: 6 },
+              shadowOffset: { width: 0, height: 8 },
               shadowOpacity: 0.15,
-              shadowRadius: 12,
+              shadowRadius: 14,
               elevation: 8,
               overflow: "hidden",
             }}
           >
-            {/* Inner Glow Effect */}
+            {/* Glossy Top Highlight */}
             <View
               style={{
                 position: "absolute",
                 top: 0,
                 left: 0,
                 right: 0,
-                height: "50%",
+                height: "45%",
                 backgroundColor: "rgba(255, 255, 255, 0.25)",
-                borderRadius: 22,
+                borderRadius: 26,
               }}
             />
-            <Text style={{ fontSize: 52 }}>💨</Text>
+            <Text style={{ fontSize: 56 }}>💨</Text>
           </Pressable>
 
           {/* Fart Name */}
@@ -337,37 +393,38 @@ function FartCard({
             numberOfLines={2}
             style={{
               fontSize: 13,
-              fontWeight: "600",
+              fontWeight: "700",
               color: "#6B8E4E",
-              marginTop: 10,
+              marginTop: 12,
               textAlign: "center",
               width: "100%",
               paddingHorizontal: 4,
-              letterSpacing: 0.2,
-              minHeight: 36,
+              letterSpacing: 0.3,
+              minHeight: 38,
+              lineHeight: 18,
             }}
           >
             {fart.name}
           </Text>
 
-          {/* Action Buttons - Glassy Style */}
-          <View style={{ flexDirection: "row", justifyContent: "center", marginTop: 12, gap: 8 }}>
+          {/* Action Buttons - Modern Glass Pills */}
+          <View style={{ flexDirection: "row", justifyContent: "center", marginTop: 10, gap: 8 }}>
             <Pressable
               onPress={() => onEdit(fart)}
               style={{
-                width: 36,
-                height: 36,
-                backgroundColor: "rgba(255, 255, 255, 0.8)",
-                borderRadius: 10,
+                width: 38,
+                height: 38,
+                backgroundColor: "rgba(255, 255, 255, 0.75)",
+                borderRadius: 12,
                 alignItems: "center",
                 justifyContent: "center",
                 borderWidth: 1,
-                borderColor: "rgba(255, 255, 255, 0.9)",
+                borderColor: "rgba(255, 255, 255, 0.85)",
                 shadowColor: "#000",
-                shadowOffset: { width: 0, height: 2 },
-                shadowOpacity: 0.08,
-                shadowRadius: 6,
-                elevation: 2,
+                shadowOffset: { width: 0, height: 4 },
+                shadowOpacity: 0.06,
+                shadowRadius: 8,
+                elevation: 3,
               }}
             >
               <Ionicons name="create-outline" size={18} color="#6B8E4E" />
@@ -375,19 +432,19 @@ function FartCard({
             <Pressable
               onPress={() => onShare(fart)}
               style={{
-                width: 36,
-                height: 36,
-                backgroundColor: "rgba(255, 255, 255, 0.8)",
-                borderRadius: 10,
+                width: 38,
+                height: 38,
+                backgroundColor: "rgba(255, 255, 255, 0.75)",
+                borderRadius: 12,
                 alignItems: "center",
                 justifyContent: "center",
                 borderWidth: 1,
-                borderColor: "rgba(255, 255, 255, 0.9)",
+                borderColor: "rgba(255, 255, 255, 0.85)",
                 shadowColor: "#000",
-                shadowOffset: { width: 0, height: 2 },
-                shadowOpacity: 0.08,
-                shadowRadius: 6,
-                elevation: 2,
+                shadowOffset: { width: 0, height: 4 },
+                shadowOpacity: 0.06,
+                shadowRadius: 8,
+                elevation: 3,
               }}
             >
               <Ionicons name="share-social-outline" size={18} color="#6B8E4E" />
@@ -492,169 +549,191 @@ function EditFartModal({ fart, onClose }: EditFartModalProps) {
             flexDirection: "row",
             alignItems: "center",
             justifyContent: "space-between",
-            paddingHorizontal: 20,
-            paddingVertical: 16,
-            backgroundColor: "rgba(255, 255, 255, 0.7)",
-            borderBottomWidth: 1,
-            borderBottomColor: "rgba(255, 255, 255, 0.5)",
+            paddingHorizontal: 24,
+            paddingVertical: 18,
+            backgroundColor: "rgba(255, 255, 255, 0.65)",
+            borderBottomWidth: 1.5,
+            borderBottomColor: "rgba(255, 255, 255, 0.6)",
           }}
         >
           <Pressable onPress={onClose}>
-            <Text style={{ fontSize: 16, color: "#6B8E4E", fontWeight: "600" }}>
+            <Text style={{ fontSize: 16, color: "#6B8E4E", fontWeight: "700" }}>
               Cancel
             </Text>
           </Pressable>
-          <Text style={{ fontSize: 18, fontWeight: "700", color: "#6B8E4E", letterSpacing: 0.3 }}>
+          <Text style={{ fontSize: 18, fontWeight: "800", color: "#6B8E4E", letterSpacing: 0.4 }}>
             Edit Fart
           </Text>
           <Pressable onPress={handleSave}>
-            <Text style={{ fontSize: 16, color: "#6B8E4E", fontWeight: "700" }}>
+            <Text style={{ fontSize: 16, color: "#6B8E4E", fontWeight: "800" }}>
               Save
             </Text>
           </Pressable>
         </View>
 
-        <ScrollView style={{ flex: 1, paddingHorizontal: 20, paddingVertical: 24 }}>
+        <ScrollView style={{ flex: 1, paddingHorizontal: 24, paddingVertical: 28 }}>
           {/* Preview */}
-          <View style={{ alignItems: "center", marginBottom: 32 }}>
+          <View style={{ alignItems: "center", marginBottom: 36 }}>
             <View
               style={{
-                width: 140,
-                height: 140,
-                borderRadius: 32,
+                width: 150,
+                height: 150,
+                borderRadius: 36,
                 alignItems: "center",
                 justifyContent: "center",
-                marginBottom: 20,
+                marginBottom: 24,
                 backgroundColor: color,
                 borderWidth: 2,
-                borderColor: "rgba(255, 255, 255, 0.4)",
+                borderColor: "rgba(255, 255, 255, 0.35)",
                 shadowColor: "#000",
-                shadowOffset: { width: 0, height: 8 },
+                shadowOffset: { width: 0, height: 12 },
                 shadowOpacity: 0.2,
-                shadowRadius: 16,
-                elevation: 10,
+                shadowRadius: 20,
+                elevation: 12,
                 overflow: "hidden",
               }}
             >
-              {/* Inner Glow */}
+              {/* Glossy Highlight */}
               <View
                 style={{
                   position: "absolute",
                   top: 0,
                   left: 0,
                   right: 0,
-                  height: "50%",
+                  height: "45%",
                   backgroundColor: "rgba(255, 255, 255, 0.25)",
-                  borderRadius: 32,
+                  borderRadius: 36,
                 }}
               />
-              <Text style={{ fontSize: 80 }}>💨</Text>
+              <Text style={{ fontSize: 84 }}>💨</Text>
             </View>
 
-            {/* Preview Button - Glossy Gel Style */}
+            {/* Preview Button - Modern Pill */}
             <Pressable
               onPress={handlePreview}
               style={{
                 backgroundColor: "#C4A574",
-                paddingHorizontal: 32,
-                paddingVertical: 14,
-                borderRadius: 18,
+                paddingHorizontal: 36,
+                paddingVertical: 16,
+                borderRadius: 24,
                 borderWidth: 2,
-                borderColor: "rgba(255, 255, 255, 0.3)",
+                borderColor: "rgba(255, 255, 255, 0.35)",
                 shadowColor: "#C4A574",
-                shadowOffset: { width: 0, height: 6 },
+                shadowOffset: { width: 0, height: 8 },
                 shadowOpacity: 0.3,
-                shadowRadius: 12,
+                shadowRadius: 14,
                 elevation: 6,
                 overflow: "hidden",
               }}
             >
-              {/* Inner highlight */}
+              {/* Glossy highlight */}
               <View
                 style={{
                   position: "absolute",
                   top: 0,
                   left: 0,
                   right: 0,
-                  height: "50%",
-                  backgroundColor: "rgba(255, 255, 255, 0.2)",
-                  borderRadius: 18,
+                  height: "45%",
+                  backgroundColor: "rgba(255, 255, 255, 0.25)",
+                  borderRadius: 24,
                 }}
               />
-              <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-                <Ionicons name="play" size={18} color="#FFF" />
-                <Text style={{ color: "#FFF", fontWeight: "700", fontSize: 16, letterSpacing: 0.3 }}>
+              <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
+                <View
+                  style={{
+                    width: 32,
+                    height: 32,
+                    borderRadius: 16,
+                    backgroundColor: "rgba(255, 255, 255, 0.2)",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <Ionicons name="play" size={16} color="#FFF" />
+                </View>
+                <Text style={{ color: "#FFF", fontWeight: "800", fontSize: 16, letterSpacing: 0.4 }}>
                   Preview Sound
                 </Text>
               </View>
             </Pressable>
           </View>
 
-          {/* Name Input - Glassy Card */}
-          <View style={{ marginBottom: 24 }}>
-            <Text style={{ fontSize: 14, fontWeight: "600", color: "#6B8E4E", marginBottom: 10 }}>
+          {/* Name Input - Modern Glass Card */}
+          <View style={{ marginBottom: 28 }}>
+            <Text style={{ fontSize: 14, fontWeight: "700", color: "#6B8E4E", marginBottom: 12, letterSpacing: 0.3 }}>
               Name
             </Text>
             <View
               style={{
                 backgroundColor: isFocused
-                  ? "rgba(255, 255, 255, 0.95)"
-                  : "rgba(255, 255, 255, 0.7)",
+                  ? "rgba(255, 255, 255, 0.92)"
+                  : "rgba(255, 255, 255, 0.75)",
                 borderWidth: 2,
                 borderColor: isFocused
-                  ? "rgba(107, 142, 78, 0.5)"
-                  : "rgba(255, 255, 255, 0.9)",
-                borderRadius: 16,
-                paddingHorizontal: 16,
-                paddingVertical: 14,
+                  ? "rgba(107, 142, 78, 0.4)"
+                  : "rgba(255, 255, 255, 0.85)",
+                borderRadius: 20,
+                paddingHorizontal: 20,
+                paddingVertical: 16,
                 shadowColor: isFocused ? "#6B8E4E" : "#000",
-                shadowOffset: { width: 0, height: isFocused ? 6 : 4 },
-                shadowOpacity: isFocused ? 0.2 : 0.08,
-                shadowRadius: isFocused ? 12 : 8,
+                shadowOffset: { width: 0, height: isFocused ? 8 : 4 },
+                shadowOpacity: isFocused ? 0.15 : 0.06,
+                shadowRadius: isFocused ? 14 : 10,
                 elevation: isFocused ? 6 : 3,
               }}
             >
-              <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
-                <Ionicons name="cloud-outline" size={20} color="#6B8E4E" />
+              <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
+                <View
+                  style={{
+                    width: 36,
+                    height: 36,
+                    borderRadius: 18,
+                    backgroundColor: "rgba(107, 142, 78, 0.12)",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <Ionicons name="cloud-outline" size={20} color="#6B8E4E" />
+                </View>
                 <TextInput
                   value={name}
                   onChangeText={setName}
                   placeholder="Fart name"
-                  placeholderTextColor="rgba(107, 142, 78, 0.4)"
+                  placeholderTextColor="rgba(107, 142, 78, 0.35)"
                   onFocus={() => setIsFocused(true)}
                   onBlur={() => setIsFocused(false)}
                   style={{
                     flex: 1,
                     fontSize: 16,
                     color: "#6B8E4E",
-                    fontWeight: "500",
+                    fontWeight: "600",
                   }}
                 />
               </View>
             </View>
           </View>
 
-          {/* Color Picker - Glassy Card */}
-          <View style={{ marginBottom: 24 }}>
-            <Text style={{ fontSize: 14, fontWeight: "600", color: "#6B8E4E", marginBottom: 10 }}>
+          {/* Color Picker - Glass Card */}
+          <View style={{ marginBottom: 28 }}>
+            <Text style={{ fontSize: 14, fontWeight: "700", color: "#6B8E4E", marginBottom: 12, letterSpacing: 0.3 }}>
               Color
             </Text>
             <View
               style={{
                 backgroundColor: "rgba(255, 255, 255, 0.7)",
-                borderRadius: 20,
-                padding: 16,
-                borderWidth: 1,
-                borderColor: "rgba(255, 255, 255, 0.9)",
+                borderRadius: 24,
+                padding: 20,
+                borderWidth: 1.5,
+                borderColor: "rgba(255, 255, 255, 0.85)",
                 shadowColor: "#000",
-                shadowOffset: { width: 0, height: 4 },
-                shadowOpacity: 0.08,
-                shadowRadius: 10,
-                elevation: 3,
+                shadowOffset: { width: 0, height: 6 },
+                shadowOpacity: 0.06,
+                shadowRadius: 12,
+                elevation: 4,
               }}
             >
               {opacityLevels.map((opacity, rowIndex) => (
-                <View key={rowIndex} style={{ flexDirection: "row", marginBottom: 8 }}>
+                <View key={rowIndex} style={{ flexDirection: "row", marginBottom: rowIndex === opacityLevels.length - 1 ? 0 : 10 }}>
                   {baseColors.map((baseColor) => {
                     const colorWithOpacity = hexToRgba(baseColor, opacity);
                     const isSelected = colorsMatch(color, colorWithOpacity);
@@ -667,35 +746,35 @@ function EditFartModal({ fart, onClose }: EditFartModalProps) {
                           flex: 1,
                           aspectRatio: 1,
                           marginHorizontal: 3,
-                          borderRadius: 10,
+                          borderRadius: 12,
                           alignItems: "center",
                           justifyContent: "center",
                           backgroundColor: colorWithOpacity,
-                          borderWidth: isSelected ? 2 : 0,
+                          borderWidth: isSelected ? 3 : 0,
                           borderColor: "#78350F",
                           shadowColor: isSelected ? "#000" : "transparent",
-                          shadowOffset: { width: 0, height: 2 },
-                          shadowOpacity: 0.15,
-                          shadowRadius: 4,
-                          elevation: isSelected ? 3 : 0,
+                          shadowOffset: { width: 0, height: 4 },
+                          shadowOpacity: 0.2,
+                          shadowRadius: 6,
+                          elevation: isSelected ? 4 : 0,
                         }}
                       >
                         {isSelected && (
                           <View
                             style={{
-                              width: 24,
-                              height: 24,
-                              borderRadius: 12,
-                              backgroundColor: "rgba(255, 255, 255, 0.4)",
+                              width: 26,
+                              height: 26,
+                              borderRadius: 13,
+                              backgroundColor: "rgba(255, 255, 255, 0.5)",
                               alignItems: "center",
                               justifyContent: "center",
                             }}
                           >
                             <View
                               style={{
-                                width: 12,
-                                height: 12,
-                                borderRadius: 6,
+                                width: 14,
+                                height: 14,
+                                borderRadius: 7,
                                 backgroundColor: "#FFF",
                               }}
                             />
@@ -709,23 +788,23 @@ function EditFartModal({ fart, onClose }: EditFartModalProps) {
             </View>
           </View>
 
-          {/* Effects - Glassy Card */}
-          <View style={{ marginBottom: 24 }}>
-            <Text style={{ fontSize: 14, fontWeight: "600", color: "#6B8E4E", marginBottom: 10 }}>
+          {/* Effects - Glass Card */}
+          <View style={{ marginBottom: 28 }}>
+            <Text style={{ fontSize: 14, fontWeight: "700", color: "#6B8E4E", marginBottom: 12, letterSpacing: 0.3 }}>
               Sound Effects
             </Text>
             <View
               style={{
                 backgroundColor: "rgba(255, 255, 255, 0.7)",
-                borderRadius: 20,
-                padding: 20,
-                borderWidth: 1,
-                borderColor: "rgba(255, 255, 255, 0.9)",
+                borderRadius: 24,
+                padding: 24,
+                borderWidth: 1.5,
+                borderColor: "rgba(255, 255, 255, 0.85)",
                 shadowColor: "#000",
-                shadowOffset: { width: 0, height: 4 },
-                shadowOpacity: 0.08,
-                shadowRadius: 10,
-                elevation: 3,
+                shadowOffset: { width: 0, height: 6 },
+                shadowOpacity: 0.06,
+                shadowRadius: 12,
+                elevation: 4,
               }}
             >
               {/* Pitch */}
@@ -766,17 +845,17 @@ function EditFartModal({ fart, onClose }: EditFartModalProps) {
             onPress={handleDelete}
             style={{
               backgroundColor: "#EF4444",
-              paddingVertical: 16,
-              borderRadius: 18,
+              paddingVertical: 18,
+              borderRadius: 24,
               alignItems: "center",
               marginTop: 8,
               marginBottom: 40,
               borderWidth: 2,
-              borderColor: "rgba(255, 255, 255, 0.3)",
+              borderColor: "rgba(255, 255, 255, 0.35)",
               shadowColor: "#EF4444",
-              shadowOffset: { width: 0, height: 6 },
+              shadowOffset: { width: 0, height: 8 },
               shadowOpacity: 0.3,
-              shadowRadius: 12,
+              shadowRadius: 14,
               elevation: 6,
               overflow: "hidden",
             }}
@@ -787,14 +866,25 @@ function EditFartModal({ fart, onClose }: EditFartModalProps) {
                 top: 0,
                 left: 0,
                 right: 0,
-                height: "50%",
-                backgroundColor: "rgba(255, 255, 255, 0.15)",
-                borderRadius: 18,
+                height: "45%",
+                backgroundColor: "rgba(255, 255, 255, 0.2)",
+                borderRadius: 24,
               }}
             />
-            <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-              <Ionicons name="trash-outline" size={20} color="#FFF" />
-              <Text style={{ color: "#FFF", fontWeight: "700", fontSize: 16, letterSpacing: 0.3 }}>
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
+              <View
+                style={{
+                  width: 32,
+                  height: 32,
+                  borderRadius: 16,
+                  backgroundColor: "rgba(255, 255, 255, 0.2)",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <Ionicons name="trash-outline" size={18} color="#FFF" />
+              </View>
+              <Text style={{ color: "#FFF", fontWeight: "800", fontSize: 16, letterSpacing: 0.4 }}>
                 Delete Fart
               </Text>
             </View>
@@ -824,10 +914,10 @@ function EffectSlider({
   isLast?: boolean;
 }) {
   return (
-    <View style={{ marginBottom: isLast ? 0 : 20 }}>
-      <View style={{ flexDirection: "row", justifyContent: "space-between", marginBottom: 10 }}>
-        <Text style={{ fontSize: 14, color: "#6B8E4E", fontWeight: "500" }}>{label}</Text>
-        <Text style={{ fontSize: 14, fontWeight: "700", color: "#6B8E4E" }}>
+    <View style={{ marginBottom: isLast ? 0 : 24 }}>
+      <View style={{ flexDirection: "row", justifyContent: "space-between", marginBottom: 12 }}>
+        <Text style={{ fontSize: 14, color: "#6B8E4E", fontWeight: "600" }}>{label}</Text>
+        <Text style={{ fontSize: 14, fontWeight: "800", color: "#6B8E4E" }}>
           {displayValue}
         </Text>
       </View>
@@ -835,14 +925,14 @@ function EffectSlider({
         <Pressable
           onPress={onDecrement}
           style={{
-            width: 42,
-            height: 42,
-            backgroundColor: "rgba(107, 142, 78, 0.15)",
-            borderRadius: 12,
+            width: 44,
+            height: 44,
+            backgroundColor: "rgba(107, 142, 78, 0.12)",
+            borderRadius: 14,
             alignItems: "center",
             justifyContent: "center",
             borderWidth: 1,
-            borderColor: "rgba(107, 142, 78, 0.3)",
+            borderColor: "rgba(107, 142, 78, 0.25)",
           }}
         >
           <Ionicons name="remove" size={22} color="#6B8E4E" />
@@ -850,9 +940,9 @@ function EffectSlider({
         <View
           style={{
             flex: 1,
-            height: 8,
+            height: 10,
             backgroundColor: "rgba(107, 142, 78, 0.15)",
-            borderRadius: 4,
+            borderRadius: 5,
             overflow: "hidden",
           }}
         >
@@ -861,21 +951,21 @@ function EffectSlider({
               width: `${progress}%`,
               height: "100%",
               backgroundColor: "#6B8E4E",
-              borderRadius: 4,
+              borderRadius: 5,
             }}
           />
         </View>
         <Pressable
           onPress={onIncrement}
           style={{
-            width: 42,
-            height: 42,
-            backgroundColor: "rgba(107, 142, 78, 0.15)",
-            borderRadius: 12,
+            width: 44,
+            height: 44,
+            backgroundColor: "rgba(107, 142, 78, 0.12)",
+            borderRadius: 14,
             alignItems: "center",
             justifyContent: "center",
             borderWidth: 1,
-            borderColor: "rgba(107, 142, 78, 0.3)",
+            borderColor: "rgba(107, 142, 78, 0.25)",
           }}
         >
           <Ionicons name="add" size={22} color="#6B8E4E" />
