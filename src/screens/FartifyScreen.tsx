@@ -424,11 +424,6 @@ export default function FartifyScreen() {
                   justifyContent: "center",
                   borderWidth: 5,
                   borderColor: "rgba(255, 255, 255, 0.35)",
-                  shadowColor: isRecording ? "#EF4444" : "#6B8E4E",
-                  shadowOffset: { width: 0, height: 12 },
-                  shadowOpacity: 0.35,
-                  shadowRadius: 24,
-                  elevation: 12,
                   overflow: "hidden",
                 }}
               >
