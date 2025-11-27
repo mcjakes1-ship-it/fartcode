@@ -18,6 +18,7 @@ import useFartStore, { FartSound } from "../state/fartStore";
 import { playSound } from "../utils/audioUtils";
 import { playPitchAwareFartifiedSequence } from "../api/fartify-pitch-aware";
 import * as Sharing from "expo-sharing";
+import * as FileSystem from "expo-file-system";
 
 export default function CollectionScreen() {
   const insets = useSafeAreaInsets();
@@ -66,6 +67,14 @@ export default function CollectionScreen() {
 
   const handleShareFart = async (fart: FartSound) => {
     try {
+      // Check if the file exists before trying to share
+      const fileInfo = await FileSystem.getInfoAsync(fart.audioUri);
+
+      if (!fileInfo.exists) {
+        setErrorMessage(`Cannot share ${fart.name}: File not found. This fart may have been created with an older version of the app. Try deleting and recreating it.`);
+        return;
+      }
+
       const isAvailable = await Sharing.isAvailableAsync();
       if (isAvailable) {
         await Sharing.shareAsync(fart.audioUri, {
@@ -76,6 +85,7 @@ export default function CollectionScreen() {
       }
     } catch (error) {
       console.error("Error sharing fart:", error);
+      setErrorMessage(`Failed to share ${fart.name}. The file may be corrupted or inaccessible.`);
     }
   };
 

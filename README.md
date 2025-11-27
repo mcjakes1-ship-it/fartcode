@@ -137,9 +137,11 @@ Clean, modern interface following Apple's Human Interface Guidelines:
 
 **Audio Playback Bug Fix (2025-11-27):**
 - Fixed "Audio file not found" error when playing saved database/library sounds from collection
+- Fixed "Error sharing fart" when trying to share farts with invalid/missing file paths
 - Implemented permanent storage for database and library sounds using FileSystem.copyAsync()
 - Database and library sounds are now copied to FileSystem.documentDirectory when saved to collection
 - All saved farts now use persistent file paths that survive app restarts
+- Added file existence validation before sharing with helpful error messages
 
 **Fartify-Melodic Integration (2025-11-21):**
 - **Upgraded to Supabase fartify-melodic edge function** for advanced audio processing
