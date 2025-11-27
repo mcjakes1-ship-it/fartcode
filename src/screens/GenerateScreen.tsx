@@ -112,7 +112,7 @@ export default function GenerateScreen() {
       // PRIORITY 1: Try pitch-based fart database with keywords (best for bass/frequency matching)
       const databaseMatch = selectFartByDescription(description);
       if (databaseMatch) {
-        // Use database sound
+        // Use database sound - databaseMatch is a require() object, pass it directly
         const { sound } = await Audio.Sound.createAsync(databaseMatch);
         const status = await sound.getStatusAsync();
 
