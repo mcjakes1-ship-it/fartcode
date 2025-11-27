@@ -502,6 +502,100 @@ export default function FartifyScreen() {
             )}
           </View>
 
+          {/* Fartify Button */}
+          {recordedUri && !isRecording && !fartifiedEvents && (
+            <Animated.View style={{ transform: [{ scale: buttonScale }], marginBottom: 28 }}>
+              <Pressable
+                onPress={processFartify}
+                onPressIn={handleButtonPressIn}
+                onPressOut={handleButtonPressOut}
+                disabled={isProcessing}
+                style={{
+                  backgroundColor: isProcessing
+                    ? "rgba(209, 213, 219, 0.7)"
+                    : "#C4A574",
+                  paddingVertical: 20,
+                  borderRadius: 28,
+                  alignItems: "center",
+                  justifyContent: "center",
+                  borderWidth: 2,
+                  borderColor: isProcessing
+                    ? "rgba(229, 231, 235, 0.8)"
+                    : "rgba(255, 255, 255, 0.35)",
+                  shadowColor: isProcessing ? "#000" : "#C4A574",
+                  shadowOffset: { width: 0, height: 10 },
+                  shadowOpacity: isProcessing ? 0.06 : 0.3,
+                  shadowRadius: 16,
+                  elevation: 8,
+                  overflow: "hidden",
+                }}
+              >
+                {!isProcessing && (
+                  <View
+                    style={{
+                      position: "absolute",
+                      top: 0,
+                      left: 0,
+                      right: 0,
+                      height: "45%",
+                      backgroundColor: "rgba(255, 255, 255, 0.25)",
+                      borderRadius: 28,
+                    }}
+                  />
+                )}
+
+                <View
+                  style={{
+                    flexDirection: "row",
+                    alignItems: "center",
+                    gap: 12,
+                  }}
+                >
+                  {isProcessing ? (
+                    <>
+                      <ActivityIndicator color="#FFF" size="small" />
+                      <Text
+                        style={{
+                          color: "#FFF",
+                          fontSize: 17,
+                          fontWeight: "800",
+                          letterSpacing: 0.4,
+                        }}
+                      >
+                        Processing...
+                      </Text>
+                    </>
+                  ) : (
+                    <>
+                      <View
+                        style={{
+                          width: 36,
+                          height: 36,
+                          borderRadius: 18,
+                          backgroundColor: "rgba(255, 255, 255, 0.2)",
+                          alignItems: "center",
+                          justifyContent: "center",
+                        }}
+                      >
+                        <Ionicons name="musical-notes" size={20} color="#FFF" />
+                      </View>
+                      <Text
+                        style={{
+                          color: "#FFF",
+                          fontSize: 17,
+                          fontWeight: "800",
+                          letterSpacing: 0.4,
+                        }}
+                      >
+                        Fartify! 💨
+                      </Text>
+                    </>
+                  )}
+                </View>
+              </Pressable>
+            </Animated.View>
+          )}
+
           {/* 3-Step Instructions - Simplified Cards */}
           <View style={{ marginBottom: 32, gap: 12 }}>
             {/* Step 1 */}
@@ -636,100 +730,6 @@ export default function FartifyScreen() {
               </Text>
             </View>
           </View>
-
-          {/* Fartify Button */}
-          {recordedUri && !isRecording && !fartifiedEvents && (
-            <Animated.View style={{ transform: [{ scale: buttonScale }], marginBottom: 28 }}>
-              <Pressable
-                onPress={processFartify}
-                onPressIn={handleButtonPressIn}
-                onPressOut={handleButtonPressOut}
-                disabled={isProcessing}
-                style={{
-                  backgroundColor: isProcessing
-                    ? "rgba(209, 213, 219, 0.7)"
-                    : "#C4A574",
-                  paddingVertical: 20,
-                  borderRadius: 28,
-                  alignItems: "center",
-                  justifyContent: "center",
-                  borderWidth: 2,
-                  borderColor: isProcessing
-                    ? "rgba(229, 231, 235, 0.8)"
-                    : "rgba(255, 255, 255, 0.35)",
-                  shadowColor: isProcessing ? "#000" : "#C4A574",
-                  shadowOffset: { width: 0, height: 10 },
-                  shadowOpacity: isProcessing ? 0.06 : 0.3,
-                  shadowRadius: 16,
-                  elevation: 8,
-                  overflow: "hidden",
-                }}
-              >
-                {!isProcessing && (
-                  <View
-                    style={{
-                      position: "absolute",
-                      top: 0,
-                      left: 0,
-                      right: 0,
-                      height: "45%",
-                      backgroundColor: "rgba(255, 255, 255, 0.25)",
-                      borderRadius: 28,
-                    }}
-                  />
-                )}
-
-                <View
-                  style={{
-                    flexDirection: "row",
-                    alignItems: "center",
-                    gap: 12,
-                  }}
-                >
-                  {isProcessing ? (
-                    <>
-                      <ActivityIndicator color="#FFF" size="small" />
-                      <Text
-                        style={{
-                          color: "#FFF",
-                          fontSize: 17,
-                          fontWeight: "800",
-                          letterSpacing: 0.4,
-                        }}
-                      >
-                        Processing...
-                      </Text>
-                    </>
-                  ) : (
-                    <>
-                      <View
-                        style={{
-                          width: 36,
-                          height: 36,
-                          borderRadius: 18,
-                          backgroundColor: "rgba(255, 255, 255, 0.2)",
-                          alignItems: "center",
-                          justifyContent: "center",
-                        }}
-                      >
-                        <Ionicons name="musical-notes" size={20} color="#FFF" />
-                      </View>
-                      <Text
-                        style={{
-                          color: "#FFF",
-                          fontSize: 17,
-                          fontWeight: "800",
-                          letterSpacing: 0.4,
-                        }}
-                      >
-                        Fartify! 💨
-                      </Text>
-                    </>
-                  )}
-                </View>
-              </Pressable>
-            </Animated.View>
-          )}
 
           {/* Processing Status */}
           {isProcessing && (
