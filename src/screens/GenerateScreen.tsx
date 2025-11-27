@@ -75,10 +75,10 @@ export default function GenerateScreen() {
 
   const handleButtonPressIn = () => {
     Animated.spring(buttonScale, {
-      toValue: 0.95,
+      toValue: 0.96,
       useNativeDriver: true,
-      tension: 150,
-      friction: 8,
+      tension: 200,
+      friction: 10,
     }).start();
   };
 
@@ -86,8 +86,8 @@ export default function GenerateScreen() {
     Animated.spring(buttonScale, {
       toValue: 1,
       useNativeDriver: true,
-      tension: 150,
-      friction: 8,
+      tension: 200,
+      friction: 10,
     }).start();
   };
 
@@ -208,58 +208,58 @@ export default function GenerateScreen() {
       >
         <ScrollView
           style={{ flex: 1 }}
-          contentContainerStyle={{ flexGrow: 1 }}
+          contentContainerStyle={{ flexGrow: 1, paddingBottom: 40 }}
           keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
         >
-          {/* Radial Spotlight Behind Logo */}
+          {/* Soft Ambient Glow */}
           <View
             style={{
               position: "absolute",
-              top: insets.top + 60,
+              top: insets.top + 80,
               left: "50%",
-              width: 350,
-              height: 350,
-              marginLeft: -175,
-              borderRadius: 175,
-              backgroundColor: "rgba(255, 243, 122, 0.25)",
-              opacity: 0.7,
+              width: 400,
+              height: 400,
+              marginLeft: -200,
+              borderRadius: 200,
+              backgroundColor: "rgba(255, 243, 122, 0.2)",
+              opacity: 0.6,
             }}
           />
 
           <View
             style={{
               flex: 1,
-              paddingHorizontal: 20,
-              justifyContent: "center",
-              paddingTop: insets.top + 20,
-              paddingBottom: insets.bottom + 20,
+              paddingHorizontal: 24,
+              paddingTop: insets.top + 30,
+              paddingBottom: insets.bottom + 30,
             }}
           >
-            {/* Header with Logo */}
-            <View style={{ alignItems: "center", marginBottom: 32 }}>
-              <View style={{ width: 370, height: 280, overflow: "hidden", alignItems: "center", justifyContent: "center" }}>
+            {/* Header with Logo - More Spacing */}
+            <View style={{ alignItems: "center", marginBottom: 40 }}>
+              <View style={{ width: 360, height: 260, overflow: "hidden", alignItems: "center", justifyContent: "center" }}>
                 <Image
                   source={require("../../assets/image-1763523805.png")}
-                  style={{ width: 430, height: 390, marginLeft: -5 }}
+                  style={{ width: 420, height: 380, marginLeft: -5 }}
                   resizeMode="contain"
                 />
               </View>
 
-              {/* Glassy Tagline Card */}
+              {/* Modern Glassmorphism Tagline */}
               <View
                 style={{
-                  backgroundColor: "rgba(255, 255, 255, 0.75)",
-                  paddingVertical: 12,
-                  paddingHorizontal: 24,
-                  borderRadius: 20,
-                  borderWidth: 1,
-                  borderColor: "rgba(255, 255, 255, 0.9)",
+                  backgroundColor: "rgba(255, 255, 255, 0.65)",
+                  paddingVertical: 14,
+                  paddingHorizontal: 28,
+                  borderRadius: 24,
+                  borderWidth: 1.5,
+                  borderColor: "rgba(255, 255, 255, 0.8)",
                   shadowColor: "#000",
-                  shadowOffset: { width: 0, height: 4 },
-                  shadowOpacity: 0.08,
-                  shadowRadius: 12,
-                  elevation: 4,
-                  marginTop: 8,
+                  shadowOffset: { width: 0, height: 8 },
+                  shadowOpacity: 0.06,
+                  shadowRadius: 16,
+                  elevation: 6,
+                  marginTop: 16,
                 }}
               >
                 <Text
@@ -268,8 +268,8 @@ export default function GenerateScreen() {
                     textAlign: "center",
                     fontWeight: "800",
                     color: "#6B8E4E",
-                    letterSpacing: 0.3,
-                    lineHeight: 22,
+                    letterSpacing: 0.4,
+                    lineHeight: 23,
                   }}
                 >
                   Fully customizable farts powered by{"\n"}Fartificial intelligence
@@ -277,74 +277,101 @@ export default function GenerateScreen() {
               </View>
             </View>
 
-            {/* Input Section - Glassy Card */}
-            <View style={{ marginBottom: 20 }}>
-              <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
+            {/* Input Section - Enhanced Glassmorphism */}
+            <View style={{ marginBottom: 28 }}>
+              {/* Label Pill with Character Count */}
+              <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
                 <View
                   style={{
-                    backgroundColor: "rgba(255, 255, 255, 0.75)",
-                    paddingVertical: 8,
-                    paddingHorizontal: 16,
-                    borderRadius: 14,
+                    backgroundColor: "rgba(255, 255, 255, 0.7)",
+                    paddingVertical: 10,
+                    paddingHorizontal: 20,
+                    borderRadius: 20,
                     borderWidth: 1,
-                    borderColor: "rgba(255, 255, 255, 0.9)",
+                    borderColor: "rgba(255, 255, 255, 0.85)",
                     shadowColor: "#000",
-                    shadowOffset: { width: 0, height: 2 },
-                    shadowOpacity: 0.06,
-                    shadowRadius: 6,
-                    elevation: 2,
+                    shadowOffset: { width: 0, height: 4 },
+                    shadowOpacity: 0.05,
+                    shadowRadius: 8,
+                    elevation: 3,
                   }}
                 >
-                  <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-                    <Ionicons name="cloud-outline" size={18} color="#6B8E4E" />
+                  <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+                    <View
+                      style={{
+                        width: 32,
+                        height: 32,
+                        borderRadius: 16,
+                        backgroundColor: "rgba(107, 142, 78, 0.12)",
+                        alignItems: "center",
+                        justifyContent: "center",
+                      }}
+                    >
+                      <Ionicons name="cloud-outline" size={18} color="#6B8E4E" />
+                    </View>
                     <Text
                       style={{
                         fontSize: 15,
                         fontWeight: "800",
                         color: "#6B8E4E",
-                        letterSpacing: 0.2,
+                        letterSpacing: 0.3,
                       }}
                     >
                       Describe your fart
                     </Text>
                   </View>
                 </View>
-                <Text
+
+                {/* Character Counter Pill */}
+                <View
                   style={{
-                    fontSize: 13,
-                    fontWeight: "700",
-                    color: isOverLimit
-                      ? "#DC2626"
+                    backgroundColor: isOverLimit
+                      ? "rgba(239, 68, 68, 0.12)"
                       : isNearLimit
-                      ? "#EA580C"
-                      : "#6B8E4E",
+                      ? "rgba(234, 88, 12, 0.12)"
+                      : "rgba(107, 142, 78, 0.12)",
+                    paddingVertical: 6,
+                    paddingHorizontal: 14,
+                    borderRadius: 16,
                   }}
                 >
-                  {characterCount}/{MAX_DESCRIPTION_LENGTH}
-                </Text>
+                  <Text
+                    style={{
+                      fontSize: 13,
+                      fontWeight: "800",
+                      color: isOverLimit
+                        ? "#DC2626"
+                        : isNearLimit
+                        ? "#EA580C"
+                        : "#6B8E4E",
+                    }}
+                  >
+                    {characterCount}/{MAX_DESCRIPTION_LENGTH}
+                  </Text>
+                </View>
               </View>
 
-              {/* Glassy Text Input with Glow Effect */}
+              {/* Ultra-Modern Glass Input Card */}
               <View
                 style={{
                   backgroundColor: isFocused
-                    ? "rgba(255, 255, 255, 0.95)"
-                    : "rgba(255, 255, 255, 0.8)",
+                    ? "rgba(255, 255, 255, 0.92)"
+                    : "rgba(255, 255, 255, 0.75)",
                   borderWidth: 2,
                   borderColor: isFocused
-                    ? "rgba(245, 158, 11, 0.5)"
+                    ? "rgba(245, 158, 11, 0.4)"
                     : isOverLimit
-                    ? "rgba(239, 68, 68, 0.4)"
-                    : "rgba(255, 255, 255, 0.9)",
-                  borderRadius: 20,
-                  paddingHorizontal: 18,
-                  paddingVertical: 16,
-                  minHeight: 140,
+                    ? "rgba(239, 68, 68, 0.3)"
+                    : "rgba(255, 255, 255, 0.85)",
+                  borderRadius: 28,
+                  paddingHorizontal: 24,
+                  paddingVertical: 20,
+                  minHeight: 160,
                   shadowColor: isFocused ? "#F59E0B" : "#000",
-                  shadowOffset: { width: 0, height: isFocused ? 6 : 4 },
-                  shadowOpacity: isFocused ? 0.2 : 0.08,
-                  shadowRadius: isFocused ? 12 : 8,
-                  elevation: isFocused ? 6 : 3,
+                  shadowOffset: { width: 0, height: isFocused ? 12 : 8 },
+                  shadowOpacity: isFocused ? 0.15 : 0.06,
+                  shadowRadius: isFocused ? 20 : 14,
+                  elevation: isFocused ? 8 : 4,
                 }}
               >
                 <TextInput
@@ -354,7 +381,7 @@ export default function GenerateScreen() {
                     setError("");
                   }}
                   placeholder={placeholderText}
-                  placeholderTextColor="rgba(120, 53, 15, 0.4)"
+                  placeholderTextColor="rgba(107, 142, 78, 0.35)"
                   multiline
                   numberOfLines={5}
                   onFocus={() => setIsFocused(true)}
@@ -363,7 +390,7 @@ export default function GenerateScreen() {
                     fontSize: 16,
                     color: "#6B8E4E",
                     fontWeight: "600",
-                    lineHeight: 24,
+                    lineHeight: 26,
                     textAlignVertical: "top",
                   }}
                   editable={!isGenerating}
@@ -372,32 +399,43 @@ export default function GenerateScreen() {
               </View>
             </View>
 
-            {/* Storage Warning - Glassy */}
+            {/* Storage Warning - Modernized */}
             {storageWarning ? (
               <View
                 style={{
-                  marginBottom: 16,
-                  backgroundColor: "rgba(255, 247, 237, 0.95)",
-                  borderWidth: 1,
-                  borderColor: "rgba(251, 191, 36, 0.4)",
-                  borderRadius: 18,
-                  padding: 16,
+                  marginBottom: 20,
+                  backgroundColor: "rgba(255, 247, 237, 0.9)",
+                  borderWidth: 1.5,
+                  borderColor: "rgba(251, 191, 36, 0.35)",
+                  borderRadius: 24,
+                  padding: 20,
                   flexDirection: "row",
                   alignItems: "flex-start",
                   shadowColor: "#F59E0B",
-                  shadowOffset: { width: 0, height: 4 },
-                  shadowOpacity: 0.12,
-                  shadowRadius: 10,
-                  elevation: 3,
+                  shadowOffset: { width: 0, height: 6 },
+                  shadowOpacity: 0.1,
+                  shadowRadius: 14,
+                  elevation: 4,
                 }}
               >
-                <Ionicons name="warning" size={22} color="#F59E0B" />
-                <View style={{ flex: 1, marginLeft: 12 }}>
-                  <Text style={{ fontSize: 14, color: "#6B8E4E", fontWeight: "700" }}>
+                <View
+                  style={{
+                    width: 36,
+                    height: 36,
+                    borderRadius: 18,
+                    backgroundColor: "rgba(245, 158, 11, 0.15)",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <Ionicons name="warning" size={20} color="#F59E0B" />
+                </View>
+                <View style={{ flex: 1, marginLeft: 14 }}>
+                  <Text style={{ fontSize: 14, color: "#92400E", fontWeight: "700", lineHeight: 20 }}>
                     {storageWarning}
                   </Text>
-                  <Pressable onPress={clearStorageWarning} style={{ marginTop: 8 }}>
-                    <Text style={{ fontSize: 13, color: "#6B8E4E", fontWeight: "700" }}>
+                  <Pressable onPress={clearStorageWarning} style={{ marginTop: 10 }}>
+                    <Text style={{ fontSize: 13, color: "#F59E0B", fontWeight: "800" }}>
                       Dismiss
                     </Text>
                   </Pressable>
@@ -405,34 +443,45 @@ export default function GenerateScreen() {
               </View>
             ) : null}
 
-            {/* Error Message - Glassy */}
+            {/* Error Message - Modernized */}
             {error ? (
               <View
                 style={{
-                  marginBottom: 20,
-                  backgroundColor: "rgba(254, 242, 242, 0.95)",
-                  borderWidth: 1,
-                  borderColor: "rgba(252, 165, 165, 0.5)",
-                  borderRadius: 18,
-                  padding: 16,
+                  marginBottom: 24,
+                  backgroundColor: "rgba(254, 242, 242, 0.9)",
+                  borderWidth: 1.5,
+                  borderColor: "rgba(252, 165, 165, 0.4)",
+                  borderRadius: 24,
+                  padding: 20,
                   flexDirection: "row",
                   alignItems: "flex-start",
                   shadowColor: "#EF4444",
-                  shadowOffset: { width: 0, height: 4 },
-                  shadowOpacity: 0.15,
-                  shadowRadius: 10,
+                  shadowOffset: { width: 0, height: 6 },
+                  shadowOpacity: 0.12,
+                  shadowRadius: 14,
                   elevation: 4,
                 }}
               >
-                <Ionicons name="alert-circle" size={22} color="#EF4444" />
-                <Text style={{ fontSize: 14, color: "#DC2626", marginLeft: 12, flex: 1, fontWeight: "500" }}>
+                <View
+                  style={{
+                    width: 36,
+                    height: 36,
+                    borderRadius: 18,
+                    backgroundColor: "rgba(239, 68, 68, 0.15)",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <Ionicons name="alert-circle" size={20} color="#EF4444" />
+                </View>
+                <Text style={{ fontSize: 14, color: "#991B1B", marginLeft: 14, flex: 1, fontWeight: "600", lineHeight: 20 }}>
                   {error}
                 </Text>
               </View>
             ) : null}
 
-            {/* Generate Button - Glossy Gel Style with Microinteraction */}
-            <Animated.View style={{ transform: [{ scale: buttonScale }] }}>
+            {/* Generate Button - Ultra-Modern Pill */}
+            <Animated.View style={{ transform: [{ scale: buttonScale }], marginBottom: 28 }}>
               <Pressable
                 onPress={handleGenerate}
                 onPressIn={handleButtonPressIn}
@@ -440,25 +489,25 @@ export default function GenerateScreen() {
                 disabled={isGenerating || !description.trim()}
                 style={{
                   backgroundColor: isGenerating || !description.trim()
-                    ? "rgba(209, 213, 219, 0.8)"
+                    ? "rgba(209, 213, 219, 0.7)"
                     : "#C4A574",
-                  paddingVertical: 18,
-                  borderRadius: 20,
+                  paddingVertical: 20,
+                  borderRadius: 28,
                   alignItems: "center",
                   justifyContent: "center",
                   borderWidth: 2,
                   borderColor: isGenerating || !description.trim()
-                    ? "rgba(229, 231, 235, 0.9)"
-                    : "rgba(255, 255, 255, 0.3)",
+                    ? "rgba(229, 231, 235, 0.8)"
+                    : "rgba(255, 255, 255, 0.35)",
                   shadowColor: isGenerating || !description.trim() ? "#000" : "#C4A574",
-                  shadowOffset: { width: 0, height: 6 },
-                  shadowOpacity: isGenerating || !description.trim() ? 0.08 : 0.3,
-                  shadowRadius: 12,
-                  elevation: 6,
+                  shadowOffset: { width: 0, height: 10 },
+                  shadowOpacity: isGenerating || !description.trim() ? 0.06 : 0.25,
+                  shadowRadius: 16,
+                  elevation: 8,
                   overflow: "hidden",
                 }}
               >
-                {/* Inner Highlight */}
+                {/* Glossy Top Highlight */}
                 {!isGenerating && description.trim() && (
                   <View
                     style={{
@@ -466,29 +515,40 @@ export default function GenerateScreen() {
                       top: 0,
                       left: 0,
                       right: 0,
-                      height: "50%",
-                      backgroundColor: "rgba(255, 255, 255, 0.2)",
-                      borderRadius: 20,
+                      height: "45%",
+                      backgroundColor: "rgba(255, 255, 255, 0.25)",
+                      borderRadius: 28,
                     }}
                   />
                 )}
 
                 {isGenerating ? (
-                  <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
+                  <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
                     <ActivityIndicator color="#FFF" size="small" />
-                    <Text style={{ color: "#FFF", fontSize: 17, fontWeight: "700", letterSpacing: 0.3 }}>
+                    <Text style={{ color: "#FFF", fontSize: 17, fontWeight: "800", letterSpacing: 0.4 }}>
                       Generating...
                     </Text>
                   </View>
                 ) : (
-                  <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
-                    <Ionicons name="sparkles" size={24} color={description.trim() ? "#FFF" : "#9CA3AF"} />
+                  <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
+                    <View
+                      style={{
+                        width: 36,
+                        height: 36,
+                        borderRadius: 18,
+                        backgroundColor: description.trim() ? "rgba(255, 255, 255, 0.2)" : "transparent",
+                        alignItems: "center",
+                        justifyContent: "center",
+                      }}
+                    >
+                      <Ionicons name="sparkles" size={22} color={description.trim() ? "#FFF" : "#9CA3AF"} />
+                    </View>
                     <Text
                       style={{
                         color: description.trim() ? "#FFF" : "#9CA3AF",
                         fontSize: 17,
-                        fontWeight: "700",
-                        letterSpacing: 0.3,
+                        fontWeight: "800",
+                        letterSpacing: 0.4,
                       }}
                     >
                       Generate Fart
@@ -498,26 +558,58 @@ export default function GenerateScreen() {
               </Pressable>
             </Animated.View>
 
-            {/* Info Card - Glassy */}
+            {/* Info Card - Enhanced Glassmorphism */}
             <View
               style={{
-                marginTop: 24,
-                backgroundColor: "rgba(255, 255, 255, 0.65)",
-                borderRadius: 20,
-                padding: 18,
-                borderWidth: 1,
-                borderColor: "rgba(255, 255, 255, 0.9)",
+                backgroundColor: "rgba(255, 255, 255, 0.6)",
+                borderRadius: 26,
+                padding: 24,
+                borderWidth: 1.5,
+                borderColor: "rgba(255, 255, 255, 0.8)",
                 shadowColor: "#000",
-                shadowOffset: { width: 0, height: 4 },
-                shadowOpacity: 0.06,
-                shadowRadius: 10,
-                elevation: 2,
+                shadowOffset: { width: 0, height: 8 },
+                shadowOpacity: 0.05,
+                shadowRadius: 14,
+                elevation: 4,
               }}
             >
-              <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, marginBottom: 8 }}>
-                <Ionicons name="sparkles" size={16} color="#6B8E4E" />
-                <Ionicons name="sparkles" size={20} color="#8BAC6B" />
-                <Ionicons name="sparkles" size={16} color="#6B8E4E" />
+              <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 10, marginBottom: 12 }}>
+                <View
+                  style={{
+                    width: 28,
+                    height: 28,
+                    borderRadius: 14,
+                    backgroundColor: "rgba(139, 172, 107, 0.15)",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <Ionicons name="sparkles" size={14} color="#8BAC6B" />
+                </View>
+                <View
+                  style={{
+                    width: 32,
+                    height: 32,
+                    borderRadius: 16,
+                    backgroundColor: "rgba(107, 142, 78, 0.2)",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <Ionicons name="sparkles" size={16} color="#6B8E4E" />
+                </View>
+                <View
+                  style={{
+                    width: 28,
+                    height: 28,
+                    borderRadius: 14,
+                    backgroundColor: "rgba(139, 172, 107, 0.15)",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <Ionicons name="sparkles" size={14} color="#8BAC6B" />
+                </View>
               </View>
               <Text
                 style={{
@@ -525,8 +617,8 @@ export default function GenerateScreen() {
                   textAlign: "center",
                   fontWeight: "700",
                   color: "#6B8E4E",
-                  lineHeight: 21,
-                  letterSpacing: 0.2,
+                  lineHeight: 22,
+                  letterSpacing: 0.3,
                 }}
               >
                 Be creative! Describe the tone, length, pitch,{"\n"}and character of your fart.
@@ -539,12 +631,12 @@ export default function GenerateScreen() {
                 position: "absolute",
                 bottom: 20,
                 right: 20,
-                opacity: 0.15,
+                opacity: 0.12,
               }}
             >
               <Image
                 source={require("../../assets/image-1763692052.png")}
-                style={{ width: 80, height: 80 }}
+                style={{ width: 90, height: 90 }}
                 resizeMode="contain"
               />
             </View>
