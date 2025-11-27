@@ -31,7 +31,9 @@ A modern, AI-powered mobile app that generates custom fart sounds from text desc
 The app features a two-tier intelligent sound matching system:
 
 #### Tier 1: Frequency-Based Database (35 sounds)
-Pitch-categorized fart sounds with keyword matching for precise frequency control:
+Pitch-categorized fart sounds with keyword matching for precise frequency and length control:
+
+**Frequency Categories:**
 - **Very Low (80-150 Hz)**: Deep bass farts - keywords: `bass`, `basey`, `deep`, `low`, `rumble`, `thunder`, `subwoofer`
 - **Low (150-200 Hz)**: Bass farts - keywords: `bass`, `basey`, `low`, `resonant`, `rumbling`
 - **Mid-Low (200-250 Hz)**: Lower mid-range - keywords: `mid`, `midrange`, `balanced`, `neutral`
@@ -39,6 +41,11 @@ Pitch-categorized fart sounds with keyword matching for precise frequency contro
 - **Mid-High (300-370 Hz)**: Upper mid-range - keywords: `high`, `higher`, `bright`, `treble`
 - **High (370-480 Hz)**: High-pitched - keywords: `high`, `squeaky`, `shrill`, `chirp`, `sharp`
 - **Very High (480+ Hz)**: Very high-pitched - keywords: `veryhigh`, `squeaky`, `piercing`, `extreme`
+
+**Length Categories:**
+- **Short (< 400ms)**: Quick, brief farts - keywords: `short`, `quick`, `brief`, `fast`
+- **Medium (400-650ms)**: Normal length - keywords: `medium`, `normal`, `standard`
+- **Long (> 650ms)**: Extended farts - keywords: `long`, `extended`, `prolonged`, `sustained`
 
 #### Tier 2: Descriptive Library (136 sounds)
 200+ descriptive adjectives organized into 12 categories for texture/character matching:
@@ -58,7 +65,9 @@ Pitch-categorized fart sounds with keyword matching for precise frequency contro
 **Examples:**
 - "basey fart" → Matches Very Low frequency (80-150 Hz) bass sounds
 - "deep rumbling fart" → Matches Low frequency (150-200 Hz) with rumble characteristics
-- "high pitched squeaky" → Matches High/Very High frequency (370-480+ Hz)
+- "long bass fart" → Matches Very Low frequency (80-150 Hz) with > 650ms duration
+- "short high pitched squeaky" → Matches High/Very High frequency with < 400ms duration
+- "quick mid range" → Matches Mid frequency with short duration
 - "machine gun stuttering" → Falls back to descriptive library for texture matching
 
 ## Tech Stack

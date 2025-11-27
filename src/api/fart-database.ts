@@ -27,7 +27,7 @@ export const CURATED_FART_DATABASE: Record<string, FartCharacteristics[]> = {
       duration: 800,
       tone: "deep",
       variety: "smokevhstapes",
-      keywords: ["bass", "basey", "deep", "low", "rumble", "thunder", "subwoofer", "earthquake"]
+      keywords: ["bass", "basey", "deep", "low", "rumble", "thunder", "subwoofer", "earthquake", "long", "extended"]
     },
     {
       file: require("../../assets/260960--smokevhstapes--fart7.wav"),
@@ -35,7 +35,7 @@ export const CURATED_FART_DATABASE: Record<string, FartCharacteristics[]> = {
       duration: 750,
       tone: "deep",
       variety: "smokevhstapes",
-      keywords: ["bass", "basey", "deep", "low", "rumble", "powerful", "heavy"]
+      keywords: ["bass", "basey", "deep", "low", "rumble", "powerful", "heavy", "long", "sustained"]
     },
     {
       file: require("../../assets/163378--under7dude--fart-1.wav"),
@@ -43,7 +43,7 @@ export const CURATED_FART_DATABASE: Record<string, FartCharacteristics[]> = {
       duration: 900,
       tone: "deep",
       variety: "under7dude",
-      keywords: ["bass", "basey", "deep", "low", "extended", "long", "resonant"]
+      keywords: ["bass", "basey", "deep", "low", "extended", "long", "resonant", "prolonged"]
     },
     {
       file: require("../../assets/237655--delphidebrain--delphis-fart-08.wav"),
@@ -51,7 +51,7 @@ export const CURATED_FART_DATABASE: Record<string, FartCharacteristics[]> = {
       duration: 850,
       tone: "wet",
       variety: "delphidebrain",
-      keywords: ["bass", "basey", "deep", "low", "wet", "juicy", "gurgle"]
+      keywords: ["bass", "basey", "deep", "low", "wet", "juicy", "gurgle", "long", "extended"]
     },
     {
       file: require("../../assets/237659--delphidebrain--delphis-fart-10.wav"),
@@ -59,7 +59,7 @@ export const CURATED_FART_DATABASE: Record<string, FartCharacteristics[]> = {
       duration: 800,
       tone: "deep",
       variety: "delphidebrain",
-      keywords: ["bass", "basey", "deep", "low", "rumble", "growl", "guttural"]
+      keywords: ["bass", "basey", "deep", "low", "rumble", "growl", "guttural", "long", "sustained"]
     },
   ],
 
@@ -71,7 +71,7 @@ export const CURATED_FART_DATABASE: Record<string, FartCharacteristics[]> = {
       duration: 600,
       tone: "dry",
       variety: "smokevhstapes",
-      keywords: ["bass", "basey", "deep", "low", "dry", "crisp"]
+      keywords: ["bass", "basey", "deep", "low", "dry", "crisp", "medium", "normal"]
     },
     {
       file: require("../../assets/260957--smokevhstapes--fart3.wav"),
@@ -79,7 +79,7 @@ export const CURATED_FART_DATABASE: Record<string, FartCharacteristics[]> = {
       duration: 550,
       tone: "airy",
       variety: "smokevhstapes",
-      keywords: ["bass", "basey", "low", "airy", "breathy", "whoosh"]
+      keywords: ["bass", "basey", "low", "airy", "breathy", "whoosh", "medium", "normal"]
     },
     {
       file: require("../../assets/260959--smokevhstapes--fart1.wav"),
@@ -87,7 +87,7 @@ export const CURATED_FART_DATABASE: Record<string, FartCharacteristics[]> = {
       duration: 500,
       tone: "dry",
       variety: "smokevhstapes",
-      keywords: ["bass", "basey", "low", "dry", "short", "quick"]
+      keywords: ["bass", "basey", "low", "dry", "short", "quick", "medium"]
     },
     {
       file: require("../../assets/237656--delphidebrain--delphis-fart-07.wav"),
@@ -95,7 +95,7 @@ export const CURATED_FART_DATABASE: Record<string, FartCharacteristics[]> = {
       duration: 400,
       tone: "wet",
       variety: "delphidebrain",
-      keywords: ["bass", "basey", "low", "wet", "moist", "juicy"]
+      keywords: ["bass", "basey", "low", "wet", "moist", "juicy", "medium", "short"]
     },
     {
       file: require("../../assets/237660--delphidebrain--delphis-fart-09.wav"),
@@ -103,7 +103,7 @@ export const CURATED_FART_DATABASE: Record<string, FartCharacteristics[]> = {
       duration: 700,
       tone: "deep",
       variety: "delphidebrain",
-      keywords: ["bass", "basey", "low", "deep", "resonant", "rumbling"]
+      keywords: ["bass", "basey", "low", "deep", "resonant", "rumbling", "long", "extended"]
     },
   ],
 
@@ -115,7 +115,7 @@ export const CURATED_FART_DATABASE: Record<string, FartCharacteristics[]> = {
       duration: 300,
       tone: "dry",
       variety: "jagadamba",
-      keywords: ["mid", "midrange", "balanced", "neutral", "dry", "crisp"]
+      keywords: ["mid", "midrange", "balanced", "neutral", "dry", "crisp", "short", "quick"]
     },
     {
       file: require("../../assets/253800--jagadamba--fart-03.wav"),
@@ -123,7 +123,7 @@ export const CURATED_FART_DATABASE: Record<string, FartCharacteristics[]> = {
       duration: 450,
       tone: "airy",
       variety: "jagadamba",
-      keywords: ["mid", "midrange", "balanced", "airy", "breathy", "soft"]
+      keywords: ["mid", "midrange", "balanced", "airy", "breathy", "soft", "medium", "normal"]
     },
     {
       file: require("../../assets/237651--delphidebrain--delphis-fart-04.wav"),
@@ -131,7 +131,7 @@ export const CURATED_FART_DATABASE: Record<string, FartCharacteristics[]> = {
       duration: 350,
       tone: "dry",
       variety: "delphidebrain",
-      keywords: ["mid", "midrange", "balanced", "dry", "short"]
+      keywords: ["mid", "midrange", "balanced", "dry", "short", "brief"]
     },
     {
       file: require("../../assets/237652--delphidebrain--delphis-fart-03.wav"),
@@ -139,7 +139,7 @@ export const CURATED_FART_DATABASE: Record<string, FartCharacteristics[]> = {
       duration: 600,
       tone: "wet",
       variety: "delphidebrain",
-      keywords: ["mid", "midrange", "balanced", "wet", "juicy", "moist"]
+      keywords: ["mid", "midrange", "balanced", "wet", "juicy", "moist", "medium", "normal"]
     },
     {
       file: require("../../assets/253810--jagadamba--fart-44.wav"),
@@ -147,7 +147,7 @@ export const CURATED_FART_DATABASE: Record<string, FartCharacteristics[]> = {
       duration: 400,
       tone: "dry",
       variety: "jagadamba",
-      keywords: ["mid", "midrange", "balanced", "dry", "normal"]
+      keywords: ["mid", "midrange", "balanced", "dry", "normal", "medium"]
     },
   ],
 
@@ -159,7 +159,7 @@ export const CURATED_FART_DATABASE: Record<string, FartCharacteristics[]> = {
       duration: 350,
       tone: "airy",
       variety: "jagadamba",
-      keywords: ["mid", "midrange", "middle", "balanced", "airy", "normal"]
+      keywords: ["mid", "midrange", "middle", "balanced", "airy", "normal", "short"]
     },
     {
       file: require("../../assets/253804--jagadamba--fart-07.wav"),
@@ -167,7 +167,7 @@ export const CURATED_FART_DATABASE: Record<string, FartCharacteristics[]> = {
       duration: 400,
       tone: "dry",
       variety: "jagadamba",
-      keywords: ["mid", "midrange", "middle", "balanced", "dry", "standard"]
+      keywords: ["mid", "midrange", "middle", "balanced", "dry", "standard", "medium"]
     },
     {
       file: require("../../assets/253807--jagadamba--fart-10.wav"),
@@ -175,7 +175,7 @@ export const CURATED_FART_DATABASE: Record<string, FartCharacteristics[]> = {
       duration: 450,
       tone: "airy",
       variety: "jagadamba",
-      keywords: ["mid", "midrange", "middle", "balanced", "airy", "whoosh"]
+      keywords: ["mid", "midrange", "middle", "balanced", "airy", "whoosh", "medium"]
     },
     {
       file: require("../../assets/237658--delphidebrain--delphis-fart-05.wav"),
@@ -183,7 +183,7 @@ export const CURATED_FART_DATABASE: Record<string, FartCharacteristics[]> = {
       duration: 500,
       tone: "wet",
       variety: "delphidebrain",
-      keywords: ["mid", "midrange", "middle", "balanced", "wet", "juicy"]
+      keywords: ["mid", "midrange", "middle", "balanced", "wet", "juicy", "medium"]
     },
     {
       file: require("../../assets/237657--delphidebrain--delphis-fart-06.wav"),
@@ -191,7 +191,7 @@ export const CURATED_FART_DATABASE: Record<string, FartCharacteristics[]> = {
       duration: 300,
       tone: "dry",
       variety: "delphidebrain",
-      keywords: ["mid", "midrange", "middle", "balanced", "dry", "quick"]
+      keywords: ["mid", "midrange", "middle", "balanced", "dry", "quick", "short"]
     },
   ],
 
@@ -203,7 +203,7 @@ export const CURATED_FART_DATABASE: Record<string, FartCharacteristics[]> = {
       duration: 350,
       tone: "airy",
       variety: "jagadamba",
-      keywords: ["high", "higher", "bright", "airy", "light", "treble"]
+      keywords: ["high", "higher", "bright", "airy", "light", "treble", "short"]
     },
     {
       file: require("../../assets/253803--jagadamba--fart-08.wav"),
@@ -211,7 +211,7 @@ export const CURATED_FART_DATABASE: Record<string, FartCharacteristics[]> = {
       duration: 300,
       tone: "dry",
       variety: "jagadamba",
-      keywords: ["high", "higher", "bright", "dry", "crisp", "treble"]
+      keywords: ["high", "higher", "bright", "dry", "crisp", "treble", "short", "quick"]
     },
     {
       file: require("../../assets/237653--delphidebrain--delphis-fart-02.wav"),
@@ -219,7 +219,7 @@ export const CURATED_FART_DATABASE: Record<string, FartCharacteristics[]> = {
       duration: 400,
       tone: "wet",
       variety: "delphidebrain",
-      keywords: ["high", "higher", "bright", "wet", "juicy", "treble"]
+      keywords: ["high", "higher", "bright", "wet", "juicy", "treble", "medium"]
     },
     {
       file: require("../../assets/237661--delphidebrain--delphis-fart-12.wav"),
@@ -227,7 +227,7 @@ export const CURATED_FART_DATABASE: Record<string, FartCharacteristics[]> = {
       duration: 450,
       tone: "airy",
       variety: "delphidebrain",
-      keywords: ["high", "higher", "bright", "airy", "breathy", "treble"]
+      keywords: ["high", "higher", "bright", "airy", "breathy", "treble", "medium"]
     },
     {
       file: require("../../assets/253815--jagadamba--fart-46.wav"),
@@ -235,7 +235,7 @@ export const CURATED_FART_DATABASE: Record<string, FartCharacteristics[]> = {
       duration: 320,
       tone: "dry",
       variety: "jagadamba",
-      keywords: ["high", "higher", "bright", "dry", "short", "treble"]
+      keywords: ["high", "higher", "bright", "dry", "short", "treble", "brief"]
     },
   ],
 
@@ -247,7 +247,7 @@ export const CURATED_FART_DATABASE: Record<string, FartCharacteristics[]> = {
       duration: 250,
       tone: "squeaky",
       variety: "jagadamba",
-      keywords: ["high", "squeaky", "shrill", "treble", "chirp", "sharp"]
+      keywords: ["high", "squeaky", "shrill", "treble", "chirp", "sharp", "short", "quick"]
     },
     {
       file: require("../../assets/237654--delphidebrain--delphis-fart-01.wav"),
@@ -255,7 +255,7 @@ export const CURATED_FART_DATABASE: Record<string, FartCharacteristics[]> = {
       duration: 200,
       tone: "squeaky",
       variety: "delphidebrain",
-      keywords: ["high", "squeaky", "shrill", "treble", "chirp", "piercing"]
+      keywords: ["high", "squeaky", "shrill", "treble", "chirp", "piercing", "short", "brief"]
     },
     {
       file: require("../../assets/237664--delphidebrain--delphis-fart-13.wav"),
@@ -263,7 +263,7 @@ export const CURATED_FART_DATABASE: Record<string, FartCharacteristics[]> = {
       duration: 280,
       tone: "airy",
       variety: "delphidebrain",
-      keywords: ["high", "squeaky", "airy", "treble", "whistle", "bright"]
+      keywords: ["high", "squeaky", "airy", "treble", "whistle", "bright", "short"]
     },
     {
       file: require("../../assets/237665--delphidebrain--delphis-fart-15.wav"),
@@ -271,7 +271,7 @@ export const CURATED_FART_DATABASE: Record<string, FartCharacteristics[]> = {
       duration: 300,
       tone: "squeaky",
       variety: "delphidebrain",
-      keywords: ["high", "squeaky", "shrill", "treble", "chirp", "piping"]
+      keywords: ["high", "squeaky", "shrill", "treble", "chirp", "piping", "short"]
     },
     {
       file: require("../../assets/253817--jagadamba--fart-48.wav"),
@@ -279,7 +279,7 @@ export const CURATED_FART_DATABASE: Record<string, FartCharacteristics[]> = {
       duration: 270,
       tone: "airy",
       variety: "jagadamba",
-      keywords: ["high", "squeaky", "airy", "treble", "whistle", "light"]
+      keywords: ["high", "squeaky", "airy", "treble", "whistle", "light", "short"]
     },
   ],
 
@@ -291,7 +291,7 @@ export const CURATED_FART_DATABASE: Record<string, FartCharacteristics[]> = {
       duration: 280,
       tone: "squeaky",
       variety: "delphidebrain",
-      keywords: ["high", "veryhigh", "squeaky", "shrill", "piercing", "sharp", "extreme"]
+      keywords: ["high", "veryhigh", "squeaky", "shrill", "piercing", "sharp", "extreme", "short"]
     },
     {
       file: require("../../assets/237667--delphidebrain--delphis-fart-14.wav"),
@@ -299,7 +299,7 @@ export const CURATED_FART_DATABASE: Record<string, FartCharacteristics[]> = {
       duration: 250,
       tone: "squeaky",
       variety: "delphidebrain",
-      keywords: ["high", "veryhigh", "squeaky", "shrill", "piercing", "chirp", "extreme"]
+      keywords: ["high", "veryhigh", "squeaky", "shrill", "piercing", "chirp", "extreme", "short", "quick"]
     },
     {
       file: require("../../assets/253819--jagadamba--fart-24.wav"),
@@ -307,7 +307,7 @@ export const CURATED_FART_DATABASE: Record<string, FartCharacteristics[]> = {
       duration: 220,
       tone: "squeaky",
       variety: "jagadamba",
-      keywords: ["high", "veryhigh", "squeaky", "shrill", "sharp", "tiny", "extreme"]
+      keywords: ["high", "veryhigh", "squeaky", "shrill", "sharp", "tiny", "extreme", "short", "brief"]
     },
     {
       file: require("../../assets/253820--jagadamba--fart-25.wav"),
@@ -315,7 +315,7 @@ export const CURATED_FART_DATABASE: Record<string, FartCharacteristics[]> = {
       duration: 200,
       tone: "squeaky",
       variety: "jagadamba",
-      keywords: ["high", "veryhigh", "squeaky", "shrill", "piercing", "small", "extreme"]
+      keywords: ["high", "veryhigh", "squeaky", "shrill", "piercing", "small", "extreme", "short", "brief"]
     },
     {
       file: require("../../assets/253821--jagadamba--fart-22.wav"),
@@ -323,7 +323,7 @@ export const CURATED_FART_DATABASE: Record<string, FartCharacteristics[]> = {
       duration: 240,
       tone: "airy",
       variety: "jagadamba",
-      keywords: ["high", "veryhigh", "squeaky", "airy", "whistle", "light", "extreme"]
+      keywords: ["high", "veryhigh", "squeaky", "airy", "whistle", "light", "extreme", "short"]
     },
   ],
 };
