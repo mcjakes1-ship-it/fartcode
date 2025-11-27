@@ -397,10 +397,6 @@ export default function FartifyScreen() {
                 backgroundColor: isRecording
                   ? "rgba(239, 68, 68, 0.08)"
                   : "rgba(107, 142, 78, 0.08)",
-                shadowColor: isRecording ? "#EF4444" : "#6B8E4E",
-                shadowOffset: { width: 0, height: 0 },
-                shadowOpacity: 0.15,
-                shadowRadius: 30,
               }}
             />
 
