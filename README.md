@@ -136,9 +136,10 @@ Clean, modern interface following Apple's Human Interface Guidelines:
 ## Last Updated
 
 **Audio Playback Bug Fix (2025-11-27):**
-- Fixed "Audio file not found" error when playing database sounds
-- Corrected Audio.Sound.createAsync() to properly handle require() objects
-- Database sounds now play correctly without file path errors
+- Fixed "Audio file not found" error when playing saved database/library sounds from collection
+- Implemented permanent storage for database and library sounds using FileSystem.copyAsync()
+- Database and library sounds are now copied to FileSystem.documentDirectory when saved to collection
+- All saved farts now use persistent file paths that survive app restarts
 
 **Fartify-Melodic Integration (2025-11-21):**
 - **Upgraded to Supabase fartify-melodic edge function** for advanced audio processing

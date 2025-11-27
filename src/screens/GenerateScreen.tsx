@@ -25,6 +25,7 @@ import {
 } from "../utils/fartSoundLibrary";
 import { selectFartByDescription } from "../api/fart-database";
 import { Audio } from "expo-av";
+import * as FileSystem from "expo-file-system";
 
 // Example descriptions for placeholder rotation
 const EXAMPLE_DESCRIPTIONS = [
@@ -112,34 +113,16 @@ export default function GenerateScreen() {
       // PRIORITY 1: Try pitch-based fart database with keywords (best for bass/frequency matching)
       const databaseMatch = selectFartByDescription(description);
       if (databaseMatch) {
-        // Use database sound - databaseMatch is a require() object, pass it directly
-        const { sound } = await Audio.Sound.createAsync(databaseMatch);
-        const status = await sound.getStatusAsync();
-
-        if (status.isLoaded && status.uri) {
-          audioUri = status.uri;
-          await sound.unloadAsync();
-        } else {
-          throw new Error("Could not load database sound");
-        }
+        // Use database sound - copy to permanent storage
+        audioUri = await copyAssetToPermanentStorage(databaseMatch);
       }
       // PRIORITY 2: Try library sound (more descriptive matching)
       else if (hasLibrarySounds()) {
         const selectedSound = selectFartSound(description);
         if (selectedSound) {
-          // Use library sound
+          // Use library sound - copy to permanent storage
           const soundAsset = getFartSoundUri(selectedSound);
-
-          // Load the asset and get its URI
-          const { sound } = await Audio.Sound.createAsync(soundAsset);
-          const status = await sound.getStatusAsync();
-
-          if (status.isLoaded && status.uri) {
-            audioUri = status.uri;
-            await sound.unloadAsync();
-          } else {
-            throw new Error("Could not load library sound");
-          }
+          audioUri = await copyAssetToPermanentStorage(soundAsset);
         } else {
           // Fall back to AI generation
           audioUri = await generateWithAI(description);
@@ -184,6 +167,32 @@ export default function GenerateScreen() {
     } finally {
       setIsGenerating(false);
     }
+  };
+
+  // Helper function to copy asset (require() object) to permanent storage
+  const copyAssetToPermanentStorage = async (assetModule: any): Promise<string> => {
+    // Load the asset to get its temporary URI
+    const { sound } = await Audio.Sound.createAsync(assetModule);
+    const status = await sound.getStatusAsync();
+
+    if (!status.isLoaded || !status.uri) {
+      await sound.unloadAsync();
+      throw new Error("Could not load asset sound");
+    }
+
+    const tempUri = status.uri;
+    await sound.unloadAsync();
+
+    // Copy to permanent storage
+    const fileName = `fart_${Date.now()}.wav`;
+    const permanentUri = `${FileSystem.documentDirectory}${fileName}`;
+
+    await FileSystem.copyAsync({
+      from: tempUri,
+      to: permanentUri,
+    });
+
+    return permanentUri;
   };
 
   // Helper function for AI generation
