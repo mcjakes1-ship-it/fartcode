@@ -28,8 +28,20 @@ A modern, AI-powered mobile app that generates custom fart sounds from text desc
 - Sounds are saved as MP3 files
 
 ### 🧠 Smart Sound Selection System
-The app features an intelligent sound matching system with 200+ descriptive adjectives organized into 12 categories:
+The app features a two-tier intelligent sound matching system:
 
+#### Tier 1: Frequency-Based Database (35 sounds)
+Pitch-categorized fart sounds with keyword matching for precise frequency control:
+- **Very Low (80-150 Hz)**: Deep bass farts - keywords: `bass`, `basey`, `deep`, `low`, `rumble`, `thunder`, `subwoofer`
+- **Low (150-200 Hz)**: Bass farts - keywords: `bass`, `basey`, `low`, `resonant`, `rumbling`
+- **Mid-Low (200-250 Hz)**: Lower mid-range - keywords: `mid`, `midrange`, `balanced`, `neutral`
+- **Mid (250-300 Hz)**: True mid-range - keywords: `mid`, `middle`, `balanced`, `normal`
+- **Mid-High (300-370 Hz)**: Upper mid-range - keywords: `high`, `higher`, `bright`, `treble`
+- **High (370-480 Hz)**: High-pitched - keywords: `high`, `squeaky`, `shrill`, `chirp`, `sharp`
+- **Very High (480+ Hz)**: Very high-pitched - keywords: `veryhigh`, `squeaky`, `piercing`, `extreme`
+
+#### Tier 2: Descriptive Library (136 sounds)
+200+ descriptive adjectives organized into 12 categories for texture/character matching:
 - **Duration**: brief, fleeting, prolonged, eternal, marathon, etc.
 - **Pitch**: squeaky, shrill, bass, rumbling, soprano, baritone, etc.
 - **Wetness**: juicy, sloppy, crisp, desiccated, oozing, etc.
@@ -42,6 +54,12 @@ The app features an intelligent sound matching system with 200+ descriptive adje
 - **Impact**: shocking, therapeutic, mortifying, satisfying, etc.
 - **Metaphorical**: trumpet-like, engine-like, supernatural, hydraulic, etc.
 - **Colloquial**: rip-roaring, butt-trumpet, room-clearer, paint-peeler, etc.
+
+**Examples:**
+- "basey fart" → Matches Very Low frequency (80-150 Hz) bass sounds
+- "deep rumbling fart" → Matches Low frequency (150-200 Hz) with rumble characteristics
+- "high pitched squeaky" → Matches High/Very High frequency (370-480+ Hz)
+- "machine gun stuttering" → Falls back to descriptive library for texture matching
 
 ## Tech Stack
 
@@ -63,16 +81,20 @@ The app features an intelligent sound matching system with 200+ descriptive adje
 ```
 src/
 ├── api/
-│   └── sound-generation.ts    # ElevenLabs API integration
+│   ├── sound-generation.ts       # ElevenLabs API integration
+│   ├── fart-database.ts          # Frequency-based sound database (35 sounds)
+│   ├── fartify-audio-flagship.ts # Audio-to-fart conversion engine
+│   └── transcribe-audio-enhanced.ts # Audio transcription with timestamps
 ├── navigation/
-│   └── RootNavigator.tsx      # Bottom tab navigation
+│   └── RootNavigator.tsx         # Bottom tab navigation
 ├── screens/
-│   ├── GenerateScreen.tsx     # Main generation screen
-│   └── CollectionScreen.tsx   # Collection grid + edit modal
+│   ├── GenerateScreen.tsx        # Main generation screen with smart matching
+│   └── CollectionScreen.tsx      # Collection grid + edit modal
 ├── state/
-│   └── fartStore.ts          # Zustand store for farts
+│   └── fartStore.ts             # Zustand store for farts
 └── utils/
-    └── audioUtils.ts         # Audio playback and effects
+    ├── audioUtils.ts            # Audio playback and effects
+    └── fartSoundLibrary.ts      # Descriptive sound library (136 sounds)
 ```
 
 ## Usage

@@ -23,6 +23,7 @@ import {
   getFartSoundUri,
   hasLibrarySounds,
 } from "../utils/fartSoundLibrary";
+import { selectFartByDescription } from "../api/fart-database";
 import { Audio } from "expo-av";
 
 // Example descriptions for placeholder rotation
@@ -108,8 +109,22 @@ export default function GenerateScreen() {
     try {
       let audioUri: string;
 
-      // Try to use library sound first if available
-      if (hasLibrarySounds()) {
+      // PRIORITY 1: Try pitch-based fart database with keywords (best for bass/frequency matching)
+      const databaseMatch = selectFartByDescription(description);
+      if (databaseMatch) {
+        // Use database sound
+        const { sound } = await Audio.Sound.createAsync(databaseMatch);
+        const status = await sound.getStatusAsync();
+
+        if (status.isLoaded && status.uri) {
+          audioUri = status.uri;
+          await sound.unloadAsync();
+        } else {
+          throw new Error("Could not load database sound");
+        }
+      }
+      // PRIORITY 2: Try library sound (more descriptive matching)
+      else if (hasLibrarySounds()) {
         const selectedSound = selectFartSound(description);
         if (selectedSound) {
           // Use library sound
