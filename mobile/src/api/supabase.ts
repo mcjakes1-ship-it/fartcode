@@ -79,18 +79,22 @@ export async function uploadRecordingToSupabase(uri: string): Promise<string> {
   // uri is something like file:///... returned by Expo AV
   const fileName = `recording-${Date.now()}.wav`;
 
-  // Read the file using fetch and convert to ArrayBuffer
-  const response = await fetch(uri);
-  if (!response.ok) {
-    throw new Error("Could not read local recording");
+  // Read the file as base64 using expo-file-system (works for local file:// URIs)
+  const base64 = await FileSystem.readAsStringAsync(uri, {
+    encoding: FileSystem.EncodingType.Base64,
+  });
+
+  // Convert base64 string to Uint8Array for upload
+  const binaryString = atob(base64);
+  const bytes = new Uint8Array(binaryString.length);
+  for (let i = 0; i < binaryString.length; i++) {
+    bytes[i] = binaryString.charCodeAt(i);
   }
 
-  const arrayBuffer = await response.arrayBuffer();
-
-  // Upload the ArrayBuffer directly to Supabase Storage
+  // Upload the bytes directly to Supabase Storage
   const { data, error } = await supabase.storage
     .from("user_inputs")
-    .upload(fileName, arrayBuffer, {
+    .upload(fileName, bytes, {
       contentType: "audio/wav",
       upsert: false,
     });
